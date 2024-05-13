@@ -1,6 +1,14 @@
 import './css/Sidebar.css';
 import { FiHome, FiUser, FiBriefcase, FiMail, FiSettings } from 'react-icons/fi';
 
+const sidebarData = [
+  { icon: <FiHome size={24} />, text: "Home" },
+  { icon: <FiUser size={24} />, text: "Profile" },
+  { icon: <FiBriefcase size={24} />, text: "Projects" },
+  { icon: <FiMail size={24} />, text: "Contact" },
+  { icon: <FiSettings size={24} />, text: "Settings" }
+];
+
 const Sidebar = () => {
   return (
     <div className="sidebar bg-gray-800 w-16 flex flex-col justify-between item-center fixed sidebar-height">
@@ -10,21 +18,11 @@ const Sidebar = () => {
       </div>
       {/* Links */}
       <div className="flex flex-col items-center">
-        <a href="#" className="text-white p-4 hover:bg-gray-700">
-          <FiHome size={24} />
-        </a>
-        <a href="#" className="text-white p-4 hover:bg-gray-700">
-          <FiUser size={24} />
-        </a>
-        <a href="#" className="text-white p-4 hover:bg-gray-700">
-          <FiBriefcase size={24} />
-        </a>
-        <a href="#" className="text-white p-4 hover:bg-gray-700">
-          <FiMail size={24} />
-        </a>
-        <a href="#" className="text-white p-4 hover:bg-gray-700">
-          <FiSettings size={24} />
-        </a>
+        {sidebarData.map((item, index) => (
+          <a key={index} href="#" className="text-white p-4 hover:bg-gray-700" title={item.text}>
+            {item.icon}
+          </a>
+        ))}
       </div>
       {/* Footer */}
       <div className="flex items-center justify-center py-4">
