@@ -1,0 +1,8 @@
+.sidebar {
+    height: calc(100vh - 1rem);
+}
+@media (min-width: 1024px) {
+    .sidebar-height {
+        height: calc(100vh - 2rem);
+    }
+}

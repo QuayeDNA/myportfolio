@@ -1,6 +1,7 @@
+import './css/pages.css'
 const WelcomeHero = () => {
   return (
-    <div className="bg-gradient-to-r from-blue-400 to-purple-500 py-20 px-4 sm:px-6 lg:px-8 h-screen">
+    <div className="custom-height-small bg-gradient-to-r from-blue-400 to-purple-500 py-20 px-4 sm:px-6 lg:px-8 custom-height mb-8">
       <div className="max-w-7xl mx-auto h-full flex flex-col justify-center">
         <div className="text-center">
           <h1 className="text-4xl font-bold text-white mb-4">

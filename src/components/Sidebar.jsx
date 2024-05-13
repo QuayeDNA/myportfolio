@@ -1,23 +1,12 @@
-import React from 'react';
+import './css/Sidebar.css';
 import { FiHome, FiUser, FiBriefcase, FiMail, FiSettings } from 'react-icons/fi';
 
 const Sidebar = () => {
   return (
-    <div className="bg-gray-800 h-screen w-16 flex flex-col justify-between">
+    <div className="sidebar bg-gray-800 w-16 flex flex-col justify-between item-center fixed sidebar-height">
       {/* Logo */}
       <div className="flex items-center justify-center py-4">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-8 w-8 text-white"
-          viewBox="0 0 20 20"
-          fill="currentColor"
-        >
-          <path
-            fillRule="evenodd"
-            d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM7.378 9.472A1 1 0 1 1 6 8h3.586l-1.293-1.293a1 1 0 0 1 1.414-1.414l3 3a1 1 0 0 1 0 1.414l-3 3a1 1 0 1 1-1.414-1.414L9.586 10H6a1 1 0 0 1-1-1z"
-            clipRule="evenodd"
-          />
-        </svg>
+        <FiHome className="h-8 w-8 text-white" />
       </div>
       {/* Links */}
       <div className="flex flex-col items-center">
