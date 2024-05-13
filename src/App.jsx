@@ -1,10 +1,13 @@
 import Layout from "./components/Layout"
 
+
+import Home from './pages/Home'
+
 function App() {
   return (
-    <div className="p-4">
-      <Layout />
-    </div>
+      <Layout>
+        <Home />
+      </Layout>
   )
 }
 
