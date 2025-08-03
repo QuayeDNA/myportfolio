@@ -6,10 +6,11 @@ interface SplashScreenProps {
   onComplete: () => void;
 }
 
-const SplashScreen = ({ onComplete }: SplashScreenProps): JSX.Element => {
+const SplashScreen = ({ onComplete }: SplashScreenProps): JSX.Element | null => {
   const [progress, setProgress] = useState(0);
   const [currentStep, setCurrentStep] = useState(0);
   const [showMainContent, setShowMainContent] = useState(false);
+  const [shouldShow, setShouldShow] = useState(false);
 
   const steps = [
     { message: 'Initializing Digital Universe Core...', icon: <FiCpu className="text-blue-400" /> },
@@ -20,7 +21,22 @@ const SplashScreen = ({ onComplete }: SplashScreenProps): JSX.Element => {
     { message: 'Digital Universe Ready...', icon: <FiZap className="text-yellow-400" /> }
   ];
 
+  // Check if splash screen should be shown (session-based)
   useEffect(() => {
+    const hasSeenSplash = sessionStorage.getItem('splashScreenShown');
+    if (!hasSeenSplash) {
+      setShouldShow(true);
+      // Mark as shown for this session
+      sessionStorage.setItem('splashScreenShown', 'true');
+    } else {
+      // Skip splash screen if already shown in this session
+      onComplete();
+    }
+  }, [onComplete]);
+
+  useEffect(() => {
+    if (!shouldShow) return;
+
     const totalTime = 5000; // 5 seconds total
     const interval = 50; // Update every 50ms
     const increment = (interval / totalTime) * 100; // Progress increment per update
@@ -50,7 +66,12 @@ const SplashScreen = ({ onComplete }: SplashScreenProps): JSX.Element => {
     }, interval);
 
     return () => clearInterval(timer);
-  }, [steps.length, onComplete]);
+  }, [steps.length, onComplete, shouldShow]);
+
+  // Don't render anything if splash screen shouldn't be shown
+  if (!shouldShow) {
+    return null;
+  }
 
   return (
     <AnimatePresence>
