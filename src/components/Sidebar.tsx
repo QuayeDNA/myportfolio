@@ -1,7 +1,12 @@
 import './css/Sidebar.css';
 import { FiHome, FiUser, FiBriefcase, FiMail, FiSettings } from 'react-icons/fi';
 
-const sidebarData = [
+interface SidebarItem {
+  icon: JSX.Element;
+  text: string;
+}
+
+const sidebarData: SidebarItem[] = [
   { icon: <FiHome size={24} />, text: "Home" },
   { icon: <FiUser size={24} />, text: "Profile" },
   { icon: <FiBriefcase size={24} />, text: "Projects" },
@@ -9,7 +14,7 @@ const sidebarData = [
   { icon: <FiSettings size={24} />, text: "Settings" }
 ];
 
-const Sidebar = () => {
+const Sidebar = (): JSX.Element => {
   return (
     <div className="sidebar bg-gray-800 w-16 flex flex-col justify-between item-center fixed sidebar-height">
       {/* Logo */}
@@ -32,4 +37,4 @@ const Sidebar = () => {
   );
 };
 
-export default Sidebar;
+export default Sidebar; 

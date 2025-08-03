@@ -4,8 +4,7 @@ import Sidebar from "./components/Sidebar";
 import Home from './pages/Home';
 import Profile from './pages/Profile';
 
-
-function App() {
+function App(): JSX.Element {
   return (
     <Layout>
       <div className="flex">
@@ -19,4 +18,4 @@ function App() {
   );
 }
 
-export default App;
+export default App; 

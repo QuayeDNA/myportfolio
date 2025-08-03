@@ -1,5 +1,6 @@
 import './css/pages.css'
-const WelcomeHero = () => {
+
+const WelcomeHero = (): JSX.Element => {
   return (
     <div className="custom-height-small bg-gradient-to-r from-blue-400 to-purple-500 py-20 px-4 sm:px-6 lg:px-8 custom-height mb-8">
       <div className="max-w-7xl mx-auto h-full flex flex-col justify-center">
@@ -24,4 +25,4 @@ const WelcomeHero = () => {
   );
 };
 
-export default WelcomeHero;
+export default WelcomeHero; 

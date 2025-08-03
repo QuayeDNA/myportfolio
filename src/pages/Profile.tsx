@@ -1,6 +1,6 @@
 import './css/pages.css'
 
-const Profile = () => {
+const Profile = (): JSX.Element => {
   return (
     <div className="custom-height custom-height-small flex flex-col items-center justify-center bg-gray-600 p-2">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full h-full grid-rows-4 md:grid-rows-3">
@@ -14,4 +14,4 @@ const Profile = () => {
   );
 };
 
-export default Profile;
+export default Profile; 
