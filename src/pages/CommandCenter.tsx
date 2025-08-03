@@ -177,11 +177,11 @@ Feel free to reach out for collaborations!`,
     setHasInitialized(true);
     
     // Use forceMobile parameter if provided, otherwise use current state
-    const shouldUseMobile = forceMobile !== undefined ? forceMobile : isMobile;
+    const shouldUseMobile = forceMobile ?? isMobile;
     
     // Type ASCII art first - use mobile version for small screens
     const artToShow = shouldUseMobile ? asciiArtMobile : asciiArt;
-    await typeWriter(artToShow, 'ascii', 60);
+    await typeWriter(artToShow, 'ascii', 30);
     
     // Wait a moment
     await new Promise(resolve => setTimeout(resolve, 500));
