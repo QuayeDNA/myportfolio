@@ -1,9 +1,27 @@
-import { useState, useEffect, useRef } from 'react';
-import { ChevronRight, User, Code, Mail, Github, Linkedin, ExternalLink, Terminal, Palette, Gamepad2, Rocket, Lightbulb } from 'lucide-react';
+import { useState, useEffect, useRef } from "react";
+import {
+  ChevronRight,
+  User,
+  Code,
+  Mail,
+  Github,
+  Linkedin,
+  ExternalLink,
+  Terminal,
+  Palette,
+  Gamepad2,
+  Rocket,
+  Lightbulb,
+} from "lucide-react";
 
 const CommandCenter = (): JSX.Element => {
-  const [currentCommand, setCurrentCommand] = useState('');
-  const [outputHistory, setOutputHistory] = useState<Array<{ type: 'text' | 'command' | 'error' | 'success' | 'ascii', content: string }>>([]);
+  const [currentCommand, setCurrentCommand] = useState("");
+  const [outputHistory, setOutputHistory] = useState<
+    Array<{
+      type: "text" | "command" | "error" | "success" | "ascii";
+      content: string;
+    }>
+  >([]);
   const [isTyping, setIsTyping] = useState(false);
   const [hasInitialized, setHasInitialized] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -16,7 +34,7 @@ const CommandCenter = (): JSX.Element => {
     const checkMobile = () => {
       const newIsMobile = window.innerWidth < 768;
       setIsMobile(newIsMobile);
-      
+
       // If mobile state changes and we've already initialized, re-initialize
       if (hasInitialized && newIsMobile !== isMobile) {
         setHasInitialized(false);
@@ -24,12 +42,12 @@ const CommandCenter = (): JSX.Element => {
         setTimeout(() => initializeTerminal(newIsMobile), 100);
       }
     };
-    
+
     // Set initial state
     checkMobile();
-    
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
+
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
   }, [hasInitialized, isMobile]);
 
   const asciiArt = `
@@ -51,19 +69,19 @@ const CommandCenter = (): JSX.Element => {
   `;
 
   const commands = {
-    'help': `Available Commands:
+    help: `Available Commands:
 • about - Learn about David
 • skills - View technical skills
 • projects - See featured projects
 • contact - Get contact information
 • clear - Clear terminal
 • help - Show this message`,
-    'about': `👋 Hi, I'm David — a frontend developer, designer, and aspiring game creator based in Accra, Ghana.
+    about: `👋 Hi, I'm David — a frontend developer, designer, and aspiring game creator based in Accra, Ghana.
 
 I build smooth, responsive web apps, design sleek UI/UX, and experiment with playful interactive ideas that blend creativity with code.
 
 🎯 My Mission: Create digital experiences that are both beautiful and functional.`,
-    'skills': `💻 Technical Skills:
+    skills: `💻 Technical Skills:
 
 Frontend Development:
 • Angular, React, TypeScript
@@ -84,7 +102,7 @@ Game Development:
 • Kotlin, Quetzalint
 • React Native, Expo
 • Interactive Experiences`,
-    'projects': `🚀 Featured Projects:
+    projects: `🚀 Featured Projects:
 
 1. CareHive Counseling App
    Full-stack counseling platform with real-time features
@@ -100,7 +118,7 @@ Game Development:
 
 5. Falling Object Game (Quetzalint)
    Interactive game development showcase`,
-    'contact': `📧 Get in touch:
+    contact: `📧 Get in touch:
 
 Email: david@example.com
 LinkedIn: linkedin.com/in/davidquaye
@@ -108,27 +126,33 @@ GitHub: github.com/davidquaye
 Location: Accra, Ghana
 
 Feel free to reach out for collaborations!`,
-    'clear': 'clear'
+    clear: "clear",
   };
 
   const handleCommand = (cmd: string) => {
     const trimmedCmd = cmd.trim().toLowerCase();
-    
-    if (trimmedCmd === 'clear') {
+
+    if (trimmedCmd === "clear") {
       setOutputHistory([]);
       setHasInitialized(false);
       setTimeout(() => initializeTerminal(), 500);
       return;
     }
 
-    const output = commands[trimmedCmd as keyof typeof commands] || `❌ Command not found: ${cmd}. Type 'help' for available commands.`;
-    setOutputHistory(prev => [...prev, { type: 'command', content: `> ${cmd}` }, { type: 'text', content: output }]);
+    const output =
+      commands[trimmedCmd as keyof typeof commands] ||
+      `❌ Command not found: ${cmd}. Type 'help' for available commands.`;
+    setOutputHistory((prev) => [
+      ...prev,
+      { type: "command", content: `> ${cmd}` },
+      { type: "text", content: output },
+    ]);
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' && currentCommand.trim()) {
+    if (e.key === "Enter" && currentCommand.trim()) {
       handleCommand(currentCommand);
-      setCurrentCommand('');
+      setCurrentCommand("");
     }
   };
 
@@ -140,19 +164,26 @@ Feel free to reach out for collaborations!`,
   }, [outputHistory]);
 
   // Type writer effect for ASCII and welcome message
-  const typeWriter = async (text: string, type: 'ascii' | 'text' = 'text', speed: number = 60) => {
+  const typeWriter = async (
+    text: string,
+    type: "ascii" | "text" = "text",
+    speed: number = 60
+  ) => {
     return new Promise<void>((resolve) => {
       let index = 0;
       setIsTyping(true);
-      
+
       const addChar = () => {
         if (index < text.length) {
-          setOutputHistory(prev => {
+          setOutputHistory((prev) => {
             const newHistory = [...prev];
             const lastIndex = newHistory.length - 1;
-            
+
             if (lastIndex >= 0 && newHistory[lastIndex].type === type) {
-              newHistory[lastIndex] = { type, content: text.slice(0, index + 1) };
+              newHistory[lastIndex] = {
+                type,
+                content: text.slice(0, index + 1),
+              };
             } else {
               newHistory.push({ type, content: text.slice(0, index + 1) });
             }
@@ -165,7 +196,7 @@ Feel free to reach out for collaborations!`,
           resolve();
         }
       };
-      
+
       addChar();
     });
   };
@@ -173,25 +204,25 @@ Feel free to reach out for collaborations!`,
   // Initialize terminal with ASCII art and welcome message - now accepts mobile parameter
   const initializeTerminal = async (forceMobile?: boolean) => {
     if (hasInitialized) return;
-    
+
     setHasInitialized(true);
-    
+
     // Use forceMobile parameter if provided, otherwise use current state
     const shouldUseMobile = forceMobile ?? isMobile;
-    
+
     // Type ASCII art first - use mobile version for small screens
     const artToShow = shouldUseMobile ? asciiArtMobile : asciiArt;
-    await typeWriter(artToShow, 'ascii', 30);
-    
+    await typeWriter(artToShow, "ascii", 1);
+
     // Wait a moment
-    await new Promise(resolve => setTimeout(resolve, 500));
-    
+    await new Promise((resolve) => setTimeout(resolve, 500));
+
     // Type welcome message
     const welcomeText = `Welcome to David's Digital Universe 🌟
 
 Type 'help' to see available commands or use the quick access buttons!`;
-    
-    await typeWriter(welcomeText, 'text', 30);
+
+    await typeWriter(welcomeText, "text", 5);
   };
 
   // Initialize on mount - wait a bit longer to ensure mobile detection is accurate
@@ -200,7 +231,7 @@ Type 'help' to see available commands or use the quick access buttons!`;
       const timer = setTimeout(() => {
         initializeTerminal();
       }, 1200); // Increased delay to ensure mobile detection is complete
-      
+
       return () => clearTimeout(timer);
     }
   }, [hasInitialized, isMobile]);
@@ -211,34 +242,34 @@ Type 'help' to see available commands or use the quick access buttons!`;
   };
 
   const quickActions = [
-    { 
-      icon: <User className="w-4 h-4 text-blue-400" />, 
-      label: 'About Me', 
-      command: 'about',
-      description: 'Learn about David',
-      color: 'from-blue-500 to-cyan-500'
+    {
+      icon: <User className="w-4 h-4 text-blue-400" />,
+      label: "About Me",
+      command: "about",
+      description: "Learn about David",
+      color: "from-blue-500 to-cyan-500",
     },
-    { 
-      icon: <Code className="w-4 h-4 text-green-400" />, 
-      label: 'Skills', 
-      command: 'skills',
-      description: 'Technical expertise',
-      color: 'from-green-500 to-emerald-500'
+    {
+      icon: <Code className="w-4 h-4 text-green-400" />,
+      label: "Skills",
+      command: "skills",
+      description: "Technical expertise",
+      color: "from-green-500 to-emerald-500",
     },
-    { 
-      icon: <Palette className="w-4 h-4 text-purple-400" />, 
-      label: 'Projects', 
-      command: 'projects',
-      description: 'Featured work',
-      color: 'from-purple-500 to-pink-500'
+    {
+      icon: <Palette className="w-4 h-4 text-purple-400" />,
+      label: "Projects",
+      command: "projects",
+      description: "Featured work",
+      color: "from-purple-500 to-pink-500",
     },
-    { 
-      icon: <Mail className="w-4 h-4 text-orange-400" />, 
-      label: 'Contact', 
-      command: 'contact',
-      description: 'Get in touch',
-      color: 'from-orange-500 to-red-500'
-    }
+    {
+      icon: <Mail className="w-4 h-4 text-orange-400" />,
+      label: "Contact",
+      command: "contact",
+      description: "Get in touch",
+      color: "from-orange-500 to-red-500",
+    },
   ];
 
   return (
@@ -247,10 +278,10 @@ Type 'help' to see available commands or use the quick access buttons!`;
       <div
         className="absolute inset-0 opacity-20"
         style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.05'%3E%3Cpath d='m36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.05'%3E%3Cpath d='m36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
         }}
       ></div>
-      
+
       {/* Main Container */}
       <div className="relative z-10 h-screen flex flex-col">
         {/* Header */}
@@ -258,7 +289,9 @@ Type 'help' to see available commands or use the quick access buttons!`;
           <h1 className="text-2xl md:text-4xl font-bold text-white mb-2 bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
             Command Center
           </h1>
-          <p className="text-slate-300 text-sm md:text-base">Interactive Terminal Interface</p>
+          <p className="text-slate-300 text-sm md:text-base">
+            Interactive Terminal Interface
+          </p>
         </div>
 
         {/* Mobile Layout */}
@@ -278,12 +311,18 @@ Type 'help' to see available commands or use the quick access buttons!`;
                     className="p-3 bg-slate-800/50 hover:bg-slate-700/50 rounded-lg border border-slate-600 text-left transition-all duration-200 active:scale-95"
                   >
                     <div className="flex items-center gap-2">
-                      <div className={`p-1.5 rounded bg-gradient-to-br ${action.color}`}>
+                      <div
+                        className={`p-1.5 rounded bg-gradient-to-br ${action.color}`}
+                      >
                         {action.icon}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <div className="text-white font-medium text-xs truncate">{action.label}</div>
-                        <div className="text-slate-400 text-xs truncate">{action.description}</div>
+                        <div className="text-white font-medium text-xs truncate">
+                          {action.label}
+                        </div>
+                        <div className="text-slate-400 text-xs truncate">
+                          {action.description}
+                        </div>
                       </div>
                     </div>
                   </button>
@@ -292,8 +331,8 @@ Type 'help' to see available commands or use the quick access buttons!`;
             </div>
 
             {/* Terminal - Mobile */}
-            <div className="flex-1 flex flex-col min-h-0 p-4">
-              <div 
+            <div className="flex-1 flex flex-col min-h-0 px-4">
+              <div
                 className="flex-1 bg-slate-900/70 backdrop-blur-sm rounded-lg border border-slate-600 font-mono text-sm overflow-hidden cursor-text"
                 onClick={handleTerminalClick}
               >
@@ -311,26 +350,30 @@ Type 'help' to see available commands or use the quick access buttons!`;
                 </div>
 
                 {/* Terminal Content */}
-                <div 
+                <div
                   ref={contentRef}
                   className="h-full overflow-y-auto p-3 scrollbar-thin scrollbar-track-slate-800 scrollbar-thumb-slate-600"
-                  style={{ maxHeight: 'calc(100% - 60px)' }}
+                  style={{ maxHeight: "calc(100% - 60px)" }}
                 >
                   {outputHistory.map((output, index) => (
                     <div
                       key={index}
                       className={`mb-2 whitespace-pre-wrap break-words ${
-                        output.type === 'command' ? 'text-cyan-400' : 
-                        output.type === 'error' ? 'text-red-400' : 
-                        output.type === 'success' ? 'text-green-400' : 
-                        output.type === 'ascii' ? 'text-cyan-300 text-[10px] leading-[1.1] font-bold overflow-x-auto font-mono' :
-                        'text-slate-300'
+                        output.type === "command"
+                          ? "text-cyan-400"
+                          : output.type === "error"
+                          ? "text-red-400"
+                          : output.type === "success"
+                          ? "text-green-400"
+                          : output.type === "ascii"
+                          ? "text-cyan-300 text-[10px] leading-[1.1] font-bold overflow-x-auto font-mono"
+                          : "text-slate-300"
                       }`}
                     >
                       {output.content}
                     </div>
                   ))}
-                  
+
                   {/* Command Input */}
                   <div className="flex items-center gap-2 sticky bottom-0 bg-slate-900/70 pt-2">
                     <span className="text-green-400 flex-shrink-0">$</span>
@@ -344,7 +387,11 @@ Type 'help' to see available commands or use the quick access buttons!`;
                       placeholder="Type a command..."
                       disabled={isTyping}
                     />
-                    <div className={`w-2 h-4 bg-slate-400 ${isTyping ? 'opacity-50' : 'animate-pulse'}`} />
+                    <div
+                      className={`w-2 h-4 bg-slate-400 ${
+                        isTyping ? "opacity-50" : "animate-pulse"
+                      }`}
+                    />
                   </div>
                 </div>
               </div>
@@ -355,7 +402,7 @@ Type 'help' to see available commands or use the quick access buttons!`;
           <div className="flex-1 p-6 flex gap-6 min-h-0">
             {/* Terminal Section - Desktop */}
             <div className="flex-1 flex flex-col min-h-0">
-              <div 
+              <div
                 className="flex-1 bg-slate-900/50 backdrop-blur-sm rounded-lg border border-slate-600 font-mono text-sm overflow-hidden cursor-text"
                 onClick={handleTerminalClick}
               >
@@ -368,7 +415,9 @@ Type 'help' to see available commands or use the quick access buttons!`;
                       <div className="w-3 h-3 rounded-full bg-green-500"></div>
                     </div>
                     <Terminal className="w-4 h-4 text-slate-400" />
-                    <span className="text-slate-400 text-sm">David's Terminal</span>
+                    <span className="text-slate-400 text-sm">
+                      David's Terminal
+                    </span>
                   </div>
                   <div className="text-xs text-slate-500">
                     Type 'help' for commands
@@ -376,26 +425,30 @@ Type 'help' to see available commands or use the quick access buttons!`;
                 </div>
 
                 {/* Terminal Content */}
-                <div 
+                <div
                   ref={contentRef}
                   className="h-full overflow-y-auto p-4 scrollbar-thin scrollbar-track-slate-800 scrollbar-thumb-slate-600"
-                  style={{ maxHeight: 'calc(100% - 80px)' }}
+                  style={{ maxHeight: "calc(100% - 80px)" }}
                 >
                   {outputHistory.map((output, index) => (
                     <div
                       key={index}
                       className={`mb-3 whitespace-pre-wrap ${
-                        output.type === 'command' ? 'text-cyan-400 font-medium' : 
-                        output.type === 'error' ? 'text-red-400' : 
-                        output.type === 'success' ? 'text-green-400' : 
-                        output.type === 'ascii' ? 'text-cyan-300 text-[11px] leading-[1.2] font-bold overflow-x-auto font-mono' :
-                        'text-slate-300 leading-relaxed'
+                        output.type === "command"
+                          ? "text-cyan-400 font-medium"
+                          : output.type === "error"
+                          ? "text-red-400"
+                          : output.type === "success"
+                          ? "text-green-400"
+                          : output.type === "ascii"
+                          ? "text-cyan-300 text-[11px] leading-[1.2] font-bold overflow-x-auto font-mono"
+                          : "text-slate-300 leading-relaxed"
                       }`}
                     >
                       {output.content}
                     </div>
                   ))}
-                  
+
                   {/* Command Input */}
                   <div className="flex items-center gap-3 sticky bottom-0 bg-slate-900/80 backdrop-blur-sm pt-2">
                     <span className="text-green-400 font-bold">$</span>
@@ -409,7 +462,11 @@ Type 'help' to see available commands or use the quick access buttons!`;
                       placeholder="Type a command..."
                       disabled={isTyping}
                     />
-                    <div className={`w-2 h-5 bg-slate-400 ${isTyping ? 'opacity-50' : 'animate-pulse'}`} />
+                    <div
+                      className={`w-2 h-5 bg-slate-400 ${
+                        isTyping ? "opacity-50" : "animate-pulse"
+                      }`}
+                    />
                   </div>
                 </div>
               </div>
@@ -422,7 +479,9 @@ Type 'help' to see available commands or use the quick access buttons!`;
                   <Lightbulb className="w-5 h-5 text-yellow-400" />
                   Quick Access
                 </h3>
-                <p className="text-slate-400 text-sm">Click any button to run a command instantly</p>
+                <p className="text-slate-400 text-sm">
+                  Click any button to run a command instantly
+                </p>
               </div>
 
               <div className="space-y-3 flex-1">
@@ -433,12 +492,18 @@ Type 'help' to see available commands or use the quick access buttons!`;
                     className="w-full p-4 bg-slate-800/50 hover:bg-slate-700/50 rounded-lg border border-slate-600 text-left transition-all duration-200 group transform hover:scale-105"
                   >
                     <div className="flex items-center gap-3">
-                      <div className={`p-2.5 rounded-md bg-gradient-to-br ${action.color}`}>
+                      <div
+                        className={`p-2.5 rounded-md bg-gradient-to-br ${action.color}`}
+                      >
                         {action.icon}
                       </div>
                       <div className="flex-1">
-                        <div className="text-white font-medium">{action.label}</div>
-                        <div className="text-slate-400 text-sm">{action.description}</div>
+                        <div className="text-white font-medium">
+                          {action.label}
+                        </div>
+                        <div className="text-slate-400 text-sm">
+                          {action.description}
+                        </div>
                       </div>
                       <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-white transition-colors" />
                     </div>
@@ -451,9 +516,21 @@ Type 'help' to see available commands or use the quick access buttons!`;
                 <h4 className="text-sm font-medium text-white mb-3">Connect</h4>
                 <div className="space-y-2">
                   {[
-                    { icon: <Mail className="w-4 h-4" />, label: 'Email', href: 'mailto:david@example.com' },
-                    { icon: <Linkedin className="w-4 h-4" />, label: 'LinkedIn', href: 'https://linkedin.com/in/davidquaye' },
-                    { icon: <Github className="w-4 h-4" />, label: 'GitHub', href: 'https://github.com/davidquaye' }
+                    {
+                      icon: <Mail className="w-4 h-4" />,
+                      label: "Email",
+                      href: "mailto:david@example.com",
+                    },
+                    {
+                      icon: <Linkedin className="w-4 h-4" />,
+                      label: "LinkedIn",
+                      href: "https://linkedin.com/in/davidquaye",
+                    },
+                    {
+                      icon: <Github className="w-4 h-4" />,
+                      label: "GitHub",
+                      href: "https://github.com/davidquaye",
+                    },
                   ].map((link) => (
                     <a
                       key={link.label}
@@ -491,9 +568,7 @@ Type 'help' to see available commands or use the quick access buttons!`;
                   Game Developer
                 </span>
               </div>
-              <div className="text-slate-500 text-center">
-                📍 Accra, Ghana
-              </div>
+              <div className="text-slate-500 text-center">📍 Accra, Ghana</div>
             </div>
           </div>
         </div>
