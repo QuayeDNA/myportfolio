@@ -6,7 +6,7 @@ interface LayoutProps {
 
 const Layout = ({ children }: LayoutProps): JSX.Element => {
   return (
-    <div className="p-2 md:p-4">
+    <div className="min-h-screen font-sans">
       {children}
     </div>
   );
