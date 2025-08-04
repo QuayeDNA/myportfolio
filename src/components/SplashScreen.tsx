@@ -1,6 +1,10 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiTerminal, FiCpu, FiDatabase, FiWifi, FiShield, FiZap } from 'react-icons/fi';
+import { typography } from '../design-system/tokens/typography';
+import { cn } from '../design-system/utils/classNames';
+import Terminal from './ui/Terminal';
+import ProgressBar from './ui/ProgressBar';
 
 interface SplashScreenProps {
   onComplete: () => void;
@@ -103,31 +107,34 @@ const SplashScreen = ({ onComplete }: SplashScreenProps): JSX.Element | null => 
               >
                 🚀
               </motion.div>
-              <h1 className="text-4xl md:text-6xl font-bold text-white mb-4 font-display">
+              <h1 className={cn(
+                "text-4xl md:text-6xl font-bold text-white mb-4",
+                typography.headings.h1
+              )}>
                 Digital Universe
               </h1>
-              <p className="text-slate-300 text-lg md:text-xl">
-                Loading David's Portfolio System...
+              <p className={cn(
+                "text-slate-300 text-lg md:text-xl",
+                typography.body.large
+              )}>
+                Loading David&apos;s Portfolio System...
               </p>
             </motion.div>
 
             {/* Terminal Window */}
-            <motion.div
-              className="bg-slate-900/80 backdrop-blur-sm rounded-lg border border-slate-600 p-6 font-mono"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-            >
-              {/* Terminal Header */}
-              <div className="flex items-center gap-2 mb-4">
-                <div className="flex gap-1">
-                  <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                  <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                  <div className="w-3 h-3 rounded-full bg-green-500"></div>
+            <Terminal
+              variant="primary"
+              header={
+                <div className="flex items-center gap-2">
+                  <div className="flex gap-1">
+                    <div className="w-3 h-3 rounded-full bg-red-500"></div>
+                    <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+                    <div className="w-3 h-3 rounded-full bg-green-500"></div>
+                  </div>
+                  <span className="text-slate-400 text-sm">Digital Universe Terminal</span>
                 </div>
-                <span className="text-slate-400 text-sm">Digital Universe Terminal</span>
-              </div>
-
+              }
+            >
               {/* Loading Steps */}
               <div className="space-y-3 mb-6">
                 {steps.map((step, index) => (
@@ -170,18 +177,11 @@ const SplashScreen = ({ onComplete }: SplashScreenProps): JSX.Element | null => 
 
               {/* Progress Bar */}
               <div className="mb-4">
-                <div className="flex justify-between text-xs text-slate-400 mb-2">
-                  <span>System Load</span>
-                  <span>{Math.round(progress)}%</span>
-                </div>
-                <div className="w-full bg-slate-700 rounded-full h-2">
-                  <motion.div
-                    className="bg-gradient-to-r from-purple-500 to-cyan-500 h-2 rounded-full"
-                    initial={{ width: 0 }}
-                    animate={{ width: `${progress}%` }}
-                    transition={{ duration: 0.1 }}
-                  />
-                </div>
+                <ProgressBar
+                  progress={progress}
+                  variant="terminal"
+                  label="System Load"
+                />
               </div>
 
               {/* Status Line */}
@@ -191,7 +191,7 @@ const SplashScreen = ({ onComplete }: SplashScreenProps): JSX.Element | null => 
                   {progress < 100 ? 'Loading...' : 'Ready'}
                 </span>
               </div>
-            </motion.div>
+            </Terminal>
 
             {/* Floating Particles */}
             {[...Array(12)].map((_, i) => (
@@ -243,10 +243,16 @@ const SplashScreen = ({ onComplete }: SplashScreenProps): JSX.Element | null => 
             >
               ✨
             </motion.div>
-            <h2 className="text-3xl font-bold text-white mb-4 font-display">
+            <h2 className={cn(
+              "text-3xl font-bold text-white mb-4",
+              typography.headings.h2
+            )}>
               Welcome to the Digital Universe
             </h2>
-            <p className="text-slate-300">
+            <p className={cn(
+              "text-slate-300",
+              typography.body.medium
+            )}>
               System initialized successfully
             </p>
           </motion.div>

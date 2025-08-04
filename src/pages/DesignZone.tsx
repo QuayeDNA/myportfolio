@@ -131,7 +131,7 @@ const DesignZone = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white relative overflow-hidden">
+    <div className="h-full bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white relative overflow-hidden">
       {/* Animated Background Pattern */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-20 left-20 w-72 h-72 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-full blur-3xl animate-pulse"></div>
@@ -146,44 +146,7 @@ const DesignZone = () => {
         }}></div>
       </div>
 
-      <div className="relative z-10 h-screen flex flex-col">
-        {/* Enhanced Header */}
-        <div className="flex-shrink-0 p-4 md:p-6 border-b border-slate-700/50 backdrop-blur-sm">
-          <div className="max-w-7xl mx-auto text-center">
-            {/* Terminal-style header */}
-            <div className="flex items-center justify-center gap-3 mb-4">
-              <div className="flex gap-1">
-                <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                <div className="w-3 h-3 rounded-full bg-green-500"></div>
-              </div>
-              <span className="text-slate-400 text-sm font-mono">design_portfolio.exe</span>
-            </div>
-            
-            <h1 className={`text-3xl md:text-5xl font-bold mb-3 bg-gradient-to-r ${themeColors[selectedTheme]} bg-clip-text text-transparent`}>
-              Design Command Center
-            </h1>
-            <p className="text-slate-300 text-sm md:text-lg max-w-2xl mx-auto">
-              Futuristic interface design • Brand identity • User experience architecture
-            </p>
-            
-            {/* Status indicators */}
-            <div className="flex items-center justify-center gap-6 mt-4 text-sm">
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
-                <span className="text-slate-400">System Active</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></div>
-                <span className="text-slate-400">4 Projects Online</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></div>
-                <span className="text-slate-400">Portfolio Updated</span>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div className="relative z-10 h-full flex flex-col">
 
         <div className="flex-1 p-4 md:p-6 overflow-y-auto">
           <div className="max-w-7xl mx-auto space-y-8">

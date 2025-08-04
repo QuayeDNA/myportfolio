@@ -354,7 +354,7 @@ const GameDevZone = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white relative overflow-hidden">
+    <div className="h-full text-white relative overflow-hidden">
       {/* Enhanced Background Effects */}
       <div className="absolute inset-0 opacity-20">
         <div className="absolute top-20 left-20 w-72 h-72 bg-gradient-to-r from-orange-500/30 to-red-500/30 rounded-full blur-3xl animate-pulse"></div>
@@ -375,83 +375,23 @@ const GameDevZone = () => {
         }}></div>
       </div>
 
-      <div className="relative z-10 h-screen flex flex-col">
-        {/* Enhanced Header with Terminal Style */}
+      <div className="relative z-10 h-full flex flex-col">
+        {/* Enhanced Tab Navigation */}
         <div className="flex-shrink-0 p-4 md:p-6 border-b border-slate-700/50 backdrop-blur-sm">
-          <div className="max-w-7xl mx-auto">
-            {/* Terminal Header */}
-            <div className="flex items-center justify-center gap-3 mb-4">
-              <div className="flex gap-1">
-                <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                <div className="w-3 h-3 rounded-full bg-green-500"></div>
-              </div>
-              <span className="text-slate-400 text-sm font-mono">game_dev_portfolio.exe</span>
-            </div>
-
-            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-              <div className="text-center lg:text-left">
-                <h1 className="text-3xl md:text-5xl font-bold text-white mb-3 bg-gradient-to-r from-orange-400 to-red-400 bg-clip-text text-transparent">
-                  Game Development Hub
-                </h1>
-                <p className="text-slate-300 flex items-center justify-center lg:justify-start gap-2 text-sm md:text-base">
-                  <Gamepad2 className="w-4 h-4 text-orange-400" />
-                  Interactive Games • 3D Graphics • Game Engines • Mobile Development
-                </p>
-              </div>
-              
-              {/* Enhanced System Status */}
-              <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
-                <div className="bg-slate-800/30 backdrop-blur-sm rounded-lg border border-slate-600/50 p-3">
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
-                    <div className="flex items-center gap-2">
-                      <Cpu className="w-3 h-3 text-orange-400" />
-                      <span className="text-slate-300">FPS: {systemMetrics.fps}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Activity className="w-3 h-3 text-purple-400" />
-                      <span className="text-slate-300">GPU: {systemMetrics.gpu}%</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Target className="w-3 h-3 text-green-400" />
-                      <span className="text-slate-300">MEM: {systemMetrics.memory}%</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <TrendingUp className="w-3 h-3 text-blue-400" />
-                      <span className="text-slate-300">DC: {systemMetrics.drawCalls}</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Status Indicators */}
-                <div className="flex items-center justify-center sm:justify-start gap-4 text-xs">
-                  <div className="flex items-center gap-2">
-                    <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
-                    <span className="text-slate-400">Engine Active</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></div>
-                    <span className="text-slate-400">{gameProjects.length} Projects</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Enhanced Tab Navigation */}
-            <div className="flex flex-wrap gap-2 mt-6">
-              {[
-                { id: 'projects', label: 'Game Projects', icon: <Award className="w-4 h-4" /> },
-                { id: 'engine', label: 'Engine Console', icon: <Code className="w-4 h-4" /> },
-                { id: 'demo', label: '3D Playground', icon: <Eye className="w-4 h-4" /> },
-                { id: 'skills', label: 'Tech Stack', icon: <Zap className="w-4 h-4" /> }
-              ].map((tab) => (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id as any)}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-300 ${
-                    activeTab === tab.id
-                      ? 'bg-gradient-to-r from-orange-500/20 to-red-500/20 border border-orange-500/50 text-orange-400 shadow-lg shadow-orange-500/20'
-                      : 'bg-slate-800/30 border border-slate-600/50 text-slate-300 hover:text-white hover:bg-slate-700/40 hover:border-slate-500/50'
+          <div className="flex flex-wrap gap-2">
+            {[
+              { id: 'projects', label: 'Game Projects', icon: <Award className="w-4 h-4" /> },
+              { id: 'engine', label: 'Engine Console', icon: <Code className="w-4 h-4" /> },
+              { id: 'demo', label: '3D Playground', icon: <Eye className="w-4 h-4" /> },
+              { id: 'skills', label: 'Tech Stack', icon: <Zap className="w-4 h-4" /> }
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id as any)}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-300 ${
+                  activeTab === tab.id
+                    ? 'bg-gradient-to-r from-orange-500/20 to-red-500/20 border border-orange-500/50 text-orange-400 shadow-lg shadow-orange-500/20'
+                    : 'bg-slate-800/30 border border-slate-600/50 text-slate-300 hover:text-white hover:bg-slate-700/40 hover:border-slate-500/50'
                   }`}
                 >
                   {tab.icon}
@@ -1190,6 +1130,6 @@ const GameDevZone = () => {
       </div>
     </div>
   );
-}; 
+}
 
 export default GameDevZone;

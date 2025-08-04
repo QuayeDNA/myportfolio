@@ -25,7 +25,7 @@ const CommandCenter = (): JSX.Element => {
   const [isTyping, setIsTyping] = useState(false);
   const [hasInitialized, setHasInitialized] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const terminalRef = useRef<HTMLDivElement>(null);
+
   const contentRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -273,7 +273,7 @@ Type 'help' to see available commands or use the quick access buttons!`;
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white overflow-hidden">
+    <div className="h-full bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white overflow-hidden">
       {/* Background Effects */}
       <div
         className="absolute inset-0 opacity-20"
@@ -283,16 +283,7 @@ Type 'help' to see available commands or use the quick access buttons!`;
       ></div>
 
       {/* Main Container */}
-      <div className="relative z-10 h-screen flex flex-col">
-        {/* Header */}
-        <div className="flex-shrink-0 p-4 md:p-6 text-center border-b border-slate-700/50">
-          <h1 className="text-2xl md:text-4xl font-bold text-white mb-2 bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-            Command Center
-          </h1>
-          <p className="text-slate-300 text-sm md:text-base">
-            Interactive Terminal Interface
-          </p>
-        </div>
+      <div className="relative z-10 h-full flex flex-col">
 
         {/* Mobile Layout */}
         {isMobile ? (
@@ -416,11 +407,11 @@ Type 'help' to see available commands or use the quick access buttons!`;
                     </div>
                     <Terminal className="w-4 h-4 text-slate-400" />
                     <span className="text-slate-400 text-sm">
-                      David's Terminal
+                      David&apos;s Terminal
                     </span>
                   </div>
                   <div className="text-xs text-slate-500">
-                    Type 'help' for commands
+                    Type &apos;help&apos; for commands
                   </div>
                 </div>
 
@@ -485,7 +476,7 @@ Type 'help' to see available commands or use the quick access buttons!`;
               </div>
 
               <div className="space-y-3 flex-1">
-                {quickActions.map((action, index) => (
+                {quickActions.map((action, _index) => (
                   <button
                     key={action.label}
                     onClick={() => handleCommand(action.command)}

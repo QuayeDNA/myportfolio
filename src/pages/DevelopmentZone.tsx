@@ -1,11 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { 
   Code, 
   Github, 
   ExternalLink, 
   Terminal, 
-  Database, 
-  Cpu, 
   Zap, 
   Activity, 
   GitBranch,
@@ -13,7 +11,6 @@ import {
   RotateCcw,
   Settings,
   Monitor,
-  Server,
   Layers,
   Globe,
   CheckCircle,
@@ -24,7 +21,6 @@ import {
 const DevelopmentZone = (): JSX.Element => {
   const [activeTab, setActiveTab] = useState<'projects' | 'skills' | 'editor'>('projects');
   const [isCompiling, setIsCompiling] = useState(false);
-  const [systemStatus, setSystemStatus] = useState({ cpu: 23, memory: 67, disk: 45 });
   const [codeOutput, setCodeOutput] = useState('');
 
   const projects = [
@@ -157,52 +153,13 @@ const DevelopmentZone = (): JSX.Element => {
     });
   };
 
-  // Update system status
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setSystemStatus({
-        cpu: Math.floor(Math.random() * 30) + 15,
-        memory: Math.floor(Math.random() * 20) + 60,
-        disk: Math.floor(Math.random() * 10) + 40
-      });
-    }, 3000);
-    return () => clearInterval(interval);
-  }, []);
+
 
   return (
     <div className="h-full flex flex-col bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white overflow-hidden">
-      {/* Header */}
-      <div className="flex-shrink-0 pt-20 md:pt-6 p-6 border-b border-slate-700/50">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl md:text-4xl font-bold text-white mb-2 bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent">
-              Development Zone
-            </h1>
-            <p className="text-slate-300 flex items-center gap-2">
-              <Terminal className="w-4 h-4 text-green-400" />
-              Code Editor & Project Showcase
-            </p>
-          </div>
-          
-          {/* System Status */}
-          <div className="hidden md:flex items-center gap-4 bg-slate-800/50 backdrop-blur-sm rounded-lg border border-slate-600 p-3">
-            <div className="flex items-center gap-2">
-              <Cpu className="w-4 h-4 text-blue-400" />
-              <span className="text-xs text-slate-300">CPU: {systemStatus.cpu}%</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Database className="w-4 h-4 text-purple-400" />
-              <span className="text-xs text-slate-300">RAM: {systemStatus.memory}%</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Server className="w-4 h-4 text-orange-400" />
-              <span className="text-xs text-slate-300">Disk: {systemStatus.disk}%</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Tab Navigation */}
-        <div className="flex gap-2 mt-6">
+      {/* Tab Navigation */}
+      <div className="flex-shrink-0 p-6 border-b border-slate-700/50">
+        <div className="flex gap-2">
           {[
             { id: 'projects', label: 'Projects', icon: <GitBranch className="w-4 h-4" /> },
             { id: 'skills', label: 'Skills', icon: <Zap className="w-4 h-4" /> },
