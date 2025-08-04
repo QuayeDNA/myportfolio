@@ -15,8 +15,6 @@ import {
   Code, 
   Eye, 
   Clock, 
-  CheckCircle, 
-  AlertCircle,
   Volume2,
   VolumeX,
   Maximize2,
@@ -335,14 +333,7 @@ const GameDevZone = () => {
     return () => clearInterval(interval);
   }, []);
 
-  const getStatusIcon = (status: string) => {
-    switch (status) {
-      case 'live': return <CheckCircle className="w-4 h-4 text-green-400" />;
-      case 'development': return <Clock className="w-4 h-4 text-yellow-400" />;
-      case 'beta': return <AlertCircle className="w-4 h-4 text-orange-400" />;
-      default: return <Activity className="w-4 h-4 text-blue-400" />;
-    }
-  };
+ 
 
   const getPlatformIcon = (platform: string) => {
     switch (platform.toLowerCase()) {
@@ -1014,7 +1005,7 @@ const GameDevZone = () => {
                     { category: 'Web Graphics', count: 2, color: 'from-purple-500 to-pink-500', icon: <Globe className="w-5 h-5" /> },
                     { category: 'Programming', count: 1, color: 'from-orange-500 to-red-500', icon: <Code className="w-5 h-5" /> },
                     { category: 'Systems', count: 4, color: 'from-blue-500 to-cyan-500', icon: <Activity className="w-5 h-5" /> }
-                  ].map((category, idx) => (
+                  ].map((category) => (
                     <div
                       key={category.category}
                       className="bg-slate-800/30 backdrop-blur-sm rounded-lg border border-slate-600/50 p-4 hover:border-slate-500/50 transition-all duration-300 group"
