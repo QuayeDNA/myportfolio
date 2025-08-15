@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
+import PropTypes from 'prop-types';
+
 
 interface TerminalProps {
   className?: string;
@@ -9,16 +11,6 @@ interface Command {
   output: string[];
   timestamp: Date;
 }
-
-const INITIAL_COMMANDS = [
-  'help',
-  'about',
-  'skills',
-  'projects',
-  'contact',
-  'clear',
-  'exit'
-];
 
 const Terminal: React.FC<TerminalProps> = ({ className = '' }) => {
   const [history, setHistory] = useState<Command[]>([]);
@@ -189,11 +181,14 @@ const Terminal: React.FC<TerminalProps> = ({ className = '' }) => {
         bg-black/90 backdrop-blur-sm border border-green-500/30 
         rounded-lg p-4 font-mono text-sm text-green-400 
         h-96 overflow-y-auto scrollbar-thin scrollbar-thumb-green-500/50
-        cursor-text ${className}
+        cursor-text transition-all duration-500 ease-out
+        hover:border-green-500/50 hover:shadow-lg hover:shadow-green-500/20
+        ${className}
       `}
       style={{
         fontFamily: 'JetBrains Mono, Consolas, Monaco, monospace',
         boxShadow: '0 0 20px rgba(34, 197, 94, 0.3)',
+        animation: 'scaleIn 0.6s ease-out'
       }}
     >
       {/* Terminal Header */}
@@ -272,6 +267,10 @@ const Terminal: React.FC<TerminalProps> = ({ className = '' }) => {
       </div>
     </div>
   );
+};
+
+Terminal.propTypes = {
+  className: PropTypes.string
 };
 
 export default Terminal;
