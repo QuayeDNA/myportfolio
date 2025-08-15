@@ -1,40 +1,90 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from 'react';
+import { ComponentShowcase } from './components/ComponentShowcase';
+import { PortfolioPageEnhanced } from './pages/PortfolioPageEnhanced';
+import { LandingPage } from './pages/LandingPage';
+import './App.css';
+
+// Unified Navigation Component
+const UnifiedNavigation = ({ 
+  currentView, 
+  onViewChange 
+}: { 
+  currentView: string; 
+  onViewChange: (view: 'home' | 'portfolio' | 'components') => void;
+}) => {
+  return (
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-neutral-900/95 backdrop-blur-sm border-b border-neutral-800">
+      <div className="max-w-7xl mx-auto px-6 py-4">
+        <div className="flex justify-between items-center">
+          <button 
+            className="text-xl font-bold text-white hover:text-primary-400 transition-colors"
+            onClick={() => onViewChange('home')}
+          >
+            David Quaye
+          </button>
+          
+          <div className="flex gap-6">
+            <button
+              onClick={() => onViewChange('home')}
+              className={`px-4 py-2 rounded-md transition-all ${
+                currentView === 'home'
+                  ? 'bg-primary-600 text-white'
+                  : 'text-neutral-300 hover:text-white hover:bg-neutral-800'
+              }`}
+            >
+              Home
+            </button>
+            <button
+              onClick={() => onViewChange('portfolio')}
+              className={`px-4 py-2 rounded-md transition-all ${
+                currentView === 'portfolio'
+                  ? 'bg-primary-600 text-white'
+                  : 'text-neutral-300 hover:text-white hover:bg-neutral-800'
+              }`}
+            >
+              Portfolio
+            </button>
+            <button
+              onClick={() => onViewChange('components')}
+              className={`px-4 py-2 rounded-md transition-all ${
+                currentView === 'components'
+                  ? 'bg-primary-600 text-white'
+                  : 'text-neutral-300 hover:text-white hover:bg-neutral-800'
+              }`}
+            >
+              Design System
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
+};
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [currentView, setCurrentView] = useState<'home' | 'portfolio' | 'components'>('home');
+
+  const renderCurrentView = () => {
+    switch (currentView) {
+      case 'home':
+        return <LandingPage onNavigate={setCurrentView} />;
+      case 'portfolio':
+        return <PortfolioPageEnhanced />;
+      case 'components':
+        return <ComponentShowcase />;
+      default:
+        return <LandingPage onNavigate={setCurrentView} />;
+    }
+  };
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white flex flex-col items-center justify-center">
-      <div className="flex space-x-8 mb-8">
-        <a href="https://vitejs.dev" target="_blank" className="transition-transform hover:scale-110">
-          <img src={viteLogo} className="logo h-24 p-6" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank" className="transition-transform hover:scale-110">
-          <img src={reactLogo} className="logo h-24 p-6 animate-spin" alt="React logo" />
-        </a>
+    <div className="min-h-screen bg-neutral-900">
+      <UnifiedNavigation currentView={currentView} onViewChange={setCurrentView} />
+      <div className="pt-20">
+        {renderCurrentView()}
       </div>
-      <h1 className="text-5xl font-bold mb-8 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
-        Vite + React + Tailwind v4
-      </h1>
-      <div className="bg-gray-800 p-8 rounded-lg shadow-lg">
-        <button 
-          onClick={() => setCount((count) => count + 1)}
-          className="px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg font-semibold transition-colors duration-200"
-        >
-          count is {count}
-        </button>
-        <p className="mt-4 text-gray-300">
-          Edit <code className="bg-gray-700 px-2 py-1 rounded">src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="mt-8 text-gray-400">
-        Click on the Vite and React logos to learn more
-      </p>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
