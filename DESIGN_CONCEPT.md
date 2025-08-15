@@ -359,7 +359,7 @@ cd david-portfolio
 npm install react-router-dom framer-motion
 npm install @tanstack/react-query zustand
 npm install react-hook-form @hookform/resolvers zod
-npm install tailwindcss postcss autoprefixer
+npm install tailwindcss @tailwindcss/vite
 npm install lucide-react @headlessui/react
 
 # Install development dependencies
@@ -370,8 +370,8 @@ npm install -D playwright @playwright/test
 npm install -D prettier eslint eslint-plugin-react-hooks
 npm install -D husky lint-staged
 
-# Initialize Tailwind CSS
-npx tailwindcss init -p
+# Setup Tailwind CSS v4 with Vite plugin (no config file needed!)
+# Tailwind v4 automatically handles everything through the Vite plugin
 ```
 
 #### Step 1.2: Design System Foundation
@@ -443,54 +443,56 @@ export const designTokens = {
 export type DesignTokens = typeof designTokens;
 ```
 
-#### Step 1.3: Tailwind Configuration
+#### Step 1.3: Tailwind CSS v4 Integration
 
+Tailwind CSS v4 has been completely redesigned for simplicity and performance:
+
+**Key Changes in v4:**
+- No `tailwind.config.js` file needed
+- Single `@import "tailwindcss"` statement replaces `@tailwind` directives
+- Automatic optimization and tree-shaking
+- Native CSS nesting support
+- Built-in container queries
+- Enhanced performance with zero-config approach
+
+**Setup Process:**
+
+1. **Vite Configuration** (already included):
 ```typescript
-// tailwind.config.js
-import { designTokens } from './src/constants/design-tokens';
+// vite.config.ts
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react-swc'
+import tailwindcss from '@tailwindcss/vite'
 
-/** @type {import('tailwindcss').Config} */
-export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
-  theme: {
-    extend: {
-      colors: designTokens.colors,
-      fontFamily: designTokens.typography.fontFamily,
-      fontSize: designTokens.typography.fontSize,
-      spacing: designTokens.spacing,
-      transitionTimingFunction: {
-        'smooth': 'cubic-bezier(0.4, 0, 0.2, 1)',
-        'bounce': 'cubic-bezier(0.68, -0.55, 0.265, 1.55)',
-      },
-      animation: {
-        'fade-in': 'fadeIn 0.5s ease-in-out',
-        'slide-up': 'slideUp 0.3s ease-out',
-        'scale-in': 'scaleIn 0.2s ease-out',
-      },
-      keyframes: {
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
-        slideUp: {
-          '0%': { transform: 'translateY(20px)', opacity: '0' },
-          '100%': { transform: 'translateY(0)', opacity: '1' },
-        },
-        scaleIn: {
-          '0%': { transform: 'scale(0.9)', opacity: '0' },
-          '100%': { transform: 'scale(1)', opacity: '1' },
-        },
-      },
-    },
-  },
+export default defineConfig({
   plugins: [
-    require('@tailwindcss/typography'),
-    require('@tailwindcss/forms'),
+    react(),
+    tailwindcss(), // This is all you need!
   ],
-}
+})
+```
+
+2. **CSS Import** (replaces old @tailwind directives):
+```css
+/* src/index.css */
+@import "tailwindcss";
+
+/* Your custom styles... */
+```
+
+3. **Enhanced Features Available**:
+- Native CSS variables integration
+- Automatic dark mode support
+- Built-in container queries
+- Advanced animation utilities
+- Optimized bundle size
+- TypeScript support out of the box
+
+**Benefits of v4:**
+- **Zero Configuration**: No config file to maintain
+- **Better Performance**: Faster builds and smaller bundles
+- **Modern CSS**: Native CSS features support
+- **Developer Experience**: Simplified setup and debugging
 ```
 
 ### Phase 2: Core Architecture Setup (Week 2)
