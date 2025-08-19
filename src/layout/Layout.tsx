@@ -7,9 +7,9 @@ interface LayoutProps {
 
 const Layout = ({ children }: LayoutProps) => {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-neutral-900 font-body">
       <Header />
-      <main className="flex-1">
+      <main className="max-w-7xl mx-auto flex-1 text-neutral-100">
         {children}
       </main>
       <Footer />

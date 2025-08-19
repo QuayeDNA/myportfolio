@@ -1,8 +1,10 @@
 const Footer = () => {
   return (
-    <footer className="bg-neutral-900 text-white p-4 mt-auto">
-      <div className="max-w-7xl mx-auto text-center">
-        <p>&copy; 2025 David Quaye. All rights reserved.</p>
+    <footer className="text-neutral-300 shadow-inner border-t border-neutral-800 mt-auto">
+      <div className="mx-auto px-section-md py-component-xl text-center">
+        <p className="font-body text-sm">
+          &copy; 2025 David Quaye. All rights reserved.
+        </p>
       </div>
     </footer>
   );

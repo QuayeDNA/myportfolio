@@ -1,8 +1,13 @@
 const Header = () => {
   return (
-    <header className="bg-neutral-900 text-white p-4">
-      <div className="max-w-7xl mx-auto">
-        <h1 className="text-2xl font-bold">David Quaye</h1>
+    <header className="text-neutral-0 shadow-md">
+      <div className="flex items-center justify-between mx-auto px-section-md py-component-lg">
+        <h1 className="text-2xl font-heading font-bold text-primary-400 hover:text-primary-300 transition-colors">
+          David Quaye
+        </h1>
+        <button>
+          <span className="sr-only">App Icon</span>
+        </button>
       </div>
     </header>
   );
