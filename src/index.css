@@ -164,22 +164,27 @@ code, pre {
   /* Glass morphism utilities - enhanced for dark theme */
   .backdrop-blur-xs {
     backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
   }
 
   .backdrop-blur-sm {
     backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
   }
 
   .backdrop-blur-md {
     backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
 
   .backdrop-blur-lg {
     backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
   }
 
   .backdrop-blur-xl {
     backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
   }
 
   /* Glow effects using design system colors */
@@ -237,6 +242,15 @@ code, pre {
     background: linear-gradient(#1e293b, #1e293b) padding-box,
                 linear-gradient(135deg, #3b82f6, #1d4ed8) border-box;
   }
+}
+
+.test-glass {
+background: rgba(255, 255, 255, 0.2);
+border-radius: 16px;
+box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+backdrop-filter: blur(5px);
+-webkit-backdrop-filter: blur(5px);
+border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 
