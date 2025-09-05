@@ -45,7 +45,7 @@ export const ImageCarousel: React.FC<ImageCarouselProps> = ({
       {showCloseButton && onClose && (
         <button
           onClick={onClose}
-          className="absolute top-2 right-2 z-10 bg-black bg-opacity-50 text-white p-2 rounded-full hover:bg-opacity-70 transition-all"
+          className="absolute top-2 right-2 z-10 bg-black/50 text-white p-2 rounded-full hover:bg-opacity-70 transition-all"
         >
           <X size={20} />
         </button>
@@ -64,13 +64,13 @@ export const ImageCarousel: React.FC<ImageCarouselProps> = ({
           <>
             <button
               onClick={goToPrevious}
-              className="absolute left-1 sm:left-2 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-2 sm:p-3 rounded-full hover:bg-opacity-70 active:bg-opacity-80 transition-all touch-manipulation"
+              className="absolute left-1 sm:left-2 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-2 sm:p-3 rounded-full hover:bg-opacity-70 active:bg-opacity-80 transition-all touch-manipulation"
             >
               <ChevronLeft size={18} className="sm:w-5 sm:h-5" />
             </button>
             <button
               onClick={goToNext}
-              className="absolute right-1 sm:right-2 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-2 sm:p-3 rounded-full hover:bg-opacity-70 active:bg-opacity-80 transition-all touch-manipulation"
+              className="absolute right-1 sm:right-2 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-2 sm:p-3 rounded-full hover:bg-opacity-70 active:bg-opacity-80 transition-all touch-manipulation"
             >
               <ChevronRight size={18} className="sm:w-5 sm:h-5" />
             </button>
@@ -79,7 +79,7 @@ export const ImageCarousel: React.FC<ImageCarouselProps> = ({
 
         {/* Image Counter */}
         {images.length > 1 && (
-          <div className="absolute bottom-1 sm:bottom-2 right-1 sm:right-2 bg-black bg-opacity-50 text-white px-2 py-1 rounded text-xs sm:text-sm">
+          <div className="absolute bottom-1 sm:bottom-2 right-1 sm:right-2 bg-black/50 text-white px-2 py-1 rounded text-xs sm:text-sm">
             {currentIndex + 1} / {images.length}
           </div>
         )}
