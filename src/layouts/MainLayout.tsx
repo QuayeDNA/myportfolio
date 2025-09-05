@@ -32,7 +32,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
       <div className={`
         ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'} 
         lg:translate-x-0 
-        fixed lg:static 
+        fixed
         w-80 md:w-72 sm:w-64
         bg-gradient-to-b from-green-800 to-green-900 
         h-screen 
@@ -44,14 +44,14 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
       </div>
       
       {/* Main Content Area */}
-      <div className="flex-1">
+      <div className="flex-1 lg:ml-80 lg:mr-20">
         <main className="min-h-screen overflow-y-auto pt-16 lg:pt-0">
           {children}
         </main>
       </div>
       
       {/* Right Sidebar - Navigation */}
-      <div className="hidden lg:block fixed right-0 w-20 bg-gray-800 border-l border-gray-700 h-screen">
+      <div className="hidden lg:block fixed right-0 w-20 bg-gray-800 border-l border-gray-700 h-screen z-30">
         <RightSidebar />
       </div>
 

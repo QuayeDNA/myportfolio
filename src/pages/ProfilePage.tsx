@@ -3,7 +3,7 @@ import React from 'react';
 export const ProfilePage: React.FC = () => {
   return (
     <div className="p-4 md:p-6 lg:p-8 text-white pb-20 lg:pb-8">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div className="mb-6 lg:mb-8">
           <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-3 lg:mb-4 text-green-400">PROFILE</h1>
