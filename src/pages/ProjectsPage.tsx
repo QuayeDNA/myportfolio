@@ -80,56 +80,56 @@ export const ProjectsPage: React.FC = () => {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8 lg:mb-12">
-          <div className="mb-6 lg:mb-8">
-            <div className="flex items-start justify-between mb-4">
-              <div className="flex-1">
-                <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-3 lg:mb-4 text-green-400">
-                  PROJECTS
-                </h1>
-                <div className="w-12 md:w-14 lg:w-16 h-1 bg-green-500 mb-4 lg:mb-6"></div>
-                <p className="text-gray-300 text-lg max-w-2xl">
-                  Explore my portfolio of work across software development, UI/UX design, 
-                  game development, and academic projects.
-                </p>
-              </div>
-              
-              {/* Enhanced Controls */}
-              <div className="flex items-center space-x-3 flex-shrink-0">
-                {/* Command Palette Trigger */}
-                <button
-                  onClick={openCommandPalette}
-                  className="flex items-center space-x-2 px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded-xl transition-all duration-300 text-gray-300 hover:text-white border border-gray-600 hover:border-gray-500 group"
-                  title="Open Command Palette (Ctrl+K)"
-                >
-                  <Command className="w-5 h-5" />
-                  <span className="hidden lg:inline">Quick Actions</span>
-                  <kbd className="hidden sm:inline-block px-2 py-1 bg-gray-700 rounded text-xs">⌘K</kbd>
-                </button>
+        <div className="mb-6 lg:mb-8">
+          <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-4 gap-4">
+            <div className="flex-1">
+              <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-3 lg:mb-4 text-green-400">
+                PROJECTS
+              </h1>
+              <div className="w-12 md:w-14 lg:w-16 h-1 bg-green-500 mb-4 lg:mb-6"></div>
+              <p className="text-gray-300 text-sm md:text-base lg:text-lg max-w-2xl leading-relaxed">
+                Explore my portfolio of work across software development, UI/UX design, 
+                game development, and academic projects.
+              </p>
+            </div>
+            
+            {/* Enhanced Controls */}
+            <div className="flex items-center justify-center lg:justify-end gap-2 lg:gap-3 flex-wrap lg:flex-nowrap">
+              {/* Command Palette Trigger */}
+              <button
+                onClick={openCommandPalette}
+                className="flex items-center space-x-1 lg:space-x-2 px-3 lg:px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded-xl transition-all duration-300 text-gray-300 hover:text-white border border-gray-600 hover:border-gray-500 group text-sm"
+                title="Open Command Palette (Ctrl+K)"
+              >
+                <Command className="w-4 h-4 lg:w-5 lg:h-5" />
+                <span className="hidden md:inline lg:hidden xl:inline">Quick</span>
+                <span className="hidden lg:inline xl:hidden">Actions</span>
+                <kbd className="hidden md:inline-block px-1.5 py-0.5 lg:px-2 lg:py-1 bg-gray-700 rounded text-xs">⌘K</kbd>
+              </button>
 
-                {/* 3D Globe Toggle */}
-                <button
-                  onClick={() => setShowGlobe(!showGlobe)}
-                  className={`flex items-center space-x-2 px-4 py-2 rounded-xl transition-all duration-300 border ${
-                    showGlobe 
-                      ? 'bg-green-600 text-white border-green-500 shadow-lg' 
-                      : 'bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-white border-gray-600 hover:border-gray-500'
-                  }`}
-                  title="Toggle 3D Project Globe"
-                >
-                  <Sparkles className="w-5 h-5" />
-                  <span className="hidden lg:inline">3D View</span>
-                </button>
+              {/* 3D Globe Toggle */}
+              <button
+                onClick={() => setShowGlobe(!showGlobe)}
+                className={`flex items-center space-x-1 lg:space-x-2 px-3 lg:px-4 py-2 rounded-xl transition-all duration-300 border text-sm ${
+                  showGlobe 
+                    ? 'bg-green-600 text-white border-green-500 shadow-lg' 
+                    : 'bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-white border-gray-600 hover:border-gray-500'
+                }`}
+                title="Toggle 3D Project Globe"
+              >
+                <Sparkles className="w-4 h-4 lg:w-5 lg:h-5" />
+                <span className="hidden md:inline lg:hidden xl:inline">3D</span>
+                <span className="hidden lg:inline xl:hidden">View</span>
+              </button>
 
-                {/* Theme Switcher */}
-                <ThemeSwitcher 
-                  currentTheme={currentTheme} 
-                  onThemeChange={handleThemeChange} 
-                />
-              </div>
+              {/* Theme Switcher */}
+              <ThemeSwitcher 
+                currentTheme={currentTheme} 
+                onThemeChange={handleThemeChange} 
+              />
             </div>
           </div>
-
-          {/* 3D Project Globe */}
+        </div>          {/* 3D Project Globe */}
           {showGlobe && (
             <div className="mb-8 lg:mb-12">
               <ProjectGlobe onProjectSelect={handleProjectSelectFromGlobe} />

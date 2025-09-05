@@ -117,26 +117,6 @@ export const ProjectGlobe: React.FC<ProjectGlobeProps> = ({ onProjectSelect }) =
 
     // Set loading to false
     setIsLoading(false);
-
-    // Add mouse event listeners
-    const mount = mountRef.current;
-    mount.addEventListener('mousedown', handleMouseDown);
-    mount.addEventListener('mousemove', handleMouseMove);
-    mount.addEventListener('mouseup', handleMouseUp);
-    mount.addEventListener('click', handleClick);
-
-    // Add resize listener
-    window.addEventListener('resize', handleResize);
-
-    return () => {
-      if (mount) {
-        mount.removeEventListener('mousedown', handleMouseDown);
-        mount.removeEventListener('mousemove', handleMouseMove);
-        mount.removeEventListener('mouseup', handleMouseUp);
-        mount.removeEventListener('click', handleClick);
-      }
-      window.removeEventListener('resize', handleResize);
-    };
   }, []);
 
   // Add particles for ambience
@@ -250,33 +230,50 @@ export const ProjectGlobe: React.FC<ProjectGlobeProps> = ({ onProjectSelect }) =
   };
 
   // Mouse event handlers
-  const handleMouseDown = (event: MouseEvent) => {
+  const handleMouseDown = useCallback((event: MouseEvent) => {
+    event.preventDefault();
     isDraggingRef.current = true;
     setIsAutoRotating(false);
     mouseRef.current = { x: event.clientX, y: event.clientY };
-  };
+  }, []);
 
-  const handleMouseMove = (event: MouseEvent) => {
+  const handleMouseMove = useCallback((event: MouseEvent) => {
+    event.preventDefault();
     if (isDraggingRef.current) {
       const deltaX = event.clientX - mouseRef.current.x;
       const deltaY = event.clientY - mouseRef.current.y;
 
-      targetRotationRef.current.y += deltaX * 0.01;
-      targetRotationRef.current.x += deltaY * 0.01;
+      targetRotationRef.current.y += deltaX * 0.005;
+      targetRotationRef.current.x -= deltaY * 0.005;
+
+      // Clamp vertical rotation to prevent flipping
+      targetRotationRef.current.x = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, targetRotationRef.current.x));
 
       mouseRef.current = { x: event.clientX, y: event.clientY };
     } else {
       // Handle hover detection
       handleHover(event);
     }
-  };
+  }, []);
 
-  const handleMouseUp = () => {
+  const handleMouseUp = useCallback(() => {
     isDraggingRef.current = false;
-  };
+  }, []);
 
-  const handleHover = (event: MouseEvent) => {
-    if (!mountRef.current || !cameraRef.current || !raycasterRef.current) return;
+  const handleWheel = useCallback((event: WheelEvent) => {
+    event.preventDefault();
+    if (!cameraRef.current) return;
+
+    const zoomSpeed = 0.7;
+    const minDistance = 2;
+    const maxDistance = 12;
+
+    cameraRef.current.position.z += event.deltaY * zoomSpeed * 0.01;
+    cameraRef.current.position.z = Math.max(minDistance, Math.min(maxDistance, cameraRef.current.position.z));
+  }, []);
+
+  const handleHover = useCallback((event: MouseEvent) => {
+    if (isDraggingRef.current || !mountRef.current || !cameraRef.current || !raycasterRef.current) return;
 
     const rect = mountRef.current.getBoundingClientRect();
     const mouse = new THREE.Vector2(
@@ -304,9 +301,9 @@ export const ProjectGlobe: React.FC<ProjectGlobeProps> = ({ onProjectSelect }) =
       setHoveredProject(null);
       document.body.style.cursor = 'default';
     }
-  };
+  }, []);
 
-  const handleClick = (event: MouseEvent) => {
+  const handleClick = useCallback((event: MouseEvent) => {
     if (isDraggingRef.current) return;
 
     if (!mountRef.current || !cameraRef.current || !raycasterRef.current) return;
@@ -333,7 +330,7 @@ export const ProjectGlobe: React.FC<ProjectGlobeProps> = ({ onProjectSelect }) =
       const project = intersectedObject.userData.project;
       onProjectSelect(project);
     }
-  };
+  }, [onProjectSelect]);
 
   // Animation loop
   const animate = useCallback(() => {
@@ -388,9 +385,34 @@ export const ProjectGlobe: React.FC<ProjectGlobeProps> = ({ onProjectSelect }) =
     rendererRef.current.setSize(width, height);
   }, []);
 
+  // Add event listeners
+  useEffect(() => {
+    if (!mountRef.current) return;
+
+    const mount = mountRef.current;
+    
+    mount.addEventListener('mousedown', handleMouseDown);
+    mount.addEventListener('mousemove', handleMouseMove);
+    mount.addEventListener('mouseup', handleMouseUp);
+    mount.addEventListener('click', handleClick);
+    mount.addEventListener('wheel', handleWheel, { passive: false });
+
+    // Global mouse up to handle mouse release outside the element
+    document.addEventListener('mouseup', handleMouseUp);
+
+    return () => {
+      mount.removeEventListener('mousedown', handleMouseDown);
+      mount.removeEventListener('mousemove', handleMouseMove);
+      mount.removeEventListener('mouseup', handleMouseUp);
+      mount.removeEventListener('click', handleClick);
+      mount.removeEventListener('wheel', handleWheel);
+      document.removeEventListener('mouseup', handleMouseUp);
+    };
+  }, [handleMouseDown, handleMouseMove, handleMouseUp, handleClick, handleWheel]);
+
   // Initialize scene on mount
   useEffect(() => {
-    const cleanup = initScene();
+    initScene();
     return () => {
       if (frameRef.current) {
         cancelAnimationFrame(frameRef.current);
@@ -398,7 +420,6 @@ export const ProjectGlobe: React.FC<ProjectGlobeProps> = ({ onProjectSelect }) =
       if (rendererRef.current && mountRef.current && mountRef.current.contains(rendererRef.current.domElement)) {
         mountRef.current.removeChild(rendererRef.current.domElement);
       }
-      cleanup?.();
     };
   }, [initScene]);
 
@@ -451,13 +472,13 @@ export const ProjectGlobe: React.FC<ProjectGlobeProps> = ({ onProjectSelect }) =
 
       {/* Hovered project info */}
       {hoveredProject && (
-        <div className="absolute bottom-4 left-4 right-4 z-10 bg-black/90 backdrop-blur-sm text-white p-4 rounded-xl shadow-2xl border border-slate-600">
-          <div className="flex items-start justify-between">
+        <div className="absolute bottom-2 sm:bottom-4 left-2 sm:left-4 right-2 sm:right-4 z-10 bg-black/90 backdrop-blur-sm text-white p-3 sm:p-4 rounded-xl shadow-2xl border border-slate-600">
+          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between">
             <div className="flex-1">
-              <h3 className="font-bold text-lg text-green-400">{hoveredProject.title}</h3>
-              <p className="text-sm text-slate-300 mb-2 capitalize">{hoveredProject.category}</p>
-              <p className="text-sm leading-relaxed">{hoveredProject.description}</p>
-              <div className="flex flex-wrap gap-1 mt-3">
+              <h3 className="font-bold text-base sm:text-lg text-green-400">{hoveredProject.title}</h3>
+              <p className="text-xs sm:text-sm text-slate-300 mb-2 capitalize">{hoveredProject.category}</p>
+              <p className="text-xs sm:text-sm leading-relaxed">{hoveredProject.description}</p>
+              <div className="flex flex-wrap gap-1 mt-2 sm:mt-3">
                 {hoveredProject.technologies.slice(0, 4).map((tech) => (
                   <span
                     key={tech}
@@ -468,8 +489,8 @@ export const ProjectGlobe: React.FC<ProjectGlobeProps> = ({ onProjectSelect }) =
                 ))}
               </div>
             </div>
-            <div className="ml-4 text-right">
-              <div className={`w-3 h-3 rounded-full mb-2`} 
+            <div className="mt-2 sm:mt-0 sm:ml-4 flex sm:flex-col items-center sm:items-end justify-between sm:justify-start sm:text-right">
+              <div className={`w-3 h-3 rounded-full sm:mb-2`} 
                    style={{ backgroundColor: categoryColors[hoveredProject.category] || '#00ff88' }}></div>
               <p className="text-xs text-slate-400">Click to explore</p>
             </div>
@@ -478,13 +499,19 @@ export const ProjectGlobe: React.FC<ProjectGlobeProps> = ({ onProjectSelect }) =
       )}
 
       {/* Instructions */}
-      <div className="absolute top-4 left-4 z-10 text-white/70 text-sm bg-black/50 backdrop-blur-sm px-3 py-2 rounded-lg">
-        <p className="flex items-center space-x-2">
+      <div className="absolute top-2 sm:top-4 left-2 sm:left-4 z-10 text-white/70 text-xs sm:text-sm bg-black/50 backdrop-blur-sm px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg">
+        <p className="flex items-center space-x-1 sm:space-x-2">
           <span>🖱️</span>
-          <span>Drag to rotate</span>
+          <span className="hidden sm:inline">Drag to rotate</span>
+          <span className="sm:hidden">Drag</span>
+          <span>•</span>
+          <span>🖲️</span>
+          <span className="hidden sm:inline">Scroll to zoom</span>
+          <span className="sm:hidden">Zoom</span>
           <span>•</span>
           <span>👆</span>
-          <span>Click projects to explore</span>
+          <span className="hidden sm:inline">Click projects</span>
+          <span className="sm:hidden">Click</span>
         </p>
       </div>
     </div>
