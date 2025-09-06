@@ -280,6 +280,7 @@ export const projects: Project[] = [
     shortDescription: "Professional mobile app icon design collection",
     category: "design",
     images: [
+      "/src/assets/projects/icon-collection.jpg",
       "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&h=600&fit=crop",
       "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&h=600&fit=crop",
     ],
@@ -384,4 +385,3 @@ export const projects: Project[] = [
     featured: true,
   },
 ];
-    
