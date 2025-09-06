@@ -42,25 +42,24 @@ export const navigationItems: NavItem[] = [
 // Demo skills data organized by categories
 export const skillsByCategory = {
   design: [
-    { id: 'photoshop', name: 'Photoshop', level: 90 },
+    { id: 'photoshop', name: 'Photoshop', level: 70 },
     { id: 'adobe-xd', name: 'Adobe XD', level: 85 },
     { id: 'figma', name: 'Figma', level: 88 },
-    { id: 'inkscape', name: 'InkScape', level: 85 },
-    { id: 'illustrator', name: 'Illustrator', level: 80 },
+    { id: 'inkscape', name: 'InkScape', level: 95 },
+    { id: 'illustrator', name: 'Illustrator', level: 60 },
   ],
   software: [
-    { id: 'javascript', name: 'JavaScript', level: 95 },
+    { id: 'javascript', name: 'JavaScript', level: 75 },
     { id: 'react', name: 'React', level: 90 },
+    { id: 'angular', name: 'Angular', level: 80 },
     { id: 'typescript', name: 'TypeScript', level: 85 },
     { id: 'nodejs', name: 'Node.js', level: 80 },
     { id: 'tailwind', name: 'Tailwind CSS', level: 95 },
   ],
   technical: [
     { id: 'git', name: 'Git', level: 90 },
-    { id: 'html-css', name: 'HTML/CSS', level: 95 },
-    { id: 'sql', name: 'SQL', level: 75 },
-    { id: 'java', name: 'Java', level: 70 },
-    { id: 'python', name: 'Python', level: 65 },
+    { id: 'aws', name: 'AWS', level: 55 }
+
   ],
   gamedev: [
     { id: 'unity', name: 'Unity', level: 75 },
@@ -71,25 +70,42 @@ export const skillsByCategory = {
   ]
 };
 
-// Legacy skills array (keeping for backward compatibility)
-export const demoSkills: Skill[] = [
-  // Technical Skills
-  { id: '1', name: 'InkScape', level: 85, category: 'technical' },
-  { id: '2', name: 'Photoshop', level: 90, category: 'design' },
-  { id: '3', name: 'JavaScript', level: 95, category: 'technical' },
-  { id: '4', name: 'Adobe XD', level: 80, category: 'design' },
-  { id: '5', name: 'React', level: 90, category: 'technical' },
-  { id: '6', name: 'Figma', level: 85, category: 'design' },
-  { id: '7', name: 'TypeScript', level: 85, category: 'technical' },
-  { id: '8', name: 'Node.js', level: 80, category: 'technical' },
-  { id: '9', name: 'Tailwind CSS', level: 95, category: 'technical' },
-  { id: '10', name: 'Git', level: 90, category: 'technical' },
-];
-
 // Contact information
 export const contactInfo = {
-  phone: '+233(0)20456 3234',
-  email: 'daviedout245@gmail.com',
-  github: '@QuayeGD',
-  linkedin: '@QuayeGD'
+  phone: '+233 592 078 372',
+  email: 'quayedavid245@gmail.com',
+  github: '@QuayeDNA',
+  linkedin: '@QuayeDNA'
 };
+
+// Services offered
+export const services = [
+  {
+    id: 'ui-ux-design',
+    title: 'UI/UX Design',
+    description: 'Creating intuitive and beautiful user interfaces with great user experience using Figma, Adobe XD, and modern design principles.',
+    icon: 'Palette',
+    color: 'from-purple-500 to-pink-500'
+  },
+  {
+    id: 'frontend-development',
+    title: 'Frontend Development',
+    description: 'Building responsive and interactive web applications using React, TypeScript, and modern frontend technologies.',
+    icon: 'Code',
+    color: 'from-blue-500 to-cyan-500'
+  },
+  {
+    id: 'graphic-design',
+    title: 'Graphic Design',
+    description: 'Designing visual content for branding, marketing, and digital media using industry-standard tools.',
+    icon: 'Image',
+    color: 'from-orange-500 to-red-500'
+  },
+  {
+    id: 'game-development',
+    title: 'Game Development',
+    description: 'Creating engaging games and interactive experiences using Unity, Godot, and GDevelop with pixel art and animation.',
+    icon: 'Gamepad2',
+    color: 'from-green-500 to-emerald-500'
+  }
+];

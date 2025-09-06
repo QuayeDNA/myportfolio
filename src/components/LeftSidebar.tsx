@@ -26,7 +26,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({ onClose }) => {
           {/* Profile Photo */}
           <div className="w-24 h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 mx-auto mb-4 lg:mb-6 rounded-full overflow-hidden border-4 border-green-600 shadow-lg">
             <img
-              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face"
+              src="/src/assets/profile.png"
               alt="Profile"
               className="w-full h-full object-cover"
             />
