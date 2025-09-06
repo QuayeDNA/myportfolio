@@ -1,14 +1,26 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { Code, Palette, Gamepad2, GraduationCap, Command, Sparkles } from 'lucide-react';
 import { ProjectCard } from '../components/ProjectCard';
 import { DesignGalleryCard } from '../components/DesignGalleryCard';
 import { ProjectModal } from '../components/ProjectModal';
-import { ProjectGlobe } from '../components/ProjectGlobe';
 import { CommandPalette } from '../components/CommandPalette';
 import { ThemeSwitcher, Theme } from '../components/ThemeSwitcher';
 import { projects, projectCategories } from '../constants/projectData';
 import { Project } from '../types/project';
 import { useCommandPalette } from '../hooks/useCommandPalette';
+
+// Lazy load the heavy 3D component
+const ProjectGlobe = lazy(() => import('../components/ProjectGlobe').then(module => ({ default: module.ProjectGlobe })));
+
+// Loading fallback for the 3D globe
+const GlobeLoadingFallback = () => (
+  <div className="flex items-center justify-center h-64 bg-gray-800/50 rounded-xl border border-gray-700">
+    <div className="text-center">
+      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-500 mx-auto mb-3"></div>
+      <p className="text-gray-400 text-sm">Loading 3D Project Globe...</p>
+    </div>
+  </div>
+);
 
 const iconMap = {
   Code,
@@ -132,7 +144,9 @@ export const ProjectsPage: React.FC = () => {
         </div>          {/* 3D Project Globe */}
           {showGlobe && (
             <div className="mb-8 lg:mb-12">
-              <ProjectGlobe onProjectSelect={handleProjectSelectFromGlobe} />
+              <Suspense fallback={<GlobeLoadingFallback />}>
+                <ProjectGlobe onProjectSelect={handleProjectSelectFromGlobe} />
+              </Suspense>
             </div>
           )}
 
