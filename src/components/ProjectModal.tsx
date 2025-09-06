@@ -43,7 +43,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onC
         }
       }}
     >
-      <div className="bg-gray-900 rounded-lg sm:rounded-2xl w-full max-w-sm sm:max-w-6xl h-[95vh] sm:max-h-[90vh] overflow-hidden shadow-2xl border border-gray-700 flex flex-col">
+      <div className="bg-gray-900 rounded-lg sm:rounded-2xl w-full max-w-sm sm:max-w-6xl max-h-[95vh] sm:max-h-[90vh] overflow-hidden shadow-2xl border border-gray-700 flex flex-col">
         {/* Modal Header */}
         <div className="flex items-center justify-between p-4 sm:p-6 border-b border-gray-700 flex-shrink-0">
           <div className="flex items-center space-x-2 sm:space-x-3 min-w-0 flex-1">
@@ -64,13 +64,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onC
         {/* Modal Content */}
         <div className="flex flex-col md:grid md:grid-cols-2 flex-1 min-h-0">
           {/* Images Panel */}
-          <div className="p-4 sm:p-6 md:border-r border-gray-700 flex-shrink-0 md:flex-1 md:overflow-y-auto">
+          <div className="flex-shrink-0 p-4 sm:p-6 md:border-r border-gray-700 bg-gray-950/50 overflow-y-auto">
             <ImageCarousel images={project.images} projectTitle={project.title} />
           </div>
 
           {/* Details Panel */}
-          <div className="p-4 sm:p-6 overflow-y-auto flex-1 md:flex-1">
-            <div className="space-y-6">
+          <div className="p-4 sm:p-6 overflow-y-auto flex-1">
+            <div className="space-y-4 sm:space-y-6">
               {/* Project Meta */}
               <div className="flex flex-col sm:flex-row sm:items-center sm:space-x-4 space-y-2 sm:space-y-0 text-sm text-gray-400">
                 <div className="flex items-center space-x-1">

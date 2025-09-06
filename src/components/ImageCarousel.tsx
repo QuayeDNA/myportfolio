@@ -52,11 +52,11 @@ export const ImageCarousel: React.FC<ImageCarouselProps> = ({
       )}
 
       {/* Main Image */}
-      <div className="relative overflow-hidden rounded-lg bg-gray-900">
+      <div className="relative overflow-hidden rounded-lg bg-gray-900 h-48 sm:h-64 md:h-80 lg:h-96 flex items-center justify-center">
         <img
           src={images[currentIndex]}
           alt={`${projectTitle} screenshot ${currentIndex + 1}`}
-          className="w-full h-48 sm:h-64 md:h-80 lg:h-96 object-cover transition-transform duration-300"
+          className="max-w-full max-h-full object-contain transition-transform duration-300 rounded-lg"
         />
         
         {/* Navigation Arrows */}

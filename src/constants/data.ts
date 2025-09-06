@@ -1,4 +1,4 @@
-import { NavItem, Skill } from '../types';
+import { NavItem } from '../types';
 
 // Navigation items for the right sidebar
 export const navigationItems: NavItem[] = [
