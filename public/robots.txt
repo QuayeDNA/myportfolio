@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://davidquaye.dev/sitemap.xml
+
+# Crawl-delay
+Crawl-delay: 1
+
+# Disallow common paths that don't need indexing
+Disallow: /assets/
+Disallow: /*.js$
+Disallow: /*.css$
+Disallow: /*.json$

@@ -1,0 +1,25 @@
+{
+  "name": "David Quaye - Portfolio",
+  "short_name": "David Quaye",
+  "description": "Full-stack developer and creative designer portfolio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#059669",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.svg",
+      "sizes": "180x180",
+      "type": "image/svg+xml"
+    }
+  ],
+  "categories": ["portfolio", "developer", "design"],
+  "lang": "en",
+  "scope": "/"
+}

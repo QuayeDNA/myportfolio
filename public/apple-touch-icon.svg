@@ -1,0 +1,19 @@
+<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="180" height="180" rx="40" fill="#059669"/>
+  
+  <!-- Letter Q -->
+  <path d="M67.5 61.875C67.5 52.4289 75.1789 44.75 84.625 44.75H95.375C104.821 44.75 112.5 52.4289 112.5 61.875V95.625C112.5 105.071 104.821 112.75 95.375 112.75H84.625C75.1789 112.75 67.5 105.071 67.5 95.625V61.875Z" fill="white"/>
+  <circle cx="90" cy="78.75" r="16.875" fill="#059669"/>
+  
+  <!-- Letter D tail -->
+  <path d="M106.875 101.25L123.75 118.125" stroke="white" stroke-width="11.25" stroke-linecap="round"/>
+  
+  <!-- Code brackets -->
+  <path d="M45 67.5L33.75 78.75L45 90" stroke="#10b981" stroke-width="8.4375" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M135 67.5L146.25 78.75L135 90" stroke="#10b981" stroke-width="8.4375" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Decorative dots -->
+  <circle cx="45" cy="135" r="4.5" fill="#10b981" opacity="0.6"/>
+  <circle cx="135" cy="45" r="4.5" fill="#10b981" opacity="0.6"/>
+</svg>
