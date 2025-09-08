@@ -1,13 +1,10 @@
 import React, { useState, lazy, Suspense } from 'react';
-import { Code, Palette, Gamepad2, GraduationCap, Command, Sparkles } from 'lucide-react';
+import { Code, Palette, Gamepad2, GraduationCap, Sparkles } from 'lucide-react';
 import { ProjectCard } from '../components/ProjectCard';
 import { DesignGalleryCard } from '../components/DesignGalleryCard';
 import { ProjectModal } from '../components/ProjectModal';
-import { CommandPalette } from '../components/CommandPalette';
-import { ThemeSwitcher, Theme } from '../components/ThemeSwitcher';
 import { projects, projectCategories } from '../constants/projectData';
 import { Project } from '../types/project';
-import { useCommandPalette } from '../hooks/useCommandPalette';
 
 // Lazy load the heavy 3D component
 const ProjectGlobe = lazy(() => import('../components/ProjectGlobe').then(module => ({ default: module.ProjectGlobe })));
@@ -33,11 +30,7 @@ export const ProjectsPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState('all');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [currentTheme, setCurrentTheme] = useState('cyber-green');
   const [showGlobe, setShowGlobe] = useState(false);
-  
-  // Command palette hook
-  const { isOpen: isCommandPaletteOpen, openCommandPalette, closeCommandPalette } = useCommandPalette();
 
   const filteredProjects = activeTab === 'all' 
     ? projects 
@@ -53,26 +46,9 @@ export const ProjectsPage: React.FC = () => {
     setSelectedProject(null);
   };
 
-  const handleThemeChange = (theme: Theme) => {
-    setCurrentTheme(theme.id);
-  };
-
   const handleProjectSelectFromGlobe = (project: Project) => {
     setSelectedProject(project);
     setIsModalOpen(true);
-  };
-
-  const handleNavigate = (path: string) => {
-    // Navigation logic here if using React Router
-    console.log('Navigate to:', path);
-  };
-
-  const handleProjectSelectFromPalette = (projectId: string) => {
-    const project = projects.find(p => p.id === projectId);
-    if (project) {
-      setSelectedProject(project);
-      setIsModalOpen(true);
-    }
   };
 
   const getLayoutForCategory = (category: string) => {
@@ -105,21 +81,8 @@ export const ProjectsPage: React.FC = () => {
               </p>
             </div>
             
-            {/* Enhanced Controls */}
-            <div className="flex items-center justify-center lg:justify-end gap-2 lg:gap-3 flex-wrap lg:flex-nowrap">
-              {/* Command Palette Trigger */}
-              <button
-                onClick={openCommandPalette}
-                className="flex items-center space-x-1 lg:space-x-2 px-3 lg:px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded-xl transition-all duration-300 text-gray-300 hover:text-white border border-gray-600 hover:border-gray-500 group text-sm"
-                title="Open Command Palette (Ctrl+K)"
-              >
-                <Command className="w-4 h-4 lg:w-5 lg:h-5" />
-                <span className="hidden md:inline lg:hidden xl:inline">Quick</span>
-                <span className="hidden lg:inline xl:hidden">Actions</span>
-                <kbd className="hidden md:inline-block px-1.5 py-0.5 lg:px-2 lg:py-1 bg-gray-700 rounded text-xs">⌘K</kbd>
-              </button>
-
-              {/* 3D Globe Toggle */}
+            {/* 3D Globe Toggle */}
+            <div className="flex items-center justify-center lg:justify-end">
               <button
                 onClick={() => setShowGlobe(!showGlobe)}
                 className={`flex items-center space-x-1 lg:space-x-2 px-3 lg:px-4 py-2 rounded-xl transition-all duration-300 border text-sm ${
@@ -133,12 +96,6 @@ export const ProjectsPage: React.FC = () => {
                 <span className="hidden md:inline lg:hidden xl:inline">3D</span>
                 <span className="hidden lg:inline xl:hidden">View</span>
               </button>
-
-              {/* Theme Switcher */}
-              <ThemeSwitcher 
-                currentTheme={currentTheme} 
-                onThemeChange={handleThemeChange} 
-              />
             </div>
           </div>
         </div>          {/* 3D Project Globe */}
@@ -315,7 +272,7 @@ export const ProjectsPage: React.FC = () => {
                   key={project.id}
                   project={project}
                   onClick={() => handleProjectClick(project)}
-                  layout={getLayoutForCategory(activeTab) as 'grid' | 'masonry'}
+                  layout={getLayoutForCategory(activeTab)}
                 />
               );
             })}
@@ -360,6 +317,7 @@ export const ProjectsPage: React.FC = () => {
       </div>
 
       {/* Project Modal */}
+      {/* Project Modal */}
       {selectedProject && (
         <ProjectModal
           project={selectedProject}
@@ -367,14 +325,6 @@ export const ProjectsPage: React.FC = () => {
           onClose={handleCloseModal}
         />
       )}
-
-      {/* Command Palette */}
-      <CommandPalette
-        isOpen={isCommandPaletteOpen}
-        onClose={closeCommandPalette}
-        onNavigate={handleNavigate}
-        onProjectSelect={handleProjectSelectFromPalette}
-      />
     </div>
   );
 };

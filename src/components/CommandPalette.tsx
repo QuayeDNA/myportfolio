@@ -1,13 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Search, Command, ArrowRight, Zap, User, Briefcase, Mail, Github, Linkedin, Download } from 'lucide-react';
+import { Search, Command, ArrowRight, Zap, User, Briefcase, Mail, Download, GraduationCap, Phone } from 'lucide-react';
 import { projects } from '../constants/projectData';
-
-interface CommandPaletteProps {
-  isOpen: boolean;
-  onClose: () => void;
-  onNavigate: (path: string) => void;
-  onProjectSelect?: (projectId: string) => void;
-}
+import { useCommandPalette } from '../contexts/CommandPaletteContext';
 
 interface Command {
   id: string;
@@ -19,16 +13,13 @@ interface Command {
   keywords: string[];
 }
 
-export const CommandPalette: React.FC<CommandPaletteProps> = ({ 
-  isOpen, 
-  onClose, 
-  onNavigate, 
-  onProjectSelect 
-}) => {
+export const CommandPalette: React.FC = () => {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [filteredCommands, setFilteredCommands] = useState<Command[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
+  
+  const { isOpen, closeCommandPalette, navigateToPage, selectProject } = useCommandPalette();
 
   // Define all available commands
   const commands: Command[] = [
@@ -38,7 +29,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       title: 'Go to Home',
       subtitle: 'Navigate to landing page',
       icon: <User className="w-4 h-4" />,
-      action: () => { onNavigate('/'); onClose(); },
+      action: () => { navigateToPage('/'); },
       category: 'navigation',
       keywords: ['home', 'landing', 'main', 'start']
     },
@@ -47,18 +38,48 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       title: 'View Projects',
       subtitle: 'Browse my portfolio',
       icon: <Briefcase className="w-4 h-4" />,
-      action: () => { onNavigate('/projects'); onClose(); },
+      action: () => { navigateToPage('/projects'); },
       category: 'navigation',
       keywords: ['projects', 'portfolio', 'work', 'showcase']
+    },
+    {
+      id: 'nav-education',
+      title: 'Education',
+      subtitle: 'View my educational background',
+      icon: <GraduationCap className="w-4 h-4" />,
+      action: () => { navigateToPage('/education'); },
+      category: 'navigation',
+      keywords: ['education', 'school', 'university', 'learning']
+    },
+    {
+      id: 'nav-experience',
+      title: 'Experience',
+      subtitle: 'View my work experience',
+      icon: <Briefcase className="w-4 h-4" />,
+      action: () => { navigateToPage('/experience'); },
+      category: 'navigation',
+      keywords: ['experience', 'work', 'career', 'jobs']
+    },
+    {
+      id: 'nav-contact',
+      title: 'Contact',
+      subtitle: 'Get in touch with me',
+      icon: <Phone className="w-4 h-4" />,
+      action: () => { navigateToPage('/contact'); },
+      category: 'navigation',
+      keywords: ['contact', 'reach', 'message', 'form']
     },
     
     // Quick Actions
     {
       id: 'action-contact',
-      title: 'Contact Me',
-      subtitle: 'Send me a message',
+      title: 'Email Me',
+      subtitle: 'Send me a direct message',
       icon: <Mail className="w-4 h-4" />,
-      action: () => { window.location.href = 'mailto:davidquaye.dev@gmail.com'; onClose(); },
+      action: () => { 
+        window.location.href = 'mailto:davidquaye.dev@gmail.com'; 
+        closeCommandPalette(); 
+      },
       category: 'actions',
       keywords: ['contact', 'email', 'message', 'hire', 'reach']
     },
@@ -70,10 +91,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       action: () => { 
         // Create a download link for resume
         const link = document.createElement('a');
-        link.href = '/resume.pdf'; // You'll need to add this file
+        link.href = '/Quaye David_CV.pdf';
         link.download = 'David_Quaye_Resume.pdf';
         link.click();
-        onClose();
+        closeCommandPalette();
       },
       category: 'actions',
       keywords: ['resume', 'cv', 'download', 'hire', 'experience']
@@ -84,8 +105,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       id: 'social-github',
       title: 'GitHub Profile',
       subtitle: 'View my repositories',
-      icon: <Github className="w-4 h-4" />,
-      action: () => { window.open('https://github.com/QuayeDNA', '_blank'); onClose(); },
+      icon: <Command className="w-4 h-4" />,
+      action: () => { 
+        window.open('https://github.com/QuayeDNA', '_blank'); 
+        closeCommandPalette(); 
+      },
       category: 'social',
       keywords: ['github', 'code', 'repositories', 'source']
     },
@@ -93,8 +117,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       id: 'social-linkedin',
       title: 'LinkedIn Profile',
       subtitle: 'Connect professionally',
-      icon: <Linkedin className="w-4 h-4" />,
-      action: () => { window.open('https://linkedin.com/in/david-quaye', '_blank'); onClose(); },
+      icon: <User className="w-4 h-4" />,
+      action: () => { 
+        window.open('https://linkedin.com/in/david-quaye', '_blank'); 
+        closeCommandPalette(); 
+      },
       category: 'social',
       keywords: ['linkedin', 'professional', 'network', 'connect']
     },
@@ -106,8 +133,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       subtitle: `${project.category} • ${project.year}`,
       icon: <Zap className="w-4 h-4" />,
       action: () => { 
-        onProjectSelect && onProjectSelect(project.id); 
-        onClose(); 
+        selectProject(project.id); 
       },
       category: 'projects' as const,
       keywords: [project.title.toLowerCase(), project.category, ...project.technologies.map(t => t.toLowerCase())]
@@ -165,14 +191,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           break;
         case 'Escape':
           e.preventDefault();
-          onClose();
+          closeCommandPalette();
           break;
       }
     };
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, filteredCommands, selectedIndex, onClose]);
+  }, [isOpen, filteredCommands, selectedIndex]);
 
   if (!isOpen) return null;
 

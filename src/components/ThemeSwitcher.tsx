@@ -1,165 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Palette, Check, Sparkles } from 'lucide-react';
+import { useTheme } from '../contexts/ThemeContext';
 
-export interface Theme {
-  id: string;
-  name: string;
-  description: string;
-  colors: {
-    primary: string;
-    secondary: string;
-    accent: string;
-    background: string;
-    surface: string;
-    text: string;
-    textSecondary: string;
-  };
-  gradients: {
-    primary: string;
-    secondary: string;
-    accent: string;
-  };
-}
-
-const themes: Theme[] = [
-  {
-    id: 'cyber-green',
-    name: 'Cyber Green',
-    description: 'Classic hacker aesthetic with vibrant green',
-    colors: {
-      primary: '#10b981',
-      secondary: '#059669',
-      accent: '#34d399',
-      background: '#111827',
-      surface: '#1f2937',
-      text: '#ffffff',
-      textSecondary: '#9ca3af',
-    },
-    gradients: {
-      primary: 'from-emerald-500 to-green-600',
-      secondary: 'from-green-400 to-emerald-500',
-      accent: 'from-green-300 to-emerald-400',
-    }
-  },
-  {
-    id: 'neon-purple',
-    name: 'Neon Purple',
-    description: 'Futuristic purple with electric vibes',
-    colors: {
-      primary: '#8b5cf6',
-      secondary: '#7c3aed',
-      accent: '#a78bfa',
-      background: '#0f0f23',
-      surface: '#1e1b3c',
-      text: '#ffffff',
-      textSecondary: '#a8a29e',
-    },
-    gradients: {
-      primary: 'from-purple-500 to-violet-600',
-      secondary: 'from-violet-400 to-purple-500',
-      accent: 'from-purple-300 to-violet-400',
-    }
-  },
-  {
-    id: 'ocean-blue',
-    name: 'Ocean Blue',
-    description: 'Deep ocean blues with cyan highlights',
-    colors: {
-      primary: '#0ea5e9',
-      secondary: '#0284c7',
-      accent: '#38bdf8',
-      background: '#0c1426',
-      surface: '#1e293b',
-      text: '#ffffff',
-      textSecondary: '#94a3b8',
-    },
-    gradients: {
-      primary: 'from-sky-500 to-blue-600',
-      secondary: 'from-blue-400 to-sky-500',
-      accent: 'from-sky-300 to-blue-400',
-    }
-  },
-  {
-    id: 'sunset-orange',
-    name: 'Sunset Orange',
-    description: 'Warm sunset with orange and red tones',
-    colors: {
-      primary: '#f97316',
-      secondary: '#ea580c',
-      accent: '#fb923c',
-      background: '#1a0f0a',
-      surface: '#2d1b16',
-      text: '#ffffff',
-      textSecondary: '#a8a29e',
-    },
-    gradients: {
-      primary: 'from-orange-500 to-red-600',
-      secondary: 'from-red-400 to-orange-500',
-      accent: 'from-orange-300 to-red-400',
-    }
-  },
-  {
-    id: 'rose-gold',
-    name: 'Rose Gold',
-    description: 'Elegant pink and gold combination',
-    colors: {
-      primary: '#f43f5e',
-      secondary: '#e11d48',
-      accent: '#fb7185',
-      background: '#1f0a13',
-      surface: '#2d1b21',
-      text: '#ffffff',
-      textSecondary: '#a8a29e',
-    },
-    gradients: {
-      primary: 'from-rose-500 to-pink-600',
-      secondary: 'from-pink-400 to-rose-500',
-      accent: 'from-rose-300 to-pink-400',
-    }
-  },
-];
-
-interface ThemeSwitcherProps {
-  currentTheme: string;
-  onThemeChange: (theme: Theme) => void;
-}
-
-export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({ currentTheme, onThemeChange }) => {
+export const ThemeSwitcher: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedTheme, setSelectedTheme] = useState(currentTheme);
+  const { currentTheme, themes, setTheme } = useTheme();
 
-  const handleThemeSelect = (theme: Theme) => {
-    setSelectedTheme(theme.id);
-    onThemeChange(theme);
-    
-    // Apply theme to CSS variables
-    const root = document.documentElement;
-    root.style.setProperty('--color-primary', theme.colors.primary);
-    root.style.setProperty('--color-secondary', theme.colors.secondary);
-    root.style.setProperty('--color-accent', theme.colors.accent);
-    root.style.setProperty('--color-background', theme.colors.background);
-    root.style.setProperty('--color-surface', theme.colors.surface);
-    root.style.setProperty('--color-text', theme.colors.text);
-    root.style.setProperty('--color-text-secondary', theme.colors.textSecondary);
-    
-    // Store in localStorage
-    localStorage.setItem('portfolio-theme', theme.id);
-    
+  const handleThemeSelect = (theme: typeof themes[0]) => {
+    setTheme(theme);
     setIsOpen(false);
   };
-
-  // Load theme from localStorage on mount
-  useEffect(() => {
-    const savedTheme = localStorage.getItem('portfolio-theme');
-    if (savedTheme) {
-      const theme = themes.find(t => t.id === savedTheme);
-      if (theme) {
-        handleThemeSelect(theme);
-      }
-    }
-  }, []);
-
-  const currentThemeData = themes.find(t => t.id === selectedTheme) || themes[0];
 
   return (
     <div className="relative">
@@ -170,10 +20,10 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({ currentTheme, onTh
         title="Switch Theme"
       >
         <Palette className="w-5 h-5" />
-        <span className="hidden sm:inline font-medium">{currentThemeData.name}</span>
+        <span className="hidden sm:inline font-medium">{currentTheme.name}</span>
         <div 
           className="w-4 h-4 rounded-full border-2 border-gray-400"
-          style={{ backgroundColor: currentThemeData.colors.primary }}
+          style={{ backgroundColor: currentTheme.colors.primary }}
         />
       </button>
 
@@ -196,7 +46,7 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({ currentTheme, onTh
                 key={theme.id}
                 onClick={() => handleThemeSelect(theme)}
                 className={`w-full p-4 rounded-xl transition-all duration-300 group relative overflow-hidden ${
-                  selectedTheme === theme.id
+                  currentTheme.id === theme.id
                     ? 'bg-gray-700 border-2 border-green-400'
                     : 'hover:bg-gray-800 border-2 border-transparent'
                 }`}
@@ -227,7 +77,7 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({ currentTheme, onTh
                   <div className="flex-1 text-left">
                     <div className="font-medium text-white flex items-center space-x-2">
                       <span>{theme.name}</span>
-                      {selectedTheme === theme.id && (
+                      {currentTheme.id === theme.id && (
                         <Check className="w-4 h-4 text-green-400" />
                       )}
                     </div>
@@ -252,13 +102,12 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({ currentTheme, onTh
 
       {/* Click outside to close */}
       {isOpen && (
-        <div 
-          className="fixed inset-0 z-40" 
+        <button 
+          className="fixed inset-0 z-40 bg-transparent border-0 p-0 cursor-default" 
           onClick={() => setIsOpen(false)}
+          aria-label="Close theme selector"
         />
       )}
     </div>
   );
 };
-
-export { themes };

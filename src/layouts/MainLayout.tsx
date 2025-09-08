@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { LeftSidebar } from '../components/LeftSidebar';
 import { RightSidebar } from '../components/RightSidebar';
-import { Menu, X } from 'lucide-react';
+import { ThemeSwitcher } from '../components/ThemeSwitcher';
+import { Menu, X, Command } from 'lucide-react';
+import { useCommandPalette } from '../contexts/CommandPaletteContext';
 
 interface MainLayoutProps {
   children: React.ReactNode;
@@ -9,9 +11,26 @@ interface MainLayoutProps {
 
 export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { openCommandPalette } = useCommandPalette();
 
   return (
     <div className="flex min-h-screen bg-gray-900">
+      {/* Top Bar with Controls */}
+      <div className="fixed top-0 right-0 z-50 flex items-center gap-3 p-4">
+        {/* Command Palette Trigger */}
+        <button
+          onClick={openCommandPalette}
+          className="hidden lg:flex items-center space-x-2 px-3 py-2 bg-gray-800 hover:bg-gray-700 rounded-xl transition-all duration-300 text-gray-300 hover:text-white border border-gray-600 hover:border-gray-500"
+          title="Open Command Palette (Ctrl+K)"
+        >
+          <Command className="w-4 h-4" />
+          <kbd className="px-1.5 py-0.5 bg-gray-700 rounded text-xs">⌘K</kbd>
+        </button>
+
+        {/* Theme Switcher */}
+        <ThemeSwitcher />
+      </div>
+
       {/* Mobile Menu Button */}
       <button
         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
