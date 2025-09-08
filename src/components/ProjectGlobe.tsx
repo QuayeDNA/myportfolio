@@ -14,6 +14,7 @@ interface GlobeProject {
   position: THREE.Vector3;
   originalPosition: THREE.Vector3;
   textSprite?: THREE.Sprite;
+  circleGroup?: THREE.Group;
 }
 
 export const ProjectGlobe: React.FC<ProjectGlobeProps> = ({ onProjectSelect }) => {
@@ -35,12 +36,20 @@ export const ProjectGlobe: React.FC<ProjectGlobeProps> = ({ onProjectSelect }) =
   const [hoveredProject, setHoveredProject] = useState<Project | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Category colors for project spheres
+  // Category colors and icons for project items
   const categoryColors: Record<string, string> = {
     'software': '#00ff88',
-    'design': '#ff6b6b',
+    'design': '#ff6b6b', 
     'game': '#4ecdc4',
     'academic': '#ffe66d'
+  };
+
+  // Category icons (using simple shapes for Three.js)
+  const categoryIcons: Record<string, string> = {
+    'software': '⚡', // Code/Lightning
+    'design': '🎨', // Palette
+    'game': '🎮', // Game controller
+    'academic': '🎓'  // Graduation cap
   };
 
   // Initialize Three.js scene
@@ -156,21 +165,43 @@ export const ProjectGlobe: React.FC<ProjectGlobeProps> = ({ onProjectSelect }) =
       const y = radius * Math.sin(theta) * Math.sin(phi);
       const z = radius * Math.cos(phi);
 
-      // Create visual sphere for project - Larger and more visible
-      const sphereGeometry = new THREE.SphereGeometry(0.12, 32, 32);
-      const sphereMaterial = new THREE.MeshLambertMaterial({
+      // Create visual circle for project with icon
+      const circleGroup = new THREE.Group();
+      
+      // Create circular background
+      const circleGeometry = new THREE.CircleGeometry(0.15, 32);
+      const circleMaterial = new THREE.MeshLambertMaterial({
         color: categoryColors[project.category] || '#00ff88',
         transparent: true,
         opacity: 0.9,
-        emissive: categoryColors[project.category] || '#00ff88',
-        emissiveIntensity: 0.1
+        side: THREE.DoubleSide
       });
 
-      const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
-      sphere.position.set(x, y, z);
-      sphere.castShadow = true;
-      sphere.receiveShadow = true;
+      const circle = new THREE.Mesh(circleGeometry, circleMaterial);
       
+      // Create border ring for better definition
+      const ringGeometry = new THREE.RingGeometry(0.14, 0.16, 32);
+      const ringMaterial = new THREE.MeshBasicMaterial({
+        color: '#ffffff',
+        transparent: true,
+        opacity: 0.8,
+        side: THREE.DoubleSide
+      });
+      const ring = new THREE.Mesh(ringGeometry, ringMaterial);
+      
+      // Create icon sprite
+      const iconSprite = createIconSprite(project.category);
+      iconSprite.scale.set(0.12, 0.12, 1);
+      
+      // Position circle to face camera (billboard effect)
+      circleGroup.add(circle);
+      circleGroup.add(ring);
+      circleGroup.add(iconSprite);
+      circleGroup.position.set(x, y, z);
+      
+      // Make circle always face the camera
+      circleGroup.lookAt(new THREE.Vector3(0, 0, 0));
+
       // Create larger invisible interaction sphere for easier clicking
       const interactionGeometry = new THREE.SphereGeometry(0.25, 16, 16);
       const interactionMaterial = new THREE.MeshBasicMaterial({
@@ -182,48 +213,121 @@ export const ProjectGlobe: React.FC<ProjectGlobeProps> = ({ onProjectSelect }) =
       interactionSphere.position.set(x, y, z);
       
       // Add user data for identification
-      sphere.userData = { project, index, type: 'visual' };
+      circle.userData = { project, index, type: 'visual' };
       interactionSphere.userData = { project, index, type: 'interaction' };
 
-      globeGroup.add(sphere);
+      globeGroup.add(circleGroup);
       globeGroup.add(interactionSphere);
 
-      // Create text sprite for project title
-      const textSprite = createTextSprite(project.title);
-      textSprite.position.set(x, y + 0.2, z);
-      textSprite.scale.set(0.4, 0.2, 1);
+      // Create high-resolution text sprite for project title
+      const textSprite = createHighResTextSprite(project.title);
+      textSprite.position.set(x, y + 0.25, z);
+      textSprite.scale.set(0.5, 0.25, 1);
       globeGroup.add(textSprite);
 
       projectSpheres.push({
         project,
-        sphere,
+        sphere: circle, // Store circle as sphere for compatibility
         interactionSphere,
         position: new THREE.Vector3(x, y, z),
         originalPosition: new THREE.Vector3(x, y, z),
-        textSprite
+        textSprite,
+        circleGroup // Store the group for future reference
       });
     });
 
     globeProjectsRef.current = projectSpheres;
   };
 
-  // Create text sprite for project labels
-  const createTextSprite = (text: string) => {
+  // Create high-resolution text sprite for project labels
+  const createHighResTextSprite = (text: string) => {
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('2d')!;
-    canvas.width = 256;
-    canvas.height = 64;
+    
+    // Use higher resolution canvas for crisp text
+    const scaleFactor = 4; // Higher scale for better resolution
+    canvas.width = 512 * scaleFactor;
+    canvas.height = 128 * scaleFactor;
+    
+    // Scale the context to match the higher resolution
+    context.scale(scaleFactor, scaleFactor);
 
+    // Clear with transparent background
+    context.clearRect(0, 0, 512, 128);
+    
+    // Add subtle background with rounded corners
     context.fillStyle = 'rgba(0, 0, 0, 0.8)';
-    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.beginPath();
+    context.roundRect(10, 30, 492, 68, 15);
+    context.fill();
 
+    // Enhanced text styling
     context.fillStyle = '#ffffff';
-    context.font = '16px Arial';
+    context.font = 'bold 28px Inter, -apple-system, system-ui, sans-serif';
     context.textAlign = 'center';
-    context.fillText(text, canvas.width / 2, canvas.height / 2 + 6);
+    context.textBaseline = 'middle';
+    
+    // Add subtle text shadow for better readability
+    context.shadowColor = 'rgba(0, 0, 0, 0.8)';
+    context.shadowBlur = 4;
+    context.shadowOffsetX = 1;
+    context.shadowOffsetY = 1;
+    
+    context.fillText(text, 256, 64);
 
     const texture = new THREE.CanvasTexture(canvas);
-    const spriteMaterial = new THREE.SpriteMaterial({ map: texture, transparent: true });
+    texture.generateMipmaps = false;
+    texture.minFilter = THREE.LinearFilter;
+    texture.magFilter = THREE.LinearFilter;
+    
+    const spriteMaterial = new THREE.SpriteMaterial({ 
+      map: texture, 
+      transparent: true,
+      alphaTest: 0.001
+    });
+    const sprite = new THREE.Sprite(spriteMaterial);
+
+    return sprite;
+  };
+
+  // Create icon sprite for category identification
+  const createIconSprite = (category: string) => {
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d')!;
+    
+    const size = 128;
+    canvas.width = size;
+    canvas.height = size;
+
+    // Clear with transparent background
+    context.clearRect(0, 0, size, size);
+
+    // Set icon style
+    context.fillStyle = '#ffffff';
+    context.font = 'bold 72px Inter, -apple-system, system-ui, sans-serif';
+    context.textAlign = 'center';
+    context.textBaseline = 'middle';
+    
+    // Add subtle shadow for better visibility
+    context.shadowColor = 'rgba(0, 0, 0, 0.8)';
+    context.shadowBlur = 3;
+    context.shadowOffsetX = 1;
+    context.shadowOffsetY = 1;
+    
+    // Draw category icon
+    const icon = categoryIcons[category] || '⚡';
+    context.fillText(icon, size / 2, size / 2);
+
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.generateMipmaps = false;
+    texture.minFilter = THREE.LinearFilter;
+    texture.magFilter = THREE.LinearFilter;
+    
+    const spriteMaterial = new THREE.SpriteMaterial({ 
+      map: texture, 
+      transparent: true,
+      alphaTest: 0.001
+    });
     const sprite = new THREE.Sprite(spriteMaterial);
 
     return sprite;
@@ -283,14 +387,20 @@ export const ProjectGlobe: React.FC<ProjectGlobeProps> = ({ onProjectSelect }) =
 
     raycasterRef.current.setFromCamera(mouse, cameraRef.current);
     
-    // Check both visual and interaction spheres for better detection
-    const allSpheres: THREE.Mesh[] = [];
+    // Check circle groups for interaction detection
+    const allCircles: THREE.Object3D[] = [];
     globeProjectsRef.current.forEach(gp => {
-      allSpheres.push(gp.sphere);
-      allSpheres.push(gp.interactionSphere);
+      if (gp.circleGroup) {
+        // Add all meshes from the circle group
+        gp.circleGroup.children.forEach(child => {
+          if (child instanceof THREE.Mesh) {
+            allCircles.push(child);
+          }
+        });
+      }
     });
     
-    const intersects = raycasterRef.current.intersectObjects(allSpheres);
+    const intersects = raycasterRef.current.intersectObjects(allCircles);
 
     if (intersects.length > 0) {
       const intersectedObject = intersects[0].object as THREE.Mesh;
@@ -316,14 +426,20 @@ export const ProjectGlobe: React.FC<ProjectGlobeProps> = ({ onProjectSelect }) =
 
     raycasterRef.current.setFromCamera(mouse, cameraRef.current);
     
-    // Check both visual and interaction spheres for clicking
-    const allSpheres: THREE.Mesh[] = [];
+    // Check circle groups for clicking
+    const allCircles: THREE.Object3D[] = [];
     globeProjectsRef.current.forEach(gp => {
-      allSpheres.push(gp.sphere);
-      allSpheres.push(gp.interactionSphere);
+      if (gp.circleGroup) {
+        // Add all meshes from the circle group
+        gp.circleGroup.children.forEach(child => {
+          if (child instanceof THREE.Mesh) {
+            allCircles.push(child);
+          }
+        });
+      }
     });
     
-    const intersects = raycasterRef.current.intersectObjects(allSpheres);
+    const intersects = raycasterRef.current.intersectObjects(allCircles);
 
     if (intersects.length > 0) {
       const intersectedObject = intersects[0].object as THREE.Mesh;
@@ -348,20 +464,24 @@ export const ProjectGlobe: React.FC<ProjectGlobeProps> = ({ onProjectSelect }) =
     globeGroupRef.current.rotation.x = rotationRef.current.x;
     globeGroupRef.current.rotation.y = rotationRef.current.y;
 
-    // Animate project spheres
+    // Animate project circles
     globeProjectsRef.current.forEach((globeProject) => {
-      const { sphere, textSprite, project } = globeProject;
+      const { circleGroup, textSprite, project } = globeProject;
       
       // Enhanced pulse effect for hovered project
       if (hoveredProject && hoveredProject.id === project.id) {
         const scale = 1.8 + Math.sin(Date.now() * 0.01) * 0.3;
-        sphere.scale.setScalar(scale);
+        if (circleGroup) {
+          circleGroup.scale.setScalar(scale);
+        }
         if (textSprite) {
           textSprite.material.opacity = 1;
           textSprite.scale.set(0.6, 0.3, 1);
         }
       } else {
-        sphere.scale.setScalar(1);
+        if (circleGroup) {
+          circleGroup.scale.setScalar(1);
+        }
         if (textSprite) {
           textSprite.material.opacity = 0.7;
           textSprite.scale.set(0.4, 0.2, 1);
@@ -417,7 +537,7 @@ export const ProjectGlobe: React.FC<ProjectGlobeProps> = ({ onProjectSelect }) =
       if (frameRef.current) {
         cancelAnimationFrame(frameRef.current);
       }
-      if (rendererRef.current && mountRef.current && mountRef.current.contains(rendererRef.current.domElement)) {
+      if (rendererRef.current && mountRef.current?.contains(rendererRef.current.domElement)) {
         mountRef.current.removeChild(rendererRef.current.domElement);
       }
     };
