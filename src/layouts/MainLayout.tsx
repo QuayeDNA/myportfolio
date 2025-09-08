@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { LeftSidebar } from '../components/LeftSidebar';
 import { RightSidebar } from '../components/RightSidebar';
-import { ThemeSwitcher } from '../components/ThemeSwitcher';
-import { Menu, X, Command } from 'lucide-react';
+import { Menu, X, Command, Palette } from 'lucide-react';
 import { useCommandPalette } from '../contexts/CommandPaletteContext';
 
 interface MainLayoutProps {
@@ -11,33 +10,76 @@ interface MainLayoutProps {
 
 export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [showMobileTheme, setShowMobileTheme] = useState(false);
   const { openCommandPalette } = useCommandPalette();
 
   return (
-    <div className="flex min-h-screen bg-gray-900">
-      {/* Top Bar with Controls */}
-      <div className="fixed top-0 right-0 z-50 flex items-center gap-3 p-4">
-        {/* Command Palette Trigger */}
-        <button
-          onClick={openCommandPalette}
-          className="hidden lg:flex items-center space-x-2 px-3 py-2 bg-gray-800 hover:bg-gray-700 rounded-xl transition-all duration-300 text-gray-300 hover:text-white border border-gray-600 hover:border-gray-500"
-          title="Open Command Palette (Ctrl+K)"
-        >
-          <Command className="w-4 h-4" />
-          <kbd className="px-1.5 py-0.5 bg-gray-700 rounded text-xs">⌘K</kbd>
-        </button>
+    <div className="flex min-h-screen" style={{ backgroundColor: 'var(--color-background)' }}>
+      {/* Mobile Header */}
+      <div className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-surface border-b border-gray-700 px-4 py-3" style={{ backgroundColor: 'var(--color-surface)' }}>
+        <div className="flex items-center justify-between">
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="p-2 rounded-xl text-white transition-all duration-200 shadow-xl border"
+            style={{ 
+              backgroundColor: 'var(--color-primary)',
+              borderColor: 'var(--color-primary)'
+            }}
+          >
+            {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
 
-        {/* Theme Switcher */}
-        <ThemeSwitcher />
+          {/* Mobile Controls */}
+          <div className="flex items-center space-x-3">
+            {/* Command Palette */}
+            <button
+              onClick={openCommandPalette}
+              className="p-2 rounded-xl transition-all duration-200 border"
+              style={{ 
+                backgroundColor: 'var(--color-surface)',
+                borderColor: 'var(--color-primary)',
+                color: 'var(--color-text-secondary)'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.color = 'var(--color-primary)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.color = 'var(--color-text-secondary)';
+              }}
+              title="Command Palette"
+            >
+              <Command size={20} />
+            </button>
+
+            {/* Theme Switcher */}
+            <button
+              onClick={() => setShowMobileTheme(!showMobileTheme)}
+              className="p-2 rounded-xl transition-all duration-200 border"
+              style={{ 
+                backgroundColor: 'var(--color-surface)',
+                borderColor: showMobileTheme ? 'var(--color-primary)' : 'transparent',
+                color: showMobileTheme ? 'var(--color-primary)' : 'var(--color-text-secondary)'
+              }}
+              onMouseEnter={(e) => {
+                if (!showMobileTheme) {
+                  e.currentTarget.style.color = 'var(--color-primary)';
+                  e.currentTarget.style.borderColor = 'var(--color-primary)';
+                }
+              }}
+              onMouseLeave={(e) => {
+                if (!showMobileTheme) {
+                  e.currentTarget.style.color = 'var(--color-text-secondary)';
+                  e.currentTarget.style.borderColor = 'transparent';
+                }
+              }}
+              title="Theme Switcher"
+            >
+              <Palette size={20} />
+            </button>
+          </div>
+        </div>
       </div>
-
-      {/* Mobile Menu Button */}
-      <button
-        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        className="fixed top-4 left-4 z-50 lg:hidden bg-green-600 p-3 rounded-xl text-white hover:bg-green-700 transition-all duration-200 shadow-xl border border-green-500"
-      >
-        {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-      </button>
 
       {/* Mobile Overlay */}
       {isMobileMenuOpen && (
@@ -53,29 +95,29 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
         lg:translate-x-0 
         fixed
         w-80 md:w-72 sm:w-64
-        bg-gradient-to-b from-green-800 to-green-900 
         h-screen 
         z-40 
         transition-transform duration-300 ease-in-out
         overflow-y-auto
-      `}>
+        pt-16 lg:pt-0
+      `} style={{ background: `linear-gradient(to bottom, var(--color-primary), var(--color-secondary))` }}>
         <LeftSidebar onClose={() => setIsMobileMenuOpen(false)} />
       </div>
       
       {/* Main Content Area */}
       <div className="flex-1 lg:ml-80 lg:mr-20">
-        <main className="min-h-screen overflow-y-auto pt-16 lg:pt-0">
+        <main className="min-h-screen overflow-y-auto pt-16 lg:pt-0" style={{ backgroundColor: 'var(--color-background)' }}>
           {children}
         </main>
       </div>
       
       {/* Right Sidebar - Navigation */}
-      <div className="hidden lg:block fixed right-0 w-20 bg-gray-800 border-l border-gray-700 h-screen z-30">
+      <div className="hidden lg:block fixed right-0 w-20 border-l border-gray-700 h-screen z-30" style={{ backgroundColor: 'var(--color-surface)', borderColor: 'var(--color-primary)' }}>
         <RightSidebar />
       </div>
 
       {/* Mobile Bottom Navigation */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-gray-800 border-t border-gray-700 z-40">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 border-t border-gray-700 z-40" style={{ backgroundColor: 'var(--color-surface)', borderColor: 'var(--color-primary)' }}>
         <RightSidebar isMobile />
       </div>
     </div>

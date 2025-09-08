@@ -17,14 +17,82 @@
   --color-sidebar-green: var(--color-secondary);
 }
 
+/* Global body styling with theme support */
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
 /* Theme-specific utility classes */
-.theme-primary { color: var(--color-primary); }
-.theme-secondary { color: var(--color-secondary); }
-.theme-accent { color: var(--color-accent); }
-.theme-bg { background-color: var(--color-background); }
-.theme-surface { background-color: var(--color-surface); }
-.theme-text { color: var(--color-text); }
-.theme-text-secondary { color: var(--color-text-secondary); }
+.theme-primary { color: var(--color-primary) !important; }
+.theme-secondary { color: var(--color-secondary) !important; }
+.theme-accent { color: var(--color-accent) !important; }
+.theme-bg { background-color: var(--color-background) !important; }
+.theme-surface { background-color: var(--color-surface) !important; }
+.theme-text { color: var(--color-text) !important; }
+.theme-text-secondary { color: var(--color-text-secondary) !important; }
+
+/* Enhanced button theming */
+.btn-primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(var(--color-primary), 0.3);
+}
+
+.btn-secondary {
+  background-color: var(--color-surface);
+  border-color: var(--color-primary);
+  color: var(--color-text);
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+/* Card theming */
+.card {
+  background-color: var(--color-surface);
+  border-color: var(--color-primary);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  border-color: var(--color-accent);
+  box-shadow: 0 8px 25px rgba(var(--color-primary), 0.15);
+}
+
+/* Input theming */
+.input {
+  background-color: var(--color-surface);
+  border-color: var(--color-primary);
+  color: var(--color-text);
+}
+
+.input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px rgba(var(--color-primary), 0.2);
+}
+
+/* Link theming */
+a {
+  color: var(--color-primary);
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--color-accent);
+}
 
 /* Dynamic scrollbar that adapts to theme */
 ::-webkit-scrollbar {
@@ -42,6 +110,12 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-secondary);
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary) var(--color-surface);
 }
 
 /* Custom Animations for Skill Carousel */
