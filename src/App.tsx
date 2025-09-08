@@ -1,11 +1,9 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Suspense, lazy } from 'react';
 import { LoadingProvider } from './contexts/LoadingContext';
-import { ThemeProvider } from './contexts/ThemeContext';
-import { CommandPaletteProvider } from './contexts/CommandPaletteContext';
+import { Globe3DProvider } from './contexts/Globe3DContext';
 import { LoadingOverlay } from './components/LoadingOverlay';
 import { RouteLoadingWrapper } from './components/RouteLoadingWrapper';
-import { CommandPalette } from './components/CommandPalette';
 import { MainLayout } from './layouts/MainLayout';
 
 // Lazy load components for better code splitting
@@ -25,30 +23,27 @@ const PageLoadingFallback = () => (
 
 function App() {
   return (
-    <ThemeProvider>
-      <LoadingProvider>
+    <LoadingProvider>
+      <Globe3DProvider>
         <Router>
-          <CommandPaletteProvider>
-            <LoadingOverlay />
-            <CommandPalette />
-            <MainLayout>
-              <RouteLoadingWrapper>
-                <Suspense fallback={<PageLoadingFallback />}>
-                  <Routes>
-                    <Route path="/" element={<ProfilePage />} />
-                    <Route path="/education" element={<EducationPage />} />
-                    <Route path="/experience" element={<ExperiencePage />} />
-                    <Route path="/projects" element={<ProjectsPage />} />
-                    <Route path="/contact" element={<ContactPage />} />
-                    <Route path="/loading-demo" element={<LoadingDemo />} />
-                  </Routes>
-                </Suspense>
-              </RouteLoadingWrapper>
-            </MainLayout>
-          </CommandPaletteProvider>
+          <LoadingOverlay />
+          <MainLayout>
+            <RouteLoadingWrapper>
+              <Suspense fallback={<PageLoadingFallback />}>
+                <Routes>
+                  <Route path="/" element={<ProfilePage />} />
+                  <Route path="/education" element={<EducationPage />} />
+                  <Route path="/experience" element={<ExperiencePage />} />
+                  <Route path="/projects" element={<ProjectsPage />} />
+                  <Route path="/contact" element={<ContactPage />} />
+                  <Route path="/loading-demo" element={<LoadingDemo />} />
+                </Routes>
+              </Suspense>
+            </RouteLoadingWrapper>
+          </MainLayout>
         </Router>
-      </LoadingProvider>
-    </ThemeProvider>
+      </Globe3DProvider>
+    </LoadingProvider>
   );
 }
 

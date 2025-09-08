@@ -1,7 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Search, Command, ArrowRight, Zap, User, Briefcase, Mail, Download, GraduationCap, Phone } from 'lucide-react';
+import { Search, Command, ArrowRight, Zap, User, Briefcase, Mail, Github, Linkedin, Download } from 'lucide-react';
 import { projects } from '../constants/projectData';
-import { useCommandPalette } from '../contexts/CommandPaletteContext';
+
+interface CommandPaletteProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onNavigate: (path: string) => void;
+  onProjectSelect?: (projectId: string) => void;
+}
 
 interface Command {
   id: string;
@@ -13,13 +19,16 @@ interface Command {
   keywords: string[];
 }
 
-export const CommandPalette: React.FC = () => {
+export const CommandPalette: React.FC<CommandPaletteProps> = ({ 
+  isOpen, 
+  onClose, 
+  onNavigate, 
+  onProjectSelect 
+}) => {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [filteredCommands, setFilteredCommands] = useState<Command[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
-  
-  const { isOpen, closeCommandPalette, navigateToPage, selectProject } = useCommandPalette();
 
   // Define all available commands
   const commands: Command[] = [
@@ -29,7 +38,7 @@ export const CommandPalette: React.FC = () => {
       title: 'Go to Home',
       subtitle: 'Navigate to landing page',
       icon: <User className="w-4 h-4" />,
-      action: () => { navigateToPage('/'); },
+      action: () => { onNavigate('/'); onClose(); },
       category: 'navigation',
       keywords: ['home', 'landing', 'main', 'start']
     },
@@ -38,48 +47,18 @@ export const CommandPalette: React.FC = () => {
       title: 'View Projects',
       subtitle: 'Browse my portfolio',
       icon: <Briefcase className="w-4 h-4" />,
-      action: () => { navigateToPage('/projects'); },
+      action: () => { onNavigate('/projects'); onClose(); },
       category: 'navigation',
       keywords: ['projects', 'portfolio', 'work', 'showcase']
-    },
-    {
-      id: 'nav-education',
-      title: 'Education',
-      subtitle: 'View my educational background',
-      icon: <GraduationCap className="w-4 h-4" />,
-      action: () => { navigateToPage('/education'); },
-      category: 'navigation',
-      keywords: ['education', 'school', 'university', 'learning']
-    },
-    {
-      id: 'nav-experience',
-      title: 'Experience',
-      subtitle: 'View my work experience',
-      icon: <Briefcase className="w-4 h-4" />,
-      action: () => { navigateToPage('/experience'); },
-      category: 'navigation',
-      keywords: ['experience', 'work', 'career', 'jobs']
-    },
-    {
-      id: 'nav-contact',
-      title: 'Contact',
-      subtitle: 'Get in touch with me',
-      icon: <Phone className="w-4 h-4" />,
-      action: () => { navigateToPage('/contact'); },
-      category: 'navigation',
-      keywords: ['contact', 'reach', 'message', 'form']
     },
     
     // Quick Actions
     {
       id: 'action-contact',
-      title: 'Email Me',
-      subtitle: 'Send me a direct message',
+      title: 'Contact Me',
+      subtitle: 'Send me a message',
       icon: <Mail className="w-4 h-4" />,
-      action: () => { 
-        window.location.href = 'mailto:davidquaye.dev@gmail.com'; 
-        closeCommandPalette(); 
-      },
+      action: () => { window.location.href = 'mailto:davidquaye.dev@gmail.com'; onClose(); },
       category: 'actions',
       keywords: ['contact', 'email', 'message', 'hire', 'reach']
     },
@@ -91,10 +70,10 @@ export const CommandPalette: React.FC = () => {
       action: () => { 
         // Create a download link for resume
         const link = document.createElement('a');
-        link.href = '/Quaye David_CV.pdf';
+        link.href = '/resume.pdf'; // You'll need to add this file
         link.download = 'David_Quaye_Resume.pdf';
         link.click();
-        closeCommandPalette();
+        onClose();
       },
       category: 'actions',
       keywords: ['resume', 'cv', 'download', 'hire', 'experience']
@@ -105,11 +84,8 @@ export const CommandPalette: React.FC = () => {
       id: 'social-github',
       title: 'GitHub Profile',
       subtitle: 'View my repositories',
-      icon: <Command className="w-4 h-4" />,
-      action: () => { 
-        window.open('https://github.com/QuayeDNA', '_blank'); 
-        closeCommandPalette(); 
-      },
+      icon: <Github className="w-4 h-4" />,
+      action: () => { window.open('https://github.com/QuayeDNA', '_blank'); onClose(); },
       category: 'social',
       keywords: ['github', 'code', 'repositories', 'source']
     },
@@ -117,11 +93,8 @@ export const CommandPalette: React.FC = () => {
       id: 'social-linkedin',
       title: 'LinkedIn Profile',
       subtitle: 'Connect professionally',
-      icon: <User className="w-4 h-4" />,
-      action: () => { 
-        window.open('https://linkedin.com/in/david-quaye', '_blank'); 
-        closeCommandPalette(); 
-      },
+      icon: <Linkedin className="w-4 h-4" />,
+      action: () => { window.open('https://linkedin.com/in/david-quaye', '_blank'); onClose(); },
       category: 'social',
       keywords: ['linkedin', 'professional', 'network', 'connect']
     },
@@ -133,7 +106,8 @@ export const CommandPalette: React.FC = () => {
       subtitle: `${project.category} • ${project.year}`,
       icon: <Zap className="w-4 h-4" />,
       action: () => { 
-        selectProject(project.id); 
+        onProjectSelect && onProjectSelect(project.id); 
+        onClose(); 
       },
       category: 'projects' as const,
       keywords: [project.title.toLowerCase(), project.category, ...project.technologies.map(t => t.toLowerCase())]
@@ -191,14 +165,14 @@ export const CommandPalette: React.FC = () => {
           break;
         case 'Escape':
           e.preventDefault();
-          closeCommandPalette();
+          onClose();
           break;
       }
     };
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, filteredCommands, selectedIndex]);
+  }, [isOpen, filteredCommands, selectedIndex, onClose]);
 
   if (!isOpen) return null;
 

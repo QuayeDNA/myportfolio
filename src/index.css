@@ -1,121 +1,28 @@
 @import "tailwindcss";
 
-/* Custom CSS Variables for dynamic theming */
+/* Custom CSS Variables for our portfolio theme */
 :root {
-  /* Default theme (Cyber Green) */
-  --color-primary: #10b981;
-  --color-secondary: #059669;
-  --color-accent: #34d399;
-  --color-background: #111827;
-  --color-surface: #1f2937;
-  --color-text: #ffffff;
-  --color-text-secondary: #9ca3af;
-  
-  /* Legacy variables for compatibility */
-  --color-primary-green: var(--color-primary);
-  --color-dark-bg: var(--color-background);
-  --color-sidebar-green: var(--color-secondary);
+  --color-primary-green: #16a34a;
+  --color-dark-bg: #0f172a;
+  --color-sidebar-green: #166534;
 }
 
-/* Global body styling with theme support */
-body {
-  background-color: var(--color-background);
-  color: var(--color-text);
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-/* Theme-specific utility classes */
-.theme-primary { color: var(--color-primary) !important; }
-.theme-secondary { color: var(--color-secondary) !important; }
-.theme-accent { color: var(--color-accent) !important; }
-.theme-bg { background-color: var(--color-background) !important; }
-.theme-surface { background-color: var(--color-surface) !important; }
-.theme-text { color: var(--color-text) !important; }
-.theme-text-secondary { color: var(--color-text-secondary) !important; }
-
-/* Enhanced button theming */
-.btn-primary {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
-  color: #ffffff;
-  transition: all 0.3s ease;
-}
-
-.btn-primary:hover {
-  background-color: var(--color-secondary);
-  border-color: var(--color-secondary);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(var(--color-primary), 0.3);
-}
-
-.btn-secondary {
-  background-color: var(--color-surface);
-  border-color: var(--color-primary);
-  color: var(--color-text);
-  transition: all 0.3s ease;
-}
-
-.btn-secondary:hover {
-  background-color: var(--color-primary);
-  color: #ffffff;
-}
-
-/* Card theming */
-.card {
-  background-color: var(--color-surface);
-  border-color: var(--color-primary);
-  transition: all 0.3s ease;
-}
-
-.card:hover {
-  border-color: var(--color-accent);
-  box-shadow: 0 8px 25px rgba(var(--color-primary), 0.15);
-}
-
-/* Input theming */
-.input {
-  background-color: var(--color-surface);
-  border-color: var(--color-primary);
-  color: var(--color-text);
-}
-
-.input:focus {
-  border-color: var(--color-accent);
-  box-shadow: 0 0 0 2px rgba(var(--color-primary), 0.2);
-}
-
-/* Link theming */
-a {
-  color: var(--color-primary);
-  transition: color 0.3s ease;
-}
-
-a:hover {
-  color: var(--color-accent);
-}
-
-/* Dynamic scrollbar that adapts to theme */
+/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-surface);
+  background: #1e293b;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-primary);
+  background: #16a34a;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-secondary);
-}
-
-/* Firefox scrollbar */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-primary) var(--color-surface);
+  background: #15803d;
 }
 
 /* Custom Animations for Skill Carousel */

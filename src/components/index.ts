@@ -9,5 +9,4 @@ export { ProjectModal } from './ProjectModal';
 export { ProjectCard } from './ProjectCard';
 export { DesignGalleryCard } from './DesignGalleryCard';
 export { ProjectGlobe } from './ProjectGlobe';
-export { CommandPalette } from './CommandPalette';
-export { ThemeSwitcher } from './ThemeSwitcher';
+export { Toggle3DButton } from './Toggle3DButton';

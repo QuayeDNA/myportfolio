@@ -1,10 +1,12 @@
 import React, { useState, lazy, Suspense } from 'react';
-import { Code, Palette, Gamepad2, GraduationCap, Sparkles } from 'lucide-react';
+import { Code, Palette, Gamepad2, GraduationCap } from 'lucide-react';
 import { ProjectCard } from '../components/ProjectCard';
 import { DesignGalleryCard } from '../components/DesignGalleryCard';
 import { ProjectModal } from '../components/ProjectModal';
+import { Toggle3DButton } from '../components/Toggle3DButton';
 import { projects, projectCategories } from '../constants/projectData';
 import { Project } from '../types/project';
+import { useGlobe3D } from '../contexts/Globe3DContext';
 
 // Lazy load the heavy 3D component
 const ProjectGlobe = lazy(() => import('../components/ProjectGlobe').then(module => ({ default: module.ProjectGlobe })));
@@ -30,7 +32,7 @@ export const ProjectsPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState('all');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [showGlobe, setShowGlobe] = useState(false);
+  const { showGlobe, toggleGlobe } = useGlobe3D();
 
   const filteredProjects = activeTab === 'all' 
     ? projects 
@@ -81,31 +83,27 @@ export const ProjectsPage: React.FC = () => {
               </p>
             </div>
             
-            {/* 3D Globe Toggle */}
-            <div className="flex items-center justify-center lg:justify-end">
-              <button
-                onClick={() => setShowGlobe(!showGlobe)}
-                className={`flex items-center space-x-1 lg:space-x-2 px-3 lg:px-4 py-2 rounded-xl transition-all duration-300 border text-sm ${
-                  showGlobe 
-                    ? 'bg-green-600 text-white border-green-500 shadow-lg' 
-                    : 'bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-white border-gray-600 hover:border-gray-500'
-                }`}
-                title="Toggle 3D Project Globe"
-              >
-                <Sparkles className="w-4 h-4 lg:w-5 lg:h-5" />
-                <span className="hidden md:inline lg:hidden xl:inline">3D</span>
-                <span className="hidden lg:inline xl:hidden">View</span>
-              </button>
+            {/* Enhanced Controls */}
+            <div className="flex items-center justify-center lg:justify-end gap-2 lg:gap-3 flex-wrap lg:flex-nowrap">
+              {/* 3D Globe Toggle - Desktop Only */}
+              <div className="hidden lg:block">
+                <Toggle3DButton 
+                  showGlobe={showGlobe}
+                  onToggle={toggleGlobe}
+                />
+              </div>
             </div>
           </div>
-        </div>          {/* 3D Project Globe */}
-          {showGlobe && (
-            <div className="mb-8 lg:mb-12">
-              <Suspense fallback={<GlobeLoadingFallback />}>
-                <ProjectGlobe onProjectSelect={handleProjectSelectFromGlobe} />
-              </Suspense>
-            </div>
-          )}
+        </div>
+
+        {/* 3D Project Globe */}
+        {showGlobe && (
+          <div className="mb-8 lg:mb-12">
+            <Suspense fallback={<GlobeLoadingFallback />}>
+              <ProjectGlobe onProjectSelect={handleProjectSelectFromGlobe} />
+            </Suspense>
+          </div>
+        )}
 
           {/* Tab Navigation */}
           <div className="flex flex-wrap gap-2 sm:gap-3">
@@ -316,7 +314,6 @@ export const ProjectsPage: React.FC = () => {
         )}
       </div>
 
-      {/* Project Modal */}
       {/* Project Modal */}
       {selectedProject && (
         <ProjectModal
