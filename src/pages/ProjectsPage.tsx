@@ -59,10 +59,11 @@ export const ProjectsPage: React.FC = () => {
 
   const getGridClasses = (category: string) => {
     if (category === 'design') {
-      // Pinterest-style masonry layout for design projects
-      return 'columns-1 md:columns-2 lg:columns-3 xl:columns-4 gap-4 lg:gap-6 space-y-4 lg:space-y-6';
+      // Pinterest-style masonry layout for design projects - 2 columns on mobile, more on larger screens
+      return 'columns-2 md:columns-3 lg:columns-4 xl:columns-5 gap-2 md:gap-4 lg:gap-6 space-y-2 md:space-y-4 lg:space-y-6';
     }
-    return 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6';
+    // Regular grid layout for other projects - 2x2 on mobile, more on larger screens
+    return 'grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 md:gap-4 lg:gap-6';
   };
 
   return (
@@ -215,7 +216,7 @@ export const ProjectsPage: React.FC = () => {
                     {categoryProjects.slice(0, 6).map((project) => {
                       if (category.id === 'design') {
                         return (
-                          <div key={project.id} className="break-inside-avoid mb-4 lg:mb-6">
+                          <div key={project.id} className="break-inside-avoid mb-2 md:mb-4 lg:mb-6">
                             <DesignGalleryCard
                               project={project}
                               onClick={() => handleProjectClick(project)}
@@ -256,7 +257,7 @@ export const ProjectsPage: React.FC = () => {
               // Use DesignGalleryCard for design projects, ProjectCard for others
               if (activeTab === 'design') {
                 return (
-                  <div key={project.id} className="break-inside-avoid mb-4 lg:mb-6">
+                  <div key={project.id} className="break-inside-avoid mb-2 md:mb-4 lg:mb-6">
                     <DesignGalleryCard
                       project={project}
                       onClick={() => handleProjectClick(project)}
