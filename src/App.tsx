@@ -1,18 +1,42 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { Suspense, lazy } from 'react';
-import { LoadingProvider } from './contexts/LoadingContext';
-import { Globe3DProvider } from './contexts/Globe3DContext';
-import { LoadingOverlay } from './components/LoadingOverlay';
-import { RouteLoadingWrapper } from './components/RouteLoadingWrapper';
-import { MainLayout } from './layouts/MainLayout';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { Suspense, lazy } from "react";
+import { LoadingProvider } from "./contexts/LoadingContext";
+import { Globe3DProvider } from "./contexts/Globe3DContext";
+import { LoadingOverlay } from "./components/LoadingOverlay";
+import { RouteLoadingWrapper } from "./components/RouteLoadingWrapper";
+import { MainLayout } from "./layouts/MainLayout";
 
 // Lazy load components for better code splitting
-const ProfilePage = lazy(() => import('./pages/ProfilePage').then(module => ({ default: module.ProfilePage })));
-const EducationPage = lazy(() => import('./pages/EducationPage').then(module => ({ default: module.EducationPage })));
-const ExperiencePage = lazy(() => import('./pages/ExperiencePage').then(module => ({ default: module.ExperiencePage })));
-const ProjectsPage = lazy(() => import('./pages/ProjectsPage').then(module => ({ default: module.ProjectsPage })));
-const ContactPage = lazy(() => import('./pages/ContactPage').then(module => ({ default: module.ContactPage })));
-const LoadingDemo = lazy(() => import('./components/LoadingDemo').then(module => ({ default: module.LoadingDemo })));
+const ProfilePage = lazy(() =>
+  import("./pages/ProfilePage").then((module) => ({
+    default: module.ProfilePage,
+  }))
+);
+const EducationPage = lazy(() =>
+  import("./pages/EducationPage").then((module) => ({
+    default: module.EducationPage,
+  }))
+);
+const ExperiencePage = lazy(() =>
+  import("./pages/ExperiencePage").then((module) => ({
+    default: module.ExperiencePage,
+  }))
+);
+const ProjectsPage = lazy(() =>
+  import("./pages/ProjectsPage").then((module) => ({
+    default: module.ProjectsPage,
+  }))
+);
+const ContactPage = lazy(() =>
+  import("./pages/ContactPage").then((module) => ({
+    default: module.ContactPage,
+  }))
+);
+const ResumePage = lazy(() =>
+  import("./pages/ResumePage").then((module) => ({
+    default: module.ResumePage,
+  }))
+);
 
 // Fallback component for lazy loading
 const PageLoadingFallback = () => (
@@ -36,7 +60,7 @@ function App() {
                   <Route path="/experience" element={<ExperiencePage />} />
                   <Route path="/projects" element={<ProjectsPage />} />
                   <Route path="/contact" element={<ContactPage />} />
-                  <Route path="/loading-demo" element={<LoadingDemo />} />
+                  <Route path="/resume" element={<ResumePage />} />
                 </Routes>
               </Suspense>
             </RouteLoadingWrapper>
