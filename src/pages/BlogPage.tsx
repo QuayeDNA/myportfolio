@@ -129,7 +129,9 @@ export const BlogPage: React.FC = () => {
               url: "https://quayedna-portfolio.vercel.app",
             },
             url: `https://quayedna-portfolio.vercel.app/blog/${selectedPostData.id}`,
-            keywords: selectedPostData.tags.join(", "),
+            keywords: Array.isArray(selectedPostData.tags)
+              ? selectedPostData.tags.join(", ")
+              : "",
           }}
         />
       </div>

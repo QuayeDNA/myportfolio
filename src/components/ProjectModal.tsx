@@ -197,19 +197,17 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
       <StructuredData
         type="project"
         data={{
-          name: project.title,
+          title: project.title,
           description: project.description,
-          image:
-            project.images?.[0] ||
-            "https://quayedna-portfolio.vercel.app/assets/profile.png",
+          images: project.images,
           dateCreated: project.year,
           author: {
             name: "David Quaye",
             url: "https://quayedna-portfolio.vercel.app",
           },
-          url: `https://quayedna-portfolio.vercel.app/projects/${project.id}`,
-          category: project.category,
-          technologies: project.technologies?.join(", ") || "",
+          liveUrl: project.liveUrl,
+          githubUrl: project.githubUrl,
+          technologies: project.technologies,
           status: project.status,
         }}
       />

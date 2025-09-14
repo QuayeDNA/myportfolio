@@ -93,7 +93,7 @@ export const StructuredData: React.FC<StructuredDataProps> = ({
               data.url ||
               `https://quayedna-portfolio.vercel.app/blog/${data.id}`,
           },
-          keywords: data.tags?.join(", ") || "",
+          keywords: Array.isArray(data.tags) ? data.tags.join(", ") : "",
           articleSection: "Technology",
         };
 
@@ -102,15 +102,25 @@ export const StructuredData: React.FC<StructuredDataProps> = ({
           ...baseData,
           name: data.title,
           description: data.description,
-          url: data.liveUrl || data.githubUrl,
-          image: data.images?.[0],
+          url:
+            data.liveUrl ||
+            data.githubUrl ||
+            `https://quayedna-portfolio.vercel.app/projects/${data.id}`,
+          image:
+            data.images?.[0] ||
+            "https://quayedna-portfolio.vercel.app/assets/profile.png",
           author: {
             "@type": "Person",
-            name: "David Quaye",
+            name: data.author?.name || "David Quaye",
+            url: data.author?.url || "https://quayedna-portfolio.vercel.app",
           },
           dateCreated: data.dateCreated,
-          programmingLanguage: data.technologies,
-          keywords: data.technologies?.join(", ") || "",
+          programmingLanguage: Array.isArray(data.technologies)
+            ? data.technologies
+            : [],
+          keywords: Array.isArray(data.technologies)
+            ? data.technologies.join(", ")
+            : "",
         };
 
       default:
