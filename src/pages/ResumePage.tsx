@@ -10,6 +10,7 @@ import {
   Cloud,
   Users,
 } from "lucide-react";
+import { LazyImage } from "../components/LazyImage";
 
 // Type definitions for resume data
 interface ContactInfo {
@@ -251,13 +252,13 @@ const ResumePage: React.FC<ResumeProps> = ({
             {/* Profile Image */}
             {data.contact.profileImage && (
               <div className="w-24 h-24 print:w-20 print:h-20 rounded-full overflow-hidden border-4 border-green-400 shadow-lg flex-shrink-0">
-                <img
+                <LazyImage
                   src={data.contact.profileImage}
                   alt={data.contact.name}
                   className="w-full h-full object-cover"
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
+                  width={96}
+                  height={96}
+                  priority={true}
                 />
               </div>
             )}

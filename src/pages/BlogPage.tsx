@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { Calendar, Clock, Tag, ArrowLeft } from "lucide-react";
 import { blogPosts } from "../constants/data";
+import { StructuredData } from "../components/StructuredData";
 
 export const BlogPage: React.FC = () => {
   const [selectedPost, setSelectedPost] = useState<string | null>(null);
@@ -110,6 +111,27 @@ export const BlogPage: React.FC = () => {
             </ReactMarkdown>
           </div>
         </div>
+
+        {/* Structured Data for Individual Blog Post */}
+        <StructuredData
+          type="article"
+          data={{
+            headline: selectedPostData.title,
+            description: selectedPostData.excerpt,
+            datePublished: selectedPostData.date,
+            dateModified: selectedPostData.date,
+            author: {
+              name: "David Quaye",
+              url: "https://quayedna-portfolio.vercel.app",
+            },
+            publisher: {
+              name: "David Quaye",
+              url: "https://quayedna-portfolio.vercel.app",
+            },
+            url: `https://quayedna-portfolio.vercel.app/blog/${selectedPostData.id}`,
+            keywords: selectedPostData.tags.join(", "),
+          }}
+        />
       </div>
     );
   }
@@ -134,8 +156,17 @@ export const BlogPage: React.FC = () => {
           {blogPosts.map((post) => (
             <article
               key={post.id}
-              className="bg-gray-800/50 rounded-lg p-6 border border-gray-700 hover:border-green-500/50 transition-all cursor-pointer group"
+              className="bg-gray-800/50 rounded-lg p-6 border border-gray-700 hover:border-green-500/50 transition-all cursor-pointer group focus-within:border-green-500/50 focus-within:ring-2 focus-within:ring-green-500/20"
               onClick={() => setSelectedPost(post.id)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setSelectedPost(post.id);
+                }
+              }}
+              tabIndex={0}
+              role="button"
+              aria-label={`Read blog post: ${post.title}`}
             >
               <div className="mb-4">
                 <div className="flex items-center gap-2 text-gray-400 text-xs mb-2">
@@ -191,6 +222,25 @@ export const BlogPage: React.FC = () => {
           </div>
         )}
       </div>
+
+      {/* Structured Data for SEO */}
+      <StructuredData
+        type="website"
+        data={{
+          name: "David Quaye - Blog",
+          description:
+            "Thoughts, insights, and tutorials on development, design, and game development.",
+          url: "https://quayedna-portfolio.vercel.app/blog",
+          author: {
+            name: "David Quaye",
+            url: "https://quayedna-portfolio.vercel.app",
+          },
+          publisher: {
+            name: "David Quaye",
+            url: "https://quayedna-portfolio.vercel.app",
+          },
+        }}
+      />
     </div>
   );
 };

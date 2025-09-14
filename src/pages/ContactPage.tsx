@@ -12,6 +12,7 @@ import {
   CheckCircle,
 } from "lucide-react";
 import { contactInfo } from "../constants/data";
+import { StructuredData } from "../components/StructuredData";
 
 interface ContactFormData {
   name: string;
@@ -310,6 +311,25 @@ export const ContactPage: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Structured Data for SEO */}
+      <StructuredData
+        type="website"
+        data={{
+          name: "David Quaye - Contact",
+          description:
+            "Get in touch with David Quaye. Contact information, social media links, and contact form for collaborations and opportunities.",
+          url: "https://quayedna-portfolio.vercel.app/contact",
+          author: {
+            name: "David Quaye",
+            url: "https://quayedna-portfolio.vercel.app",
+          },
+          publisher: {
+            name: "David Quaye",
+            url: "https://quayedna-portfolio.vercel.app",
+          },
+        }}
+      />
     </div>
   );
 };

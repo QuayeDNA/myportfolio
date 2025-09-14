@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import React, { useState } from "react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { LazyImage } from "./LazyImage";
 
 interface ImageCarouselProps {
   images: string[];
@@ -12,18 +13,18 @@ export const ImageCarousel: React.FC<ImageCarouselProps> = ({
   images,
   projectTitle,
   onClose,
-  showCloseButton = false
+  showCloseButton = false,
 }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const goToPrevious = () => {
-    setCurrentIndex((prevIndex) => 
+    setCurrentIndex((prevIndex) =>
       prevIndex === 0 ? images.length - 1 : prevIndex - 1
     );
   };
 
   const goToNext = () => {
-    setCurrentIndex((prevIndex) => 
+    setCurrentIndex((prevIndex) =>
       prevIndex === images.length - 1 ? 0 : prevIndex + 1
     );
   };
@@ -53,12 +54,12 @@ export const ImageCarousel: React.FC<ImageCarouselProps> = ({
 
       {/* Main Image */}
       <div className="relative overflow-hidden rounded-lg bg-gray-900 h-48 sm:h-64 md:h-80 lg:h-96 flex items-center justify-center">
-        <img
+        <LazyImage
           src={images[currentIndex]}
           alt={`${projectTitle} screenshot ${currentIndex + 1}`}
           className="max-w-full max-h-full object-contain transition-transform duration-300 rounded-lg"
         />
-        
+
         {/* Navigation Arrows */}
         {images.length > 1 && (
           <>
@@ -94,11 +95,11 @@ export const ImageCarousel: React.FC<ImageCarouselProps> = ({
               onClick={() => goToSlide(index)}
               className={`flex-shrink-0 w-12 sm:w-16 h-9 sm:h-12 rounded overflow-hidden border-2 transition-all ${
                 index === currentIndex
-                  ? 'border-green-400 shadow-lg'
-                  : 'border-gray-600 hover:border-gray-400'
+                  ? "border-green-400 shadow-lg"
+                  : "border-gray-600 hover:border-gray-400"
               }`}
             >
-              <img
+              <LazyImage
                 src={image}
                 alt={`Thumbnail ${index + 1}`}
                 className="w-full h-full object-cover"
@@ -117,8 +118,8 @@ export const ImageCarousel: React.FC<ImageCarouselProps> = ({
               onClick={() => goToSlide(index)}
               className={`w-3 h-3 rounded-full transition-all touch-manipulation ${
                 index === currentIndex
-                  ? 'bg-green-400 scale-125'
-                  : 'bg-gray-600 hover:bg-gray-400 active:bg-gray-300'
+                  ? "bg-green-400 scale-125"
+                  : "bg-gray-600 hover:bg-gray-400 active:bg-gray-300"
               }`}
             />
           ))}
