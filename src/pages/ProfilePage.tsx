@@ -28,7 +28,7 @@ export const ProfilePage: React.FC = () => {
             
             {/* CV Download Button */}
             <a 
-              href="/Quaye David_CV.pdf" 
+              href="/RESUME.pdf" 
               download
               className="inline-flex items-center bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg transition-colors font-medium"
             >

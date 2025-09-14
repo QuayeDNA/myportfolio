@@ -9,7 +9,6 @@ import {
   Code,
   Cloud,
   Users,
-  Printer,
 } from "lucide-react";
 
 // Type definitions for resume data
@@ -227,21 +226,15 @@ const defaultResumeData: ResumeData = {
 
 interface ResumeProps {
   data?: ResumeData;
-  showPrintButton?: boolean;
   maxExperienceItems?: number;
   maxSkillCategories?: number;
 }
 
 const ResumePage: React.FC<ResumeProps> = ({
   data = defaultResumeData,
-  showPrintButton = false,
   maxExperienceItems = 6,
   maxSkillCategories = 6,
 }) => {
-  const handlePrint = () => {
-    window.print();
-  };
-
   // Summarize content if needed
   const summarizedExperience = summarizeContent(
     data.experience,
@@ -251,20 +244,6 @@ const ResumePage: React.FC<ResumeProps> = ({
 
   return (
     <>
-      {/* Print Button - Only show if explicitly enabled and hidden when printing */}
-      {showPrintButton && (
-        <div className="print:hidden fixed top-4 right-4 z-50">
-          <button
-            onClick={handlePrint}
-            className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg flex items-center space-x-2 shadow-lg transition-colors"
-          >
-            <Printer size={18} />
-            <span>Print Resume</span>
-          </button>
-        </div>
-      )}
-
-      {/* A4 Print Container */}
       <div className="print:w-full print:h-auto print:m-0 print:p-0 print:shadow-none max-w-4xl mx-auto bg-white shadow-lg print:max-w-none">
         {/* Resume Header - Always on first page */}
         <div className="bg-gradient-to-r from-green-800 to-green-900 text-white p-6 print:p-4 page-break-inside-avoid">
@@ -334,8 +313,11 @@ const ResumePage: React.FC<ResumeProps> = ({
             </h2>
 
             <div className="grid grid-cols-2 print:grid-cols-2 gap-4 print:gap-3">
-              {summarizedSkills.map((skillCategory, index) => (
-                <div key={index} className="page-break-inside-avoid">
+              {summarizedSkills.map((skillCategory) => (
+                <div
+                  key={skillCategory.title}
+                  className="page-break-inside-avoid"
+                >
                   <h3 className="font-semibold text-green-700 mb-2 text-sm print:text-xs flex items-center">
                     {skillCategory.icon}
                     <span className="truncate">{skillCategory.title}</span>
@@ -369,10 +351,9 @@ const ResumePage: React.FC<ResumeProps> = ({
                               | undefined
                             >
                           | null
-                          | undefined,
-                        skillIndex: React.Key | null | undefined
+                          | undefined
                       ) => (
-                        <li key={skillIndex}>• {skill}</li>
+                        <li key={String(skill)}>• {skill}</li>
                       )
                     )}
                   </ul>
@@ -388,9 +369,9 @@ const ResumePage: React.FC<ResumeProps> = ({
             </h2>
 
             <div className="space-y-4 print:space-y-3">
-              {summarizedExperience.map((exp, index) => (
+              {summarizedExperience.map((exp) => (
                 <div
-                  key={index}
+                  key={exp.title}
                   className="border-l-4 border-green-600 pl-3 page-break-inside-avoid"
                 >
                   <div className="flex items-center justify-between mb-1">
@@ -434,10 +415,9 @@ const ResumePage: React.FC<ResumeProps> = ({
                               | undefined
                             >
                           | null
-                          | undefined,
-                        respIndex: React.Key | null | undefined
+                          | undefined
                       ) => (
-                        <li key={respIndex}>• {resp}</li>
+                        <li key={String(resp)}>• {resp}</li>
                       )
                     )}
                   </ul>
@@ -453,9 +433,9 @@ const ResumePage: React.FC<ResumeProps> = ({
             </h2>
 
             <div className="space-y-3 print:space-y-2">
-              {data.education.map((edu, index) => (
+              {data.education.map((edu) => (
                 <div
-                  key={index}
+                  key={edu.degree}
                   className="border-l-4 border-green-600 pl-3 page-break-inside-avoid"
                 >
                   <div className="flex items-center justify-between mb-1">
@@ -486,9 +466,9 @@ const ResumePage: React.FC<ResumeProps> = ({
             </h2>
 
             <div className="space-y-3 print:space-y-2">
-              {data.certifications.map((cert, index) => (
+              {data.certifications.map((cert) => (
                 <div
-                  key={index}
+                  key={cert.name}
                   className="border-l-4 border-green-600 pl-3 page-break-inside-avoid"
                 >
                   <div className="flex items-center justify-between mb-1">
@@ -571,22 +551,22 @@ const ResumePage: React.FC<ResumeProps> = ({
                 -webkit-print-color-adjust: exact !important;
                 color-adjust: exact !important;
               }
-              
+
               @page {
                 size: A4;
                 margin: 0.5in;
               }
-              
+
               body {
                 margin: 0;
                 padding: 0;
               }
-              
+
               .page-break-inside-avoid {
                 page-break-inside: avoid;
                 break-inside: avoid;
               }
-              
+
               .print\\:w-full { width: 100% !important; }
               .print\\:h-auto { height: auto !important; }
               .print\\:m-0 { margin: 0 !important; }
@@ -607,7 +587,6 @@ const ResumePage: React.FC<ResumeProps> = ({
               .print\\:h-20 { height: 5rem !important; }
               .print\\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
               .print\\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-              .print\\:hidden { display: none !important; }
             }
           `,
         }}
