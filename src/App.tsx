@@ -60,7 +60,10 @@ function App() {
                   <Route path="/experience" element={<ExperiencePage />} />
                   <Route path="/projects" element={<ProjectsPage />} />
                   <Route path="/contact" element={<ContactPage />} />
-                  <Route path="/resume" element={<ResumePage />} />
+                  <Route
+                    path="/resume"
+                    element={<ResumePage showPrintButton={true} />}
+                  />
                 </Routes>
               </Suspense>
             </RouteLoadingWrapper>

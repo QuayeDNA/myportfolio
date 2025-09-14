@@ -19,17 +19,17 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
 
   return (
     <div className="flex min-h-screen bg-gray-900">
-      {/* Mobile Menu Button */}
+      {/* Mobile Menu Button - Hidden when printing */}
       <button
         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        className="fixed top-4 left-4 z-50 lg:hidden bg-green-600 p-3 rounded-xl text-white hover:bg-green-700 transition-all duration-200 shadow-xl border border-green-500"
+        className="print:hidden fixed top-4 left-4 z-50 lg:hidden bg-green-600 p-3 rounded-xl text-white hover:bg-green-700 transition-all duration-200 shadow-xl border border-green-500"
       >
         {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
       </button>
 
-      {/* Mobile 3D Toggle Button - Only show on projects page */}
+      {/* Mobile 3D Toggle Button - Hidden when printing */}
       {isProjectsPage && (
-        <div className="fixed top-4 right-4 z-50 lg:hidden">
+        <div className="print:hidden fixed top-4 right-4 z-50 lg:hidden">
           <Toggle3DButton 
             showGlobe={showGlobe}
             onToggle={toggleGlobe}
@@ -38,16 +38,17 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
         </div>
       )}
 
-      {/* Mobile Overlay */}
+      {/* Mobile Overlay - Hidden when printing */}
       {isMobileMenuOpen && (
         <button 
-          className="fixed inset-0 bg-black/50 z-30 lg:hidden"
+          className="print:hidden fixed inset-0 bg-black/50 z-30 lg:hidden"
           onClick={() => setIsMobileMenuOpen(false)}
         />
       )}
 
-      {/* Left Sidebar - Profile & Skills */}
+      {/* Left Sidebar - Hidden when printing */}
       <div className={`
+        print:hidden
         ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'} 
         lg:translate-x-0 
         fixed
@@ -61,22 +62,59 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
         <LeftSidebar onClose={() => setIsMobileMenuOpen(false)} />
       </div>
       
-      {/* Main Content Area */}
-      <div className="flex-1 lg:ml-80 lg:mr-20">
-        <main className="min-h-screen overflow-y-auto pt-16 lg:pt-0">
+      {/* Main Content Area - Full width when printing */}
+      <div className="flex-1 lg:ml-80 lg:mr-20 print:ml-0 print:mr-0">
+        <main className="min-h-screen overflow-y-auto pt-16 lg:pt-0 print:pt-0">
           {children}
         </main>
       </div>
       
-      {/* Right Sidebar - Navigation */}
-      <div className="hidden lg:block fixed right-0 w-20 bg-gray-800 border-l border-gray-700 h-screen z-30">
+      {/* Right Sidebar - Hidden when printing */}
+      <div className="print:hidden hidden lg:block fixed right-0 w-20 bg-gray-800 border-l border-gray-700 h-screen z-30">
         <RightSidebar />
       </div>
 
-      {/* Mobile Bottom Navigation */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-gray-800 border-t border-gray-700 z-40">
+      {/* Mobile Bottom Navigation - Hidden when printing */}
+      <div className="print:hidden lg:hidden fixed bottom-0 left-0 right-0 bg-gray-800 border-t border-gray-700 z-40">
         <RightSidebar isMobile />
       </div>
+
+      {/* Print Styles - Remove headers/footers */}
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
+            @media print {
+              @page {
+                size: A4;
+                margin: 0.5in;
+                /* Remove all headers and footers */
+                @top-left { content: none; }
+                @top-center { content: none; }
+                @top-right { content: none; }
+                @bottom-left { content: none; }
+                @bottom-center { content: none; }
+                @bottom-right { content: none; }
+              }
+              
+              /* Additional print optimizations */
+              * {
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+              }
+              
+              body {
+                margin: 0;
+                padding: 0;
+              }
+              
+              /* Hide all potential header/footer content */
+              header, footer, nav, .header, .footer, .navigation {
+                display: none !important;
+              }
+            }
+          `,
+        }}
+      />
     </div>
   );
 };
