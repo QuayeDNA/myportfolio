@@ -37,6 +37,11 @@ const ResumePage = lazy(() =>
     default: module.ResumePage,
   }))
 );
+const BlogPage = lazy(() =>
+  import("./pages/BlogPage").then((module) => ({
+    default: module.BlogPage,
+  }))
+);
 
 // Fallback component for lazy loading
 const PageLoadingFallback = () => (
@@ -60,10 +65,8 @@ function App() {
                   <Route path="/experience" element={<ExperiencePage />} />
                   <Route path="/projects" element={<ProjectsPage />} />
                   <Route path="/contact" element={<ContactPage />} />
-                  <Route
-                    path="/resume"
-                    element={<ResumePage showPrintButton={true} />}
-                  />
+                  <Route path="/blog" element={<BlogPage />} />
+                  <Route path="/resume" element={<ResumePage />} />
                 </Routes>
               </Suspense>
             </RouteLoadingWrapper>

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
   User,
@@ -7,6 +7,9 @@ import {
   Code,
   Mail,
   FileText,
+  BookOpen,
+  Menu,
+  X,
 } from "lucide-react";
 import { navigationItems } from "../constants/data";
 
@@ -18,6 +21,9 @@ const iconMap = {
   Code,
   Mail,
   FileText,
+  BookOpen,
+  Menu,
+  X,
 };
 
 interface RightSidebarProps {
@@ -29,16 +35,30 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
 }) => {
   const location = useLocation();
   const navigate = useNavigate();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const handleNavigation = (path: string) => {
     navigate(path);
+    setIsMenuOpen(false); // Close menu after navigation
   };
+
+  // Define main navigation items (max 4)
+  const mainNavItems = navigationItems.filter((item) =>
+    ["profile", "projects", "experience", "contact"].includes(item.id)
+  );
+
+  // Define overflow items for hamburger menu
+  const overflowNavItems = navigationItems.filter(
+    (item) =>
+      !["profile", "projects", "experience", "contact"].includes(item.id)
+  );
 
   if (isMobile) {
     return (
       <div className="w-full bg-gray-800 border-t border-gray-700">
+        {/* Main Navigation */}
         <nav className="flex justify-around items-center py-2">
-          {navigationItems.map((item) => {
+          {mainNavItems.map((item) => {
             const IconComponent = iconMap[item.icon as keyof typeof iconMap];
             const isActive = location.pathname === item.path;
 
@@ -60,7 +80,49 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
               </button>
             );
           })}
+
+          {/* Hamburger Menu Button */}
+          <button
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className={`flex flex-col items-center p-2 rounded-lg transition-colors ${
+              isMenuOpen
+                ? "text-green-400 bg-gray-700"
+                : "text-gray-400 hover:text-white hover:bg-gray-700"
+            }`}
+            title="More Options"
+          >
+            {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            <span className="text-xs mt-1 text-center leading-tight">More</span>
+          </button>
         </nav>
+
+        {/* Hamburger Menu Overlay */}
+        {isMenuOpen && (
+          <div className="absolute bottom-full left-0 right-0 bg-gray-800 border-t border-gray-700 shadow-lg">
+            <div className="flex flex-col py-2">
+              {overflowNavItems.map((item) => {
+                const IconComponent =
+                  iconMap[item.icon as keyof typeof iconMap];
+                const isActive = location.pathname === item.path;
+
+                return (
+                  <button
+                    key={item.path}
+                    onClick={() => handleNavigation(item.path)}
+                    className={`flex items-center space-x-3 px-4 py-3 transition-colors ${
+                      isActive
+                        ? "text-green-400 bg-gray-700"
+                        : "text-gray-300 hover:text-white hover:bg-gray-700"
+                    }`}
+                  >
+                    <IconComponent size={20} />
+                    <span className="text-sm">{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
     );
   }
