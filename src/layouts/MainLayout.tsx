@@ -39,6 +39,73 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
         </div>
       )}
 
+      {/* Resume Action Buttons - Mobile: top-right, Desktop: within content */}
+      {isResumePage && (
+        <>
+          {/* Mobile Resume Buttons - Same line as hamburger */}
+          <div className="print:hidden fixed top-4 right-4 z-50 lg:hidden flex items-center space-x-2">
+            <button
+              onClick={() =>
+                window.dispatchEvent(new CustomEvent("ats-resume-pdf"))
+              }
+              className="bg-red-600 hover:bg-red-700 text-white p-2 rounded-lg transition-colors shadow-lg"
+              title="Download PDF"
+            >
+              <Download size={16} />
+            </button>
+            <button
+              onClick={() =>
+                window.dispatchEvent(new CustomEvent("ats-resume-docx"))
+              }
+              className="bg-blue-600 hover:bg-blue-700 text-white p-2 rounded-lg transition-colors shadow-lg"
+              title="Download DOCX"
+            >
+              <Download size={16} />
+            </button>
+            <button
+              onClick={() =>
+                window.dispatchEvent(new CustomEvent("ats-resume-print"))
+              }
+              className="bg-gray-600 hover:bg-gray-700 text-white p-2 rounded-lg transition-colors shadow-lg"
+              title="Print Resume"
+            >
+              <Printer size={16} />
+            </button>
+          </div>
+
+          {/* Desktop Resume Buttons - Within content area */}
+          <div className="print:hidden hidden lg:flex fixed top-6 left-1/2 transform -translate-x-1/2 z-40 items-center space-x-3 bg-gray-800/90 backdrop-blur-sm border border-gray-700 rounded-lg px-4 py-2">
+            <button
+              onClick={() =>
+                window.dispatchEvent(new CustomEvent("ats-resume-pdf"))
+              }
+              className="flex items-center space-x-2 bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded-lg transition-colors text-sm"
+            >
+              <Download size={16} />
+              <span>PDF</span>
+            </button>
+            <button
+              onClick={() =>
+                window.dispatchEvent(new CustomEvent("ats-resume-docx"))
+              }
+              className="flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-lg transition-colors text-sm"
+            >
+              <Download size={16} />
+              <span>DOCX</span>
+            </button>
+            <button
+              onClick={() =>
+                window.dispatchEvent(new CustomEvent("ats-resume-print"))
+              }
+              className="flex items-center space-x-2 bg-gray-600 hover:bg-gray-700 text-white px-3 py-2 rounded-lg transition-colors text-sm"
+            >
+              <Printer size={16} />
+              <span>Print</span>
+            </button>
+          </div>
+        </>
+      )}
+
       {/* Mobile Overlay - Hidden when printing */}
       {isMobileMenuOpen && (
         <button
@@ -70,39 +137,6 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
         <main className="min-h-screen overflow-y-auto pt-16 lg:pt-0 print:pt-0">
           {children}
         </main>
-
-        {/* Resume Action Buttons - Only show on resume page and hidden when printing */}
-        {isResumePage && (
-          <div className="print:hidden fixed top-4 right-4 z-50 flex space-x-2">
-            <button
-              onClick={() =>
-                window.dispatchEvent(new CustomEvent("ats-resume-docx"))
-              }
-              className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center space-x-2 shadow-lg transition-colors"
-            >
-              <Download size={18} />
-              <span>Save as DOCX</span>
-            </button>
-            <button
-              onClick={() =>
-                window.dispatchEvent(new CustomEvent("ats-resume-pdf"))
-              }
-              className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg flex items-center space-x-2 shadow-lg transition-colors"
-            >
-              <Download size={18} />
-              <span>Save as PDF</span>
-            </button>
-            <button
-              onClick={() =>
-                window.dispatchEvent(new CustomEvent("ats-resume-print"))
-              }
-              className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg flex items-center space-x-2 shadow-lg transition-colors"
-            >
-              <Printer size={18} />
-              <span>Print Resume</span>
-            </button>
-          </div>
-        )}
       </div>
 
       {/* Right Sidebar - Hidden when printing */}

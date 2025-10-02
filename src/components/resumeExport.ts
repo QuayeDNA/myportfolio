@@ -570,7 +570,7 @@ export function createStyledResumeElement(resumeData: ResumeData): HTMLElement {
     width: 210mm;
     min-height: 297mm;
     margin: 0;
-    padding: 4mm;
+    padding: 5mm;
     box-sizing: border-box;
     line-height: 1.4;
     font-size: 11pt;
