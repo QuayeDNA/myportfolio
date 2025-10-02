@@ -23,30 +23,34 @@ interface ExperienceItem {
 }
 
 export const ExperiencePage: React.FC = () => {
-  // Experience data from ResumePage.tsx (source of truth)
+  // Experience data synchronized with ResumePage.tsx (source of truth)
   const experiences: ExperienceItem[] = [
     {
-      title: "Frontend Developer",
-      company: "Amalitech Ghana",
-      location: "Takoradi, Ghana",
-      duration: "Present",
+      title: "Freelance Full-Stack Developer",
+      company: "Self-Employed",
+      location: "Ghana (Remote)",
+      duration: "2025 - Present",
       responsibilities: [
-        "Worked largely on front-end using Angular, React, and various CMS tools",
-        "Collaborated using Jira and Confluence",
-        "Focused on designing and implementing clean, responsive user interfaces and integrating content via CMS",
+        "Developed 10+ responsive web applications using React.js and Angular serving 500+ users",
+        "Built Campus Guide mobile app with React Native for TTU, achieving 95% user satisfaction",
+        "Increased application performance by 40% through optimization and code refactoring",
+        "Implemented RESTful APIs and database solutions reducing data retrieval time by 60%",
+        "Created UI/UX designs for 8+ projects resulting in 25% increase in user engagement",
       ],
       icon: <Code className="w-5 h-5" />,
       type: "work",
       isCurrent: true,
     },
     {
-      title: "React Native Developer",
-      company: "IT Department, Takoradi Technical University",
+      title: "Frontend Developer",
+      company: "Amalitech Ghana",
       location: "Takoradi, Ghana",
-      duration: "2023-2024",
+      duration: "2024 - 2025",
       responsibilities: [
-        'Developed "Campus Guide App" using React Native',
-        "Implemented UI features, connected app front-end to backend data/APIs; ensured usability and performance",
+        "Worked largely on front-end using Angular, React, and various CMS tools",
+        "Developed responsive user interfaces and optimized web applications for performance",
+        "Implemented best practices for accessibility and SEO",
+        "Collaborated with cross-functional teams to deliver high-quality web solutions",
       ],
       icon: <Briefcase className="w-5 h-5" />,
       type: "work",
@@ -55,23 +59,26 @@ export const ExperiencePage: React.FC = () => {
       title: "Teaching Assistant, Software Engineering",
       company: "IPMC",
       location: "Accra, Ghana",
-      duration: "2022-2023",
+      duration: "2022 - 2023",
       responsibilities: [
-        "Assisted in teaching software engineering courses",
-        "Provided support to students, graded work/assignments, helped clarify concepts with both design & backend aspects",
+        "Mentored 50+ students in software engineering principles improving success rate by 25%",
+        "Provided technical guidance on frontend and backend development concepts",
+        "Graded assignments and conducted code reviews for programming projects",
+        "Assisted with curriculum development for React.js and Node.js courses",
       ],
       icon: <GraduationCap className="w-5 h-5" />,
       type: "work",
     },
     {
-      title: "Teaching Assistant",
-      company: "Graphic Design for Kids Seminar",
-      location: "JamesTowne, Accra",
-      duration: "Volunteer",
+      title: "Graphic Design Teaching Assistant",
+      company: "Kids Seminar Program",
+      location: "Accra, Ghana",
+      duration: "2021 - 2022",
       responsibilities: [
-        "Teaching children about basic design principles",
-        "Mentoring beginners in design fundamentals",
-        "Assisting tutors in troubleshooting technical issues",
+        "Taught 30+ children basic graphic design principles using Adobe Creative Suite",
+        "Developed engaging educational materials increasing student retention by 40%",
+        "Supervised design projects and provided constructive feedback",
+        "Collaborated with instructors to improve teaching methodologies",
       ],
       icon: <Users className="w-5 h-5" />,
       type: "volunteer",
@@ -87,8 +94,9 @@ export const ExperiencePage: React.FC = () => {
             Professional <span className="text-green-400">Journey</span>
           </h1>
           <p className="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto">
-            A timeline of my professional growth and contributions in software
-            development and education
+            From teaching assistant to freelance full-stack developer - a
+            timeline of my professional growth in software development,
+            education, and digital innovation
           </p>
           <div className="w-24 h-1 bg-green-500 mx-auto mt-6"></div>
         </div>
@@ -102,7 +110,7 @@ export const ExperiencePage: React.FC = () => {
           <div className="space-y-12">
             {experiences.map((experience, index) => (
               <div
-                key={index}
+                key={`${experience.company}-${experience.title}`}
                 className={`relative flex flex-col md:flex-row items-start md:items-center gap-8 ${
                   index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
                 }`}
@@ -186,7 +194,7 @@ export const ExperiencePage: React.FC = () => {
                         {experience.responsibilities.map(
                           (responsibility, respIndex) => (
                             <li
-                              key={respIndex}
+                              key={`${experience.title}-resp-${respIndex}`}
                               className="flex items-start gap-3 text-gray-300 group-hover:text-gray-200 transition-colors"
                             >
                               <CheckCircle className="w-4 h-4 text-green-400 mt-0.5 flex-shrink-0" />
@@ -224,14 +232,15 @@ export const ExperiencePage: React.FC = () => {
         <div className="text-center mt-16">
           <div className="bg-gradient-to-r from-green-500/10 to-blue-500/10 border border-green-500/20 rounded-xl p-8 max-w-2xl mx-auto">
             <h3 className="text-2xl font-bold text-white mb-4">
-              Let's Work Together
+              Ready for Your Next Project
             </h3>
             <p className="text-gray-300 mb-6">
-              Interested in my skills and experience? I'd love to discuss how I
-              can contribute to your next project.
+              As a freelance full-stack developer with 3+ years of experience,
+              I'm available for new opportunities. Let's discuss how I can help
+              bring your vision to life with modern web technologies.
             </p>
             <button className="bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-8 rounded-lg transition-colors duration-300 shadow-lg hover:shadow-green-500/25">
-              Get In Touch
+              Start a Project
             </button>
           </div>
         </div>

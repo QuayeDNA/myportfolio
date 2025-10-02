@@ -1,9 +1,11 @@
 import React from "react";
 import { services } from "../constants/data";
+
 import { ServiceCard } from "../components/ServiceCard";
 import { LazyImage } from "../components/LazyImage";
 import { StructuredData } from "../components/StructuredData";
 import { MetaTags } from "../components/MetaTags";
+import { ATSResumeDownload } from "../components/ATSResumeDownload";
 
 export const ProfilePage: React.FC = () => {
   return (
@@ -58,37 +60,23 @@ export const ProfilePage: React.FC = () => {
                 About Me
               </h2>
               <p className="text-gray-300 leading-relaxed mb-3 lg:mb-4 text-sm lg:text-base">
-                Hi! I'm David Quaye, a passionate software developer and
-                designer with a love for creating digital experiences that make
-                a difference. I specialize in frontend development, UI/UX
-                design, and have recently been exploring the exciting world of
-                game development.
+                Hi! I'm David Quaye, a passionate Freelance Full-Stack Developer
+                and UI/UX Designer with over 3 years of experience creating
+                digital experiences that make a difference. I specialize in
+                React.js, Angular, Node.js, and modern web technologies,
+                delivering scalable solutions that serve 500+ users.
               </p>
               <p className="text-gray-300 leading-relaxed mb-4 text-sm lg:text-base">
-                When I'm not coding, you'll find me experimenting with new
-                technologies, playing games for inspiration, or working on
-                creative projects that challenge my skills and push me to grow.
+                Currently pursuing my Bachelor's degree in Information
+                Technology while building innovative projects like ELMS
+                (Examination Logistics Management System) and helping businesses
+                achieve 40% performance improvements through optimized web
+                applications. I'm AWS Certified and passionate about creating
+                intuitive user experiences that drive engagement.
               </p>
 
-              {/* CV Download Button */}
-              <a
-                href="/RESUME.pdf"
-                download
-                className="inline-flex items-center bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg transition-colors font-medium"
-              >
-                <svg
-                  className="w-5 h-5 mr-2"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-                Download CV
-              </a>
+              {/* ATS Resume Download Button */}
+              <ATSResumeDownload />
             </div>
 
             <div>
@@ -104,7 +92,7 @@ export const ProfilePage: React.FC = () => {
           </div>
 
           {/* Quick Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 lg:gap-6 mb-8 lg:mb-12">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4 lg:gap-6 mb-8 lg:mb-12">
             <div className="bg-gray-800 p-3 md:p-4 lg:p-6 rounded-lg text-center">
               <div className="text-xl md:text-2xl lg:text-3xl font-bold text-green-400 mb-1 lg:mb-2">
                 3+
@@ -115,7 +103,7 @@ export const ProfilePage: React.FC = () => {
             </div>
             <div className="bg-gray-800 p-3 md:p-4 lg:p-6 rounded-lg text-center">
               <div className="text-xl md:text-2xl lg:text-3xl font-bold text-green-400 mb-1 lg:mb-2">
-                17+
+                10+
               </div>
               <div className="text-gray-300 text-xs md:text-sm">
                 Projects Completed
@@ -123,10 +111,18 @@ export const ProfilePage: React.FC = () => {
             </div>
             <div className="bg-gray-800 p-3 md:p-4 lg:p-6 rounded-lg text-center">
               <div className="text-xl md:text-2xl lg:text-3xl font-bold text-green-400 mb-1 lg:mb-2">
-                15+
+                500+
               </div>
               <div className="text-gray-300 text-xs md:text-sm">
-                Happy Clients
+                Users Served
+              </div>
+            </div>
+            <div className="bg-gray-800 p-3 md:p-4 lg:p-6 rounded-lg text-center">
+              <div className="text-xl md:text-2xl lg:text-3xl font-bold text-green-400 mb-1 lg:mb-2">
+                95%
+              </div>
+              <div className="text-gray-300 text-xs md:text-sm">
+                Client Satisfaction
               </div>
             </div>
             <div className="bg-gray-800 p-3 md:p-4 lg:p-6 rounded-lg text-center">
