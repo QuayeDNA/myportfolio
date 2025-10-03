@@ -215,7 +215,7 @@ export const resumeData: ResumeData = {
     },
   ],
   additional: {
-    languages: ["English (Native/Fluent)", "Twi (Native)"],
+    languages: ["English (Native/Fluent)"],
     interests: [
       "UI/UX design and user experience optimization",
       "Open-source contributions and community building",
