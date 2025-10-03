@@ -16,9 +16,7 @@ interface JobRoleConfig {
   title: string;
   description: string;
   prioritySkills: string[];
-  relevantExperience: string[];
   customSummary: string;
-  skillsToHighlight: string[];
 }
 
 const JOB_ROLE_CONFIGS: Record<JobRole, JobRoleConfig> = {
@@ -31,25 +29,10 @@ const JOB_ROLE_CONFIGS: Record<JobRole, JobRoleConfig> = {
       "Backend & Databases",
       "Development Tools & Frameworks",
       "Cloud & Content Management",
-    ],
-    relevantExperience: [
-      "Developed 10+ responsive web applications using React.js and Angular serving 500+ users",
-      "Implemented RESTful APIs and database solutions reducing data retrieval time by 60%",
-      "Increased application performance by 40% through optimization and code refactoring",
-      "Built Campus Guide mobile app with React Native for TTU, achieving 95% user satisfaction",
-      "Worked largely on front-end using Angular, React, and various CMS tools",
+      "UI/UX & Design Tools",
     ],
     customSummary:
       "Results-driven Full-Stack Developer with 3+ years of experience specializing in frontend-heavy development using React.js, Angular, and Node.js. AWS Certified Cloud Practitioner with expertise in building scalable web applications and RESTful APIs. Increased application performance by 40% and delivered 10+ successful projects serving 500+ users. Strong focus on creating responsive, user-centric interfaces while maintaining robust backend architectures.",
-    skillsToHighlight: [
-      "React.js, Angular, Vue.js",
-      "Node.js, Express.js",
-      "TypeScript, JavaScript (ES6+)",
-      "RESTful APIs, GraphQL",
-      "MongoDB, MySQL, PostgreSQL",
-      "AWS (Certified Cloud Practitioner)",
-      "React Native, Expo",
-    ],
   },
   frontend: {
     title: "Frontend Developer",
@@ -60,24 +43,8 @@ const JOB_ROLE_CONFIGS: Record<JobRole, JobRoleConfig> = {
       "Development Tools & Frameworks",
       "UI/UX & Design Tools",
     ],
-    relevantExperience: [
-      "Developed 10+ responsive web applications using React.js and Angular serving 500+ users",
-      "Increased application performance by 40% through optimization and code refactoring",
-      "Worked largely on front-end using Angular, React, and various CMS tools",
-      "Developed responsive user interfaces and optimized web applications for performance",
-      "Implemented best practices for accessibility and SEO",
-    ],
     customSummary:
       "Passionate Frontend Developer with 3+ years of experience creating responsive, high-performance web applications using React.js, Angular, and modern JavaScript frameworks. Expertise in TypeScript, mobile-first development, and performance optimization. Delivered 10+ successful projects with 40% performance improvements and exceptional user experiences. Strong focus on accessibility, SEO optimization, and modern development practices.",
-    skillsToHighlight: [
-      "React.js, Angular, Vue.js",
-      "TypeScript, JavaScript (ES6+)",
-      "HTML5, CSS3, SASS",
-      "Responsive Design, Mobile-First Development",
-      "React Native, Expo",
-      "Vite, Webpack, Tailwind CSS",
-      "Jest, Cypress Testing",
-    ],
   },
   "ui-ux-design": {
     title: "UI/UX Designer & Developer",
@@ -87,24 +54,8 @@ const JOB_ROLE_CONFIGS: Record<JobRole, JobRoleConfig> = {
       "Frontend Technologies",
       "Development Tools & Frameworks",
     ],
-    relevantExperience: [
-      "Created UI/UX designs for 8+ projects resulting in 25% increase in user engagement",
-      "Developed engaging educational materials increasing student retention by 40%",
-      "Taught 30+ children basic graphic design principles using Adobe Creative Suite",
-      "Built Campus Guide mobile app with React Native for TTU, achieving 95% user satisfaction",
-      "Developed responsive user interfaces and optimized web applications for performance",
-    ],
     customSummary:
       "Creative UI/UX Designer and Frontend Developer with 3+ years of experience creating intuitive digital experiences. Expert in Figma, Adobe Creative Suite, and modern frontend frameworks. Increased user engagement by 25% through thoughtful design and delivered 8+ successful design projects. Strong background in user research, prototyping, and translating designs into responsive, accessible web applications.",
-    skillsToHighlight: [
-      "Figma, Adobe XD, Sketch",
-      "Adobe Photoshop, Illustrator",
-      "Prototyping, Wireframing",
-      "User Research, Usability Testing",
-      "React.js, Angular, Vue.js",
-      "HTML5, CSS3, SASS",
-      "Responsive Design, Mobile-First Development",
-    ],
   },
 };
 
@@ -127,7 +78,8 @@ const ATSResume: React.FC<ATSResumeProps> = ({
     const config = JOB_ROLE_CONFIGS[selectedJobRole];
     const priorityOrder = config.prioritySkills;
 
-    // Sort skills based on priority and filter relevant skills
+    // Sort skills based on priority for the selected role
+    // but keep all original skills and content intact
     const sortedSkills = data.skills
       .sort((a, b) => {
         const aIndex = priorityOrder.indexOf(a.title);
@@ -138,50 +90,17 @@ const ATSResume: React.FC<ATSResumeProps> = ({
         if (bIndex === -1) return -1;
         return aIndex - bIndex;
       })
-      .filter((skillCategory) => priorityOrder.includes(skillCategory.title))
-      .map((skillCategory) => ({
-        ...skillCategory,
-        skills: skillCategory.skills
-          .filter((skill) =>
-            config.skillsToHighlight.some(
-              (highlightSkill) =>
-                skill.toLowerCase().includes(highlightSkill.toLowerCase()) ||
-                highlightSkill.toLowerCase().includes(skill.toLowerCase())
-            )
-          )
-          .slice(0, 6), // Limit to top 6 skills per category
-      }))
-      .filter((skillCategory) => skillCategory.skills.length > 0);
+      // Keep all skills, just reorder them based on role priority
+      .filter((skillCategory) => priorityOrder.includes(skillCategory.title));
 
     return sortedSkills;
   }, [selectedJobRole, data.skills]);
 
   const getTailoredExperience = useMemo((): Experience[] => {
-    const config = JOB_ROLE_CONFIGS[selectedJobRole];
-
-    return data.experience
-      .map((exp) => ({
-        ...exp,
-        responsibilities: exp.responsibilities
-          .filter((resp) =>
-            config.relevantExperience.some(
-              (relevant) =>
-                resp.toLowerCase().includes(relevant.toLowerCase()) ||
-                relevant.toLowerCase().includes(resp.toLowerCase())
-            )
-          )
-          .concat(
-            config.relevantExperience.filter(
-              (relevant) =>
-                !exp.responsibilities.some((existing) =>
-                  existing.toLowerCase().includes(relevant.toLowerCase())
-                )
-            )
-          )
-          .slice(0, 4), // Limit to top 4 responsibilities
-      }))
-      .filter((exp) => exp.responsibilities.length > 0);
-  }, [selectedJobRole, data.experience]);
+    // Return the original experience data as-is, since it's already well-structured
+    // The tailoring will be done through skill prioritization and summary customization
+    return data.experience;
+  }, [data.experience]);
 
   const getTailoredSummary = useMemo((): string => {
     return JOB_ROLE_CONFIGS[selectedJobRole].customSummary;
@@ -227,259 +146,368 @@ const ATSResume: React.FC<ATSResumeProps> = ({
   return (
     <div className="ats-resume-container">
       {/* Job Role Selector */}
-      <div className="job-role-selector no-print mb-6 max-w-4xl mx-auto">
-        <div className="bg-gray-50 p-4 rounded-lg border">
-          <div className="flex items-center mb-3">
-            <Briefcase size={20} className="mr-2 text-gray-600" />
-            <h3 className="text-lg font-semibold text-gray-800">
-              Tailor Resume for Job Role
-            </h3>
+      <div className="job-role-selector no-print mb-6 max-w-4xl mx-auto px-4">
+        <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-4 sm:p-6 transition-all hover:shadow-md">
+          <div className="flex items-center mb-4">
+            <div className="flex items-center justify-center w-10 h-10 bg-green-100 rounded-lg mr-3">
+              <Briefcase size={20} className="text-green-600" />
+            </div>
+            <div>
+              <h3 className="text-lg sm:text-xl font-semibold text-gray-900">
+                Tailor Resume for Job Role
+              </h3>
+              <p className="text-sm text-gray-600 mt-1">
+                Optimize your resume content for different positions
+              </p>
+            </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
             {(Object.keys(JOB_ROLE_CONFIGS) as JobRole[]).map((role) => (
               <button
                 key={role}
                 onClick={() => setSelectedJobRole(role)}
-                className={`p-3 rounded-lg border-2 transition-all text-left ${
-                  selectedJobRole === role
-                    ? "border-green-500 bg-green-50 text-green-800"
-                    : "border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:bg-gray-50"
-                }`}
+                className={`group relative p-4 rounded-lg border-2 transition-all duration-200 text-left
+                  focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2
+                  ${
+                    selectedJobRole === role
+                      ? "border-green-500 bg-green-50 shadow-sm"
+                      : "border-gray-200 bg-white hover:border-green-300 hover:bg-green-50/50 hover:shadow-sm"
+                  }`}
+                aria-pressed={selectedJobRole === role}
+                aria-describedby={`role-${role}-description`}
               >
-                <div className="font-medium text-sm mb-1">
-                  {JOB_ROLE_CONFIGS[role].title}
+                <div className="flex items-start space-x-3">
+                  <div
+                    className={`flex-shrink-0 w-2 h-2 rounded-full mt-2 transition-colors
+                    ${
+                      selectedJobRole === role
+                        ? "bg-green-500"
+                        : "bg-gray-300 group-hover:bg-green-400"
+                    }
+                  `}
+                  />
+                  <div className="flex-1 min-w-0">
+                    <div
+                      className={`font-medium text-sm sm:text-base leading-tight mb-2 transition-colors
+                      ${
+                        selectedJobRole === role
+                          ? "text-green-900"
+                          : "text-gray-900"
+                      }
+                    `}
+                    >
+                      {JOB_ROLE_CONFIGS[role].title}
+                    </div>
+                    <div
+                      id={`role-${role}-description`}
+                      className={`text-xs sm:text-sm leading-relaxed transition-colors
+                        ${
+                          selectedJobRole === role
+                            ? "text-green-700"
+                            : "text-gray-600"
+                        }
+                      `}
+                    >
+                      {JOB_ROLE_CONFIGS[role].description}
+                    </div>
+                  </div>
                 </div>
-                <div className="text-xs text-gray-600">
-                  {JOB_ROLE_CONFIGS[role].description}
-                </div>
+
+                {selectedJobRole === role && (
+                  <div className="absolute top-3 right-3">
+                    <div className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+                )}
               </button>
             ))}
           </div>
-          <div className="mt-3 text-xs text-gray-500">
-            Selected role will customize the summary, skills, and experience
-            sections to match job requirements.
+
+          <div className="mt-4 p-3 bg-blue-50 rounded-lg border border-blue-200">
+            <div className="flex items-start space-x-2">
+              <svg
+                className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                  clipRule="evenodd"
+                />
+              </svg>
+              <p className="text-xs sm:text-sm text-blue-800 leading-relaxed">
+                <strong>Smart Optimization:</strong> Your selected role will
+                customize the summary, skills, and experience sections to match
+                specific job requirements and improve ATS compatibility.
+              </p>
+            </div>
           </div>
         </div>
       </div>
 
       {/* Download Buttons */}
       {showDownloadButtons && (
-        <div className="download-buttons no-print mb-6 flex gap-4 justify-center">
-          <button
-            onClick={handleDownloadDocx}
-            className="inline-flex items-center px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition-colors shadow-sm"
-            aria-label="Download resume as DOCX file"
-          >
-            <Download size={18} className="mr-2" />
-            Download DOCX
-          </button>
+        <div className="download-buttons no-print mb-6 px-4">
+          <div className="max-w-4xl mx-auto">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
+              <button
+                onClick={handleDownloadDocx}
+                className="group relative w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 
+                  bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 
+                  text-white font-medium rounded-lg transition-all duration-200 shadow-sm hover:shadow-md
+                  focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2
+                  disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-[1.02] active:scale-[0.98]"
+                aria-label="Download resume as DOCX file"
+              >
+                <Download
+                  size={18}
+                  className="mr-2 group-hover:animate-pulse"
+                />
+                <span className="text-sm sm:text-base">Download DOCX</span>
+                <div className="absolute inset-0 rounded-lg bg-white opacity-0 group-hover:opacity-10 transition-opacity" />
+              </button>
 
-          <button
-            onClick={handlePrint}
-            className="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors shadow-sm"
-            aria-label="Print resume"
-          >
-            <Printer size={18} className="mr-2" />
-            Print Resume
-          </button>
+              <button
+                onClick={handlePrint}
+                className="group relative w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 
+                  bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 
+                  text-white font-medium rounded-lg transition-all duration-200 shadow-sm hover:shadow-md
+                  focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2
+                  disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-[1.02] active:scale-[0.98]"
+                aria-label="Print resume"
+              >
+                <Printer size={18} className="mr-2 group-hover:animate-pulse" />
+                <span className="text-sm sm:text-base">Print Resume</span>
+                <div className="absolute inset-0 rounded-lg bg-white opacity-0 group-hover:opacity-10 transition-opacity" />
+              </button>
+            </div>
+
+            <div className="mt-4 text-center">
+              <p className="text-xs sm:text-sm text-gray-600">
+                Resume will be tailored for:{" "}
+                <span className="font-medium text-gray-900">
+                  {JOB_ROLE_CONFIGS[selectedJobRole].title}
+                </span>
+              </p>
+            </div>
+          </div>
         </div>
       )}
 
       {/* ATS-Optimized Resume Content */}
-      <div className="ats-resume max-w-4xl mx-auto print:shadow-none print:max-w-none">
-        {/* Header */}
-        <header className="resume-header text-center border-b-2 border-gray-800 pb-4 mb-6 page-break-inside-avoid">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2 print:text-2xl">
-            {data.contact.name}
-          </h1>
-          <h2 className="text-xl text-gray-700 mb-3 print:text-lg">
-            {getTailoredContactTitle}
-          </h2>
-          <div className="contact-info text-sm text-gray-600 space-y-1 print:text-xs">
-            <div>{data.contact.location}</div>
-            <div>
-              {data.contact.phone} | {data.contact.email}
+      <div className="ats-resume max-w-4xl mx-auto px-4 print:px-0 print:shadow-none print:max-w-none">
+        <div className="bg-white shadow-lg print:shadow-none rounded-lg print:rounded-none overflow-hidden">
+          {/* Header */}
+          <header className="resume-header text-center border-b-2 border-gray-800 p-6 sm:p-8 print:p-4 page-break-inside-avoid">
+            <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2 print:text-2xl">
+              {data.contact.name}
+            </h1>
+            <h2 className="text-lg sm:text-xl text-gray-700 mb-3 print:text-lg">
+              {getTailoredContactTitle}
+            </h2>
+            <div className="contact-info text-sm text-gray-600 space-y-1 print:text-xs">
+              <div className="font-medium">{data.contact.location}</div>
+              <div className="flex flex-col sm:flex-row sm:justify-center sm:space-x-4 space-y-1 sm:space-y-0">
+                <span>{data.contact.phone}</span>
+                <span className="hidden sm:inline">|</span>
+                <span>{data.contact.email}</span>
+              </div>
+              <div>{data.contact.github}</div>
+              {data.contact.linkedin && <div>{data.contact.linkedin}</div>}
             </div>
-            <div>{data.contact.github}</div>
-            {data.contact.linkedin && <div>{data.contact.linkedin}</div>}
-          </div>
-        </header>
+          </header>
 
-        {/* Professional Summary */}
-        <section className="mb-6 page-break-inside-avoid">
-          <h3 className="section-heading text-lg font-bold text-gray-900 border-b border-gray-800 pb-1 mb-3 print:text-base">
-            PROFESSIONAL SUMMARY
-          </h3>
-          <p className="text-sm text-gray-800 leading-relaxed text-justify print:text-xs">
-            {getTailoredSummary}
-          </p>
-        </section>
+          <div className="p-6 sm:p-8 print:p-4 space-y-6 print:space-y-4">
+            {/* Professional Summary */}
+            <section className="page-break-inside-avoid">
+              <h3 className="section-heading text-lg sm:text-xl font-bold text-gray-900 border-b border-gray-800 pb-2 mb-4 print:text-base print:pb-1 print:mb-3">
+                PROFESSIONAL SUMMARY
+              </h3>
+              <p className="text-sm sm:text-base text-gray-800 leading-relaxed text-justify print:text-xs">
+                {getTailoredSummary}
+              </p>
+            </section>
 
-        {/* Skills */}
-        <section className="mb-6 page-break-inside-avoid">
-          <h3 className="section-heading text-lg font-bold text-gray-900 border-b border-gray-800 pb-1 mb-3 print:text-base">
-            SKILLS
-          </h3>
-          <div className="skills-grid">
-            {getTailoredSkills.map((skillCategory, index) => (
-              <div
-                key={index}
-                className="skill-category mb-3 page-break-inside-avoid"
-              >
-                <h4 className="font-semibold text-green-700 text-sm mb-1 print:text-xs">
-                  {skillCategory.title}
-                </h4>
-                <p className="text-xs text-gray-700 leading-relaxed print:text-xs">
-                  {skillCategory.skills.join(", ")}
-                </p>
+            {/* Skills */}
+            <section className="page-break-inside-avoid">
+              <h3 className="section-heading text-lg sm:text-xl font-bold text-gray-900 border-b border-gray-800 pb-2 mb-4 print:text-base print:pb-1 print:mb-3">
+                SKILLS
+              </h3>
+              <div className="skills-grid grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                {getTailoredSkills.map((skillCategory, index) => (
+                  <div
+                    key={index}
+                    className="skill-category page-break-inside-avoid"
+                  >
+                    <h4 className="font-semibold text-green-700 text-sm sm:text-base mb-2 print:text-xs print:mb-1">
+                      {skillCategory.title}
+                    </h4>
+                    <p className="text-xs sm:text-sm text-gray-700 leading-relaxed print:text-xs">
+                      {skillCategory.skills.join(", ")}
+                    </p>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </section>
+            </section>
 
-        {/* Experience */}
-        <section className="mb-6">
-          <h3 className="section-heading text-lg font-bold text-gray-900 border-b border-gray-800 pb-1 mb-3 print:text-base">
-            EXPERIENCE
-          </h3>
-          <div className="experience-list space-y-4 print:space-y-3">
-            {getTailoredExperience.map((exp, index) => (
-              <div
-                key={index}
-                className="experience-item page-break-inside-avoid"
-              >
-                <div className="exp-header flex justify-between items-start mb-1">
-                  <h4 className="font-semibold text-base text-gray-900 print:text-sm">
-                    {exp.title}
-                  </h4>
-                  <span className="text-green-600 font-medium text-sm whitespace-nowrap ml-4 print:text-xs">
-                    {exp.duration}
-                  </span>
-                </div>
-                <p className="company-location text-green-700 font-medium mb-2 text-sm print:text-xs">
-                  {exp.company} • {exp.location}
-                </p>
-                <ul className="responsibilities text-xs text-gray-700 space-y-1 print:text-xs">
-                  {exp.responsibilities.map((resp, respIndex) => (
-                    <li key={respIndex} className="leading-relaxed">
-                      • {resp}
-                    </li>
-                  ))}
-                </ul>
+            {/* Experience */}
+            <section>
+              <h3 className="section-heading text-lg sm:text-xl font-bold text-gray-900 border-b border-gray-800 pb-2 mb-4 print:text-base print:pb-1 print:mb-3">
+                EXPERIENCE
+              </h3>
+              <div className="experience-list space-y-4 sm:space-y-6 print:space-y-3">
+                {getTailoredExperience.map((exp, index) => (
+                  <div
+                    key={index}
+                    className="experience-item page-break-inside-avoid"
+                  >
+                    <div className="exp-header flex flex-col sm:flex-row sm:justify-between sm:items-start mb-2">
+                      <h4 className="font-semibold text-base sm:text-lg text-gray-900 print:text-sm">
+                        {exp.title}
+                      </h4>
+                      <span className="text-green-600 font-medium text-sm sm:text-base whitespace-nowrap sm:ml-4 print:text-xs">
+                        {exp.duration}
+                      </span>
+                    </div>
+                    <p className="company-location text-green-700 font-medium mb-3 text-sm sm:text-base print:text-xs">
+                      {exp.company} • {exp.location}
+                    </p>
+                    <ul className="responsibilities text-xs sm:text-sm text-gray-700 space-y-2 print:text-xs print:space-y-1">
+                      {exp.responsibilities.map((resp, respIndex) => (
+                        <li key={respIndex} className="leading-relaxed">
+                          • {resp}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </section>
+            </section>
 
-        {/* Education */}
-        <section className="mb-6">
-          <h3 className="section-heading text-lg font-bold text-gray-900 border-b border-gray-800 pb-1 mb-3 print:text-base">
-            EDUCATION
-          </h3>
-          <div className="education-list space-y-3 print:space-y-2">
-            {data.education.map((edu, index) => (
-              <div
-                key={index}
-                className="education-item page-break-inside-avoid"
-              >
-                <div className="edu-header flex justify-between items-start mb-1">
-                  <h4 className="font-semibold text-base text-gray-900 print:text-sm">
-                    {edu.degree}
-                  </h4>
-                  <span className="text-green-600 font-medium text-sm whitespace-nowrap ml-4 print:text-xs">
-                    {edu.duration}
-                  </span>
-                </div>
-                <p className="institution text-green-700 font-medium text-sm mb-1 print:text-xs">
-                  {edu.institution}
-                </p>
-                {(edu.grade || edu.status) && (
-                  <p className="grade text-gray-600 text-xs print:text-xs">
-                    {edu.grade || edu.status}
-                  </p>
+            {/* Education */}
+            <section>
+              <h3 className="section-heading text-lg sm:text-xl font-bold text-gray-900 border-b border-gray-800 pb-2 mb-4 print:text-base print:pb-1 print:mb-3">
+                EDUCATION
+              </h3>
+              <div className="education-list space-y-4 sm:space-y-6 print:space-y-2">
+                {data.education.map((edu, index) => (
+                  <div
+                    key={index}
+                    className="education-item page-break-inside-avoid"
+                  >
+                    <div className="edu-header flex flex-col sm:flex-row sm:justify-between sm:items-start mb-2">
+                      <h4 className="font-semibold text-base sm:text-lg text-gray-900 print:text-sm">
+                        {edu.degree}
+                      </h4>
+                      <span className="text-green-600 font-medium text-sm sm:text-base whitespace-nowrap sm:ml-4 print:text-xs">
+                        {edu.duration}
+                      </span>
+                    </div>
+                    <p className="institution text-green-700 font-medium text-sm sm:text-base mb-2 print:text-xs">
+                      {edu.institution}
+                    </p>
+                    {(edu.grade || edu.status) && (
+                      <p className="grade text-gray-600 text-xs sm:text-sm print:text-xs">
+                        {edu.grade || edu.status}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Certifications */}
+            <section>
+              <h3 className="section-heading text-lg sm:text-xl font-bold text-gray-900 border-b border-gray-800 pb-2 mb-4 print:text-base print:pb-1 print:mb-3">
+                CERTIFICATIONS
+              </h3>
+              <div className="certifications-list space-y-4 sm:space-y-6 print:space-y-2">
+                {data.certifications.map((cert, index) => (
+                  <div
+                    key={index}
+                    className="certification-item page-break-inside-avoid"
+                  >
+                    <div className="cert-header flex flex-col sm:flex-row sm:justify-between sm:items-start mb-2">
+                      <h4 className="font-semibold text-base sm:text-lg text-gray-900 print:text-sm">
+                        {cert.name}
+                      </h4>
+                      <span className="text-green-600 font-medium text-sm sm:text-base whitespace-nowrap sm:ml-4 print:text-xs">
+                        {cert.year}
+                      </span>
+                    </div>
+                    <p className="issuer text-green-700 font-medium text-sm sm:text-base mb-2 print:text-xs">
+                      {cert.issuer}
+                    </p>
+                    {cert.description && (
+                      <p className="description text-gray-600 text-xs sm:text-sm print:text-xs">
+                        {cert.description}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Additional Information */}
+            <section className="page-break-inside-avoid">
+              <h3 className="section-heading text-lg sm:text-xl font-bold text-gray-900 border-b border-gray-800 pb-2 mb-4 print:text-base print:pb-1 print:mb-3">
+                ADDITIONAL INFORMATION
+              </h3>
+              <div className="additional-info grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {data.additional.languages.length > 0 && (
+                  <div className="space-y-1">
+                    <span className="font-semibold text-green-700 text-sm sm:text-base print:text-xs">
+                      Languages
+                    </span>
+                    <p className="text-xs sm:text-sm text-gray-700 print:text-xs">
+                      {data.additional.languages.join(", ")}
+                    </p>
+                  </div>
+                )}
+                {data.additional.interests.length > 0 && (
+                  <div className="space-y-1">
+                    <span className="font-semibold text-green-700 text-sm sm:text-base print:text-xs">
+                      Interests
+                    </span>
+                    <p className="text-xs sm:text-sm text-gray-700 print:text-xs">
+                      {data.additional.interests.join(", ")}
+                    </p>
+                  </div>
+                )}
+                {data.additional.tools.length > 0 && (
+                  <div className="space-y-1">
+                    <span className="font-semibold text-green-700 text-sm sm:text-base print:text-xs">
+                      Tools
+                    </span>
+                    <p className="text-xs sm:text-sm text-gray-700 print:text-xs">
+                      {data.additional.tools.join(", ")}
+                    </p>
+                  </div>
                 )}
               </div>
-            ))}
-          </div>
-        </section>
+            </section>
 
-        {/* Certifications */}
-        <section className="mb-6">
-          <h3 className="section-heading text-lg font-bold text-gray-900 border-b border-gray-800 pb-1 mb-3 print:text-base">
-            CERTIFICATIONS
-          </h3>
-          <div className="certifications-list space-y-3 print:space-y-2">
-            {data.certifications.map((cert, index) => (
-              <div
-                key={index}
-                className="certification-item page-break-inside-avoid"
-              >
-                <div className="cert-header flex justify-between items-start mb-1">
-                  <h4 className="font-semibold text-base text-gray-900 print:text-sm">
-                    {cert.name}
-                  </h4>
-                  <span className="text-green-600 font-medium text-sm whitespace-nowrap ml-4 print:text-xs">
-                    {cert.year}
-                  </span>
-                </div>
-                <p className="issuer text-green-700 font-medium text-sm mb-1 print:text-xs">
-                  {cert.issuer}
-                </p>
-                {cert.description && (
-                  <p className="description text-gray-600 text-xs print:text-xs">
-                    {cert.description}
-                  </p>
-                )}
-              </div>
-            ))}
+            {/* References */}
+            <footer className="text-center mt-8 pt-6 border-t border-gray-200 page-break-inside-avoid print:mt-6 print:pt-4">
+              <p className="text-xs sm:text-sm text-gray-600 italic print:text-xs">
+                References available upon request
+              </p>
+            </footer>
           </div>
-        </section>
-
-        {/* Additional Information */}
-        <section className="mb-4 page-break-inside-avoid">
-          <h3 className="section-heading text-lg font-bold text-gray-900 border-b border-gray-800 pb-1 mb-3 print:text-base">
-            ADDITIONAL INFORMATION
-          </h3>
-          <div className="additional-info grid grid-cols-1 gap-2">
-            {data.additional.languages.length > 0 && (
-              <div>
-                <span className="font-semibold text-green-700 text-sm print:text-xs">
-                  Languages:{" "}
-                </span>
-                <span className="text-xs text-gray-700 print:text-xs">
-                  {data.additional.languages.join(", ")}
-                </span>
-              </div>
-            )}
-            {data.additional.interests.length > 0 && (
-              <div>
-                <span className="font-semibold text-green-700 text-sm print:text-xs">
-                  Interests:{" "}
-                </span>
-                <span className="text-xs text-gray-700 print:text-xs">
-                  {data.additional.interests.join(", ")}
-                </span>
-              </div>
-            )}
-            {data.additional.tools.length > 0 && (
-              <div>
-                <span className="font-semibold text-green-700 text-sm print:text-xs">
-                  Tools:{" "}
-                </span>
-                <span className="text-xs text-gray-700 print:text-xs">
-                  {data.additional.tools.join(", ")}
-                </span>
-              </div>
-            )}
-          </div>
-        </section>
-
-        {/* References */}
-        <footer className="text-center mt-6 pt-4 border-t border-gray-200 page-break-inside-avoid">
-          <p className="text-xs text-gray-600 italic print:text-xs">
-            References available upon request
-          </p>
-        </footer>
+        </div>
       </div>
     </div>
   );

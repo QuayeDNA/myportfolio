@@ -62,16 +62,16 @@ export interface ResumeData {
 export const resumeData: ResumeData = {
   contact: {
     name: "QUAYE DAVID NII AYITEY",
-    title: "Freelance Full-Stack Developer & UI/UX Designer",
+    title: "Full-Stack Developer & UI/UX Designer",
     location: "Greater Accra, Ghana",
     phone: "+233 59 207 8372",
     email: "quayedavid245@gmail.com",
     github: "github.com/QuayeDNA",
-    linkedin: "linkedin.com/in/dave-quaye-dna",
+    linkedin: "linkedin.com/in/quayedna",
     profileImage: "/assets/profile.png",
   },
   summary:
-    "Results-driven Freelance Full-Stack Developer with 3+ years of experience building responsive web applications using React.js, Angular, and Node.js. Currently pursuing Bachelor's degree in Information Technology while delivering high-quality digital solutions. AWS Certified Cloud Practitioner with expertise in modern frontend frameworks, mobile development (React Native), and UI/UX design. Increased application performance by 40% through optimization techniques and delivered 10+ successful projects serving 500+ users. Passionate about creating intuitive user experiences and scalable web solutions.",
+    "Results-driven Full-Stack Developer with 3+ years of experience building responsive web applications using React.js, Angular, and Node.js. Currently pursuing Bachelor's degree in Information Technology while delivering high-quality digital solutions. AWS Certified Cloud Practitioner with expertise in modern frontend frameworks, mobile development (React Native), and UI/UX design. Increased application performance by 40% through optimization techniques and delivered 10+ successful projects serving 500+ users. Passionate about creating intuitive user experiences and scalable web solutions.",
   skills: [
     {
       title: "Frontend Technologies",
