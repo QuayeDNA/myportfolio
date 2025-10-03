@@ -5,7 +5,6 @@ import { ServiceCard } from "../components/ServiceCard";
 import { LazyImage } from "../components/LazyImage";
 import { StructuredData } from "../components/StructuredData";
 import { MetaTags } from "../components/MetaTags";
-import { ATSResumeDownload } from "../components/ATSResumeDownload";
 
 export const ProfilePage: React.FC = () => {
   return (
@@ -74,9 +73,6 @@ export const ProfilePage: React.FC = () => {
                 applications. I'm AWS Certified and passionate about creating
                 intuitive user experiences that drive engagement.
               </p>
-
-              {/* ATS Resume Download Button */}
-              <ATSResumeDownload />
             </div>
 
             <div>

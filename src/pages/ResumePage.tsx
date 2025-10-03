@@ -1,6 +1,5 @@
 import React from "react";
 import { Phone, Mail, Github, MapPin } from "lucide-react";
-import { ATSResumeDownload } from "../components/ATSResumeDownload";
 import { resumeData, type ResumeData } from "../constants/resumeData";
 
 // Content summarization utility
@@ -56,11 +55,6 @@ const ResumePage: React.FC<ResumeProps> = ({
 
   return (
     <>
-      {/* ATS-Optimized Resume Download Section */}
-      <div className="max-w-4xl mx-auto mb-6 px-4">
-        <ATSResumeDownload />
-      </div>
-
       <div className="print:w-full print:h-auto print:m-0 print:p-0 print:shadow-none max-w-4xl mx-auto bg-white shadow-lg print:max-w-none">
         {/* Resume Header - Always on first page */}
         <div className="bg-gradient-to-r from-green-800 to-green-900 text-white p-6 print:p-4 page-break-inside-avoid">
