@@ -33,6 +33,7 @@
   /* Hide non-printable elements */
   .no-print,
   .download-buttons,
+  .job-role-selector,
   button,
   nav,
   .sidebar,

@@ -1,21 +1,214 @@
-import React from "react";
-import { Download, Printer } from "lucide-react";
-import { resumeData, type ResumeData } from "../constants/resumeData";
+import React, { useState, useMemo } from "react";
+import { Download, Printer, Briefcase } from "lucide-react";
+import {
+  resumeData,
+  type ResumeData,
+  type SkillCategory,
+  type Experience,
+} from "../constants/resumeData";
 import { generateResumeDocx, handlePrintResume } from "../utils/resumeExport";
 import "../styles/ats-resume.css";
+
+// Job role definitions
+export type JobRole = "fullstack-fe-heavy" | "frontend" | "ui-ux-design";
+
+interface JobRoleConfig {
+  title: string;
+  description: string;
+  prioritySkills: string[];
+  relevantExperience: string[];
+  customSummary: string;
+  skillsToHighlight: string[];
+}
+
+const JOB_ROLE_CONFIGS: Record<JobRole, JobRoleConfig> = {
+  "fullstack-fe-heavy": {
+    title: "Full-Stack Developer (Frontend Heavy)",
+    description:
+      "Emphasizes full-stack capabilities with strong frontend focus",
+    prioritySkills: [
+      "Frontend Technologies",
+      "Backend & Databases",
+      "Development Tools & Frameworks",
+      "Cloud & Content Management",
+    ],
+    relevantExperience: [
+      "Developed 10+ responsive web applications using React.js and Angular serving 500+ users",
+      "Implemented RESTful APIs and database solutions reducing data retrieval time by 60%",
+      "Increased application performance by 40% through optimization and code refactoring",
+      "Built Campus Guide mobile app with React Native for TTU, achieving 95% user satisfaction",
+      "Worked largely on front-end using Angular, React, and various CMS tools",
+    ],
+    customSummary:
+      "Results-driven Full-Stack Developer with 3+ years of experience specializing in frontend-heavy development using React.js, Angular, and Node.js. AWS Certified Cloud Practitioner with expertise in building scalable web applications and RESTful APIs. Increased application performance by 40% and delivered 10+ successful projects serving 500+ users. Strong focus on creating responsive, user-centric interfaces while maintaining robust backend architectures.",
+    skillsToHighlight: [
+      "React.js, Angular, Vue.js",
+      "Node.js, Express.js",
+      "TypeScript, JavaScript (ES6+)",
+      "RESTful APIs, GraphQL",
+      "MongoDB, MySQL, PostgreSQL",
+      "AWS (Certified Cloud Practitioner)",
+      "React Native, Expo",
+    ],
+  },
+  frontend: {
+    title: "Frontend Developer",
+    description:
+      "Focused on frontend development and user interface implementation",
+    prioritySkills: [
+      "Frontend Technologies",
+      "Development Tools & Frameworks",
+      "UI/UX & Design Tools",
+    ],
+    relevantExperience: [
+      "Developed 10+ responsive web applications using React.js and Angular serving 500+ users",
+      "Increased application performance by 40% through optimization and code refactoring",
+      "Worked largely on front-end using Angular, React, and various CMS tools",
+      "Developed responsive user interfaces and optimized web applications for performance",
+      "Implemented best practices for accessibility and SEO",
+    ],
+    customSummary:
+      "Passionate Frontend Developer with 3+ years of experience creating responsive, high-performance web applications using React.js, Angular, and modern JavaScript frameworks. Expertise in TypeScript, mobile-first development, and performance optimization. Delivered 10+ successful projects with 40% performance improvements and exceptional user experiences. Strong focus on accessibility, SEO optimization, and modern development practices.",
+    skillsToHighlight: [
+      "React.js, Angular, Vue.js",
+      "TypeScript, JavaScript (ES6+)",
+      "HTML5, CSS3, SASS",
+      "Responsive Design, Mobile-First Development",
+      "React Native, Expo",
+      "Vite, Webpack, Tailwind CSS",
+      "Jest, Cypress Testing",
+    ],
+  },
+  "ui-ux-design": {
+    title: "UI/UX Designer & Developer",
+    description: "Combines design expertise with development skills",
+    prioritySkills: [
+      "UI/UX & Design Tools",
+      "Frontend Technologies",
+      "Development Tools & Frameworks",
+    ],
+    relevantExperience: [
+      "Created UI/UX designs for 8+ projects resulting in 25% increase in user engagement",
+      "Developed engaging educational materials increasing student retention by 40%",
+      "Taught 30+ children basic graphic design principles using Adobe Creative Suite",
+      "Built Campus Guide mobile app with React Native for TTU, achieving 95% user satisfaction",
+      "Developed responsive user interfaces and optimized web applications for performance",
+    ],
+    customSummary:
+      "Creative UI/UX Designer and Frontend Developer with 3+ years of experience creating intuitive digital experiences. Expert in Figma, Adobe Creative Suite, and modern frontend frameworks. Increased user engagement by 25% through thoughtful design and delivered 8+ successful design projects. Strong background in user research, prototyping, and translating designs into responsive, accessible web applications.",
+    skillsToHighlight: [
+      "Figma, Adobe XD, Sketch",
+      "Adobe Photoshop, Illustrator",
+      "Prototyping, Wireframing",
+      "User Research, Usability Testing",
+      "React.js, Angular, Vue.js",
+      "HTML5, CSS3, SASS",
+      "Responsive Design, Mobile-First Development",
+    ],
+  },
+};
 
 interface ATSResumeProps {
   data?: ResumeData;
   showDownloadButtons?: boolean;
+  defaultJobRole?: JobRole;
 }
 
 const ATSResume: React.FC<ATSResumeProps> = ({
   data = resumeData,
   showDownloadButtons = true,
+  defaultJobRole = "fullstack-fe-heavy",
 }) => {
+  const [selectedJobRole, setSelectedJobRole] =
+    useState<JobRole>(defaultJobRole);
+
+  // Dynamic content generation functions
+  const getTailoredSkills = useMemo((): SkillCategory[] => {
+    const config = JOB_ROLE_CONFIGS[selectedJobRole];
+    const priorityOrder = config.prioritySkills;
+
+    // Sort skills based on priority and filter relevant skills
+    const sortedSkills = data.skills
+      .sort((a, b) => {
+        const aIndex = priorityOrder.indexOf(a.title);
+        const bIndex = priorityOrder.indexOf(b.title);
+
+        if (aIndex === -1 && bIndex === -1) return 0;
+        if (aIndex === -1) return 1;
+        if (bIndex === -1) return -1;
+        return aIndex - bIndex;
+      })
+      .filter((skillCategory) => priorityOrder.includes(skillCategory.title))
+      .map((skillCategory) => ({
+        ...skillCategory,
+        skills: skillCategory.skills
+          .filter((skill) =>
+            config.skillsToHighlight.some(
+              (highlightSkill) =>
+                skill.toLowerCase().includes(highlightSkill.toLowerCase()) ||
+                highlightSkill.toLowerCase().includes(skill.toLowerCase())
+            )
+          )
+          .slice(0, 6), // Limit to top 6 skills per category
+      }))
+      .filter((skillCategory) => skillCategory.skills.length > 0);
+
+    return sortedSkills;
+  }, [selectedJobRole, data.skills]);
+
+  const getTailoredExperience = useMemo((): Experience[] => {
+    const config = JOB_ROLE_CONFIGS[selectedJobRole];
+
+    return data.experience
+      .map((exp) => ({
+        ...exp,
+        responsibilities: exp.responsibilities
+          .filter((resp) =>
+            config.relevantExperience.some(
+              (relevant) =>
+                resp.toLowerCase().includes(relevant.toLowerCase()) ||
+                relevant.toLowerCase().includes(resp.toLowerCase())
+            )
+          )
+          .concat(
+            config.relevantExperience.filter(
+              (relevant) =>
+                !exp.responsibilities.some((existing) =>
+                  existing.toLowerCase().includes(relevant.toLowerCase())
+                )
+            )
+          )
+          .slice(0, 4), // Limit to top 4 responsibilities
+      }))
+      .filter((exp) => exp.responsibilities.length > 0);
+  }, [selectedJobRole, data.experience]);
+
+  const getTailoredSummary = useMemo((): string => {
+    return JOB_ROLE_CONFIGS[selectedJobRole].customSummary;
+  }, [selectedJobRole]);
+
+  const getTailoredContactTitle = useMemo((): string => {
+    const roleMap: Record<JobRole, string> = {
+      "fullstack-fe-heavy": "Full-Stack Developer (Frontend Heavy)",
+      frontend: "Frontend Developer & UI Specialist",
+      "ui-ux-design": "UI/UX Designer & Frontend Developer",
+    };
+    return roleMap[selectedJobRole];
+  }, [selectedJobRole]);
+
   const handleDownloadDocx = async (): Promise<void> => {
     try {
-      await generateResumeDocx(data);
+      const tailoredData: ResumeData = {
+        ...data,
+        contact: {
+          ...data.contact,
+          title: getTailoredContactTitle,
+        },
+        summary: getTailoredSummary,
+        skills: getTailoredSkills,
+        experience: getTailoredExperience,
+      };
+      await generateResumeDocx(tailoredData);
     } catch (error) {
       console.error("Error downloading DOCX:", error);
       alert("Failed to download DOCX file. Please try again.");
@@ -33,6 +226,42 @@ const ATSResume: React.FC<ATSResumeProps> = ({
 
   return (
     <div className="ats-resume-container">
+      {/* Job Role Selector */}
+      <div className="job-role-selector no-print mb-6 max-w-4xl mx-auto">
+        <div className="bg-gray-50 p-4 rounded-lg border">
+          <div className="flex items-center mb-3">
+            <Briefcase size={20} className="mr-2 text-gray-600" />
+            <h3 className="text-lg font-semibold text-gray-800">
+              Tailor Resume for Job Role
+            </h3>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            {(Object.keys(JOB_ROLE_CONFIGS) as JobRole[]).map((role) => (
+              <button
+                key={role}
+                onClick={() => setSelectedJobRole(role)}
+                className={`p-3 rounded-lg border-2 transition-all text-left ${
+                  selectedJobRole === role
+                    ? "border-green-500 bg-green-50 text-green-800"
+                    : "border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:bg-gray-50"
+                }`}
+              >
+                <div className="font-medium text-sm mb-1">
+                  {JOB_ROLE_CONFIGS[role].title}
+                </div>
+                <div className="text-xs text-gray-600">
+                  {JOB_ROLE_CONFIGS[role].description}
+                </div>
+              </button>
+            ))}
+          </div>
+          <div className="mt-3 text-xs text-gray-500">
+            Selected role will customize the summary, skills, and experience
+            sections to match job requirements.
+          </div>
+        </div>
+      </div>
+
       {/* Download Buttons */}
       {showDownloadButtons && (
         <div className="download-buttons no-print mb-6 flex gap-4 justify-center">
@@ -57,14 +286,14 @@ const ATSResume: React.FC<ATSResumeProps> = ({
       )}
 
       {/* ATS-Optimized Resume Content */}
-      <div className="ats-resume max-w-4xl mx-auto bg-white shadow-lg print:shadow-none print:max-w-none">
+      <div className="ats-resume max-w-4xl mx-auto print:shadow-none print:max-w-none">
         {/* Header */}
         <header className="resume-header text-center border-b-2 border-gray-800 pb-4 mb-6 page-break-inside-avoid">
           <h1 className="text-3xl font-bold text-gray-900 mb-2 print:text-2xl">
             {data.contact.name}
           </h1>
           <h2 className="text-xl text-gray-700 mb-3 print:text-lg">
-            {data.contact.title}
+            {getTailoredContactTitle}
           </h2>
           <div className="contact-info text-sm text-gray-600 space-y-1 print:text-xs">
             <div>{data.contact.location}</div>
@@ -82,7 +311,7 @@ const ATSResume: React.FC<ATSResumeProps> = ({
             PROFESSIONAL SUMMARY
           </h3>
           <p className="text-sm text-gray-800 leading-relaxed text-justify print:text-xs">
-            {data.summary}
+            {getTailoredSummary}
           </p>
         </section>
 
@@ -92,7 +321,7 @@ const ATSResume: React.FC<ATSResumeProps> = ({
             SKILLS
           </h3>
           <div className="skills-grid">
-            {data.skills.map((skillCategory, index) => (
+            {getTailoredSkills.map((skillCategory, index) => (
               <div
                 key={index}
                 className="skill-category mb-3 page-break-inside-avoid"
@@ -114,7 +343,7 @@ const ATSResume: React.FC<ATSResumeProps> = ({
             EXPERIENCE
           </h3>
           <div className="experience-list space-y-4 print:space-y-3">
-            {data.experience.map((exp, index) => (
+            {getTailoredExperience.map((exp, index) => (
               <div
                 key={index}
                 className="experience-item page-break-inside-avoid"
@@ -257,3 +486,4 @@ const ATSResume: React.FC<ATSResumeProps> = ({
 };
 
 export { ATSResume };
+export type { JobRoleConfig };
