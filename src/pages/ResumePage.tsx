@@ -1,6 +1,7 @@
-import React from "react";
-import { Phone, Mail, Github, MapPin } from "lucide-react";
+import React, { useState } from "react";
+import { Phone, Mail, Github, MapPin, FileText, Eye } from "lucide-react";
 import { resumeData, type ResumeData } from "../constants/resumeData";
+import { ATSResume } from "../components";
 
 // Content summarization utility
 const summarizeContent = (items: any[], maxItems: number = 6): any[] => {
@@ -46,6 +47,8 @@ const ResumePage: React.FC<ResumeProps> = ({
   maxExperienceItems = 6,
   maxSkillCategories = 6,
 }) => {
+  const [showATSView, setShowATSView] = useState(false);
+
   // Summarize content if needed
   const summarizedExperience = summarizeContent(
     data.experience,
@@ -53,15 +56,53 @@ const ResumePage: React.FC<ResumeProps> = ({
   );
   const summarizedSkills = summarizeContent(data.skills, maxSkillCategories);
 
+  // Toggle between regular and ATS-friendly view
+  const toggleATSView = () => {
+    setShowATSView(!showATSView);
+  };
+
+  // If ATS view is selected, render the ATS-friendly component
+  if (showATSView) {
+    return (
+      <div className="min-h-screen bg-gray-50 py-8">
+        {/* View Toggle */}
+        <div className="max-w-4xl mx-auto mb-6 px-4">
+          <button
+            onClick={toggleATSView}
+            className="inline-flex items-center px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white font-medium rounded-lg transition-colors shadow-sm"
+            aria-label="Switch back to regular resume view"
+          >
+            <Eye size={18} className="mr-2" />
+            Switch to Regular View
+          </button>
+        </div>
+
+        <ATSResume data={data} showDownloadButtons={true} />
+      </div>
+    );
+  }
+
   return (
     <>
+      {/* View Toggle */}
+      <div className="max-w-4xl mx-auto mb-6 px-4 pt-8">
+        <button
+          onClick={toggleATSView}
+          className="inline-flex items-center px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition-colors shadow-sm"
+          aria-label="Switch to ATS-friendly resume view with download options"
+        >
+          <FileText size={18} className="mr-2" />
+          ATS-Friendly View & Download
+        </button>
+      </div>
+
       <div className="print:w-full print:h-auto print:m-0 print:p-0 print:shadow-none max-w-4xl mx-auto bg-white shadow-lg print:max-w-none">
         {/* Resume Header - Always on first page */}
-        <div className="bg-gradient-to-r from-green-800 to-green-900 text-white p-6 print:p-4 page-break-inside-avoid">
-          <div className="flex items-start space-x-6">
+        <div className="bg-gradient-to-r from-green-800 to-green-900 text-white p-6 print:bg-white print:text-black print:p-4 print:border-b-2 print:border-green-800 page-break-inside-avoid">
+          <div className="flex items-start space-x-6 print:space-x-4">
             {/* Profile Image */}
             {data.contact.profileImage && (
-              <div className="w-24 h-24 print:w-20 print:h-20 rounded-full overflow-hidden border-4 border-green-400 shadow-lg flex-shrink-0">
+              <div className="w-24 h-24 print:w-20 print:h-20 rounded-full overflow-hidden border-4 border-green-400 print:border-green-800 shadow-lg print:shadow-none flex-shrink-0">
                 <img
                   src={data.contact.profileImage}
                   alt={data.contact.name}
@@ -75,29 +116,41 @@ const ResumePage: React.FC<ResumeProps> = ({
 
             {/* Header Info */}
             <div className="flex-1">
-              <h1 className="text-3xl print:text-2xl font-bold mb-1">
+              <h1 className="text-3xl print:text-2xl font-bold mb-1 print:text-green-800">
                 {data.contact.name}
               </h1>
-              <p className="text-green-200 text-base print:text-sm mb-3">
+              <p className="text-green-200 print:text-green-700 text-base print:text-sm mb-3">
                 {data.contact.title}
               </p>
 
               {/* Contact Info Grid */}
-              <div className="grid grid-cols-2 gap-1 text-xs print:text-xs">
+              <div className="grid grid-cols-2 gap-1 text-xs print:text-xs print:text-gray-700">
                 <div className="flex items-center space-x-2">
-                  <MapPin size={14} className="text-green-300 flex-shrink-0" />
+                  <MapPin
+                    size={14}
+                    className="text-green-300 print:text-green-600 flex-shrink-0"
+                  />
                   <span className="truncate">{data.contact.location}</span>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <Phone size={14} className="text-green-300 flex-shrink-0" />
+                  <Phone
+                    size={14}
+                    className="text-green-300 print:text-green-600 flex-shrink-0"
+                  />
                   <span>{data.contact.phone}</span>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <Mail size={14} className="text-green-300 flex-shrink-0" />
+                  <Mail
+                    size={14}
+                    className="text-green-300 print:text-green-600 flex-shrink-0"
+                  />
                   <span className="truncate">{data.contact.email}</span>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <Github size={14} className="text-green-300 flex-shrink-0" />
+                  <Github
+                    size={14}
+                    className="text-green-300 print:text-green-600 flex-shrink-0"
+                  />
                   <span>{data.contact.github}</span>
                 </div>
               </div>
@@ -174,7 +227,7 @@ const ResumePage: React.FC<ResumeProps> = ({
           </section>
 
           {/* Experience */}
-          <section>
+          <section className="page-break-inside-avoid">
             <h2 className="text-lg print:text-base font-bold text-green-800 border-b-2 border-green-800 pb-1 mb-3">
               EXPERIENCE
             </h2>
@@ -183,7 +236,7 @@ const ResumePage: React.FC<ResumeProps> = ({
               {summarizedExperience.map((exp) => (
                 <div
                   key={exp.title}
-                  className="border-l-4 border-green-600 pl-3 page-break-inside-avoid"
+                  className="border-l-4 border-green-600 pl-3 page-break-inside-avoid experience-item"
                 >
                   <div className="flex items-center justify-between mb-1">
                     <h3 className="font-semibold text-base print:text-sm text-gray-800">
@@ -238,7 +291,7 @@ const ResumePage: React.FC<ResumeProps> = ({
           </section>
 
           {/* Education */}
-          <section>
+          <section className="page-break-inside-avoid">
             <h2 className="text-lg print:text-base font-bold text-green-800 border-b-2 border-green-800 pb-1 mb-3">
               EDUCATION
             </h2>
@@ -247,7 +300,7 @@ const ResumePage: React.FC<ResumeProps> = ({
               {data.education.map((edu) => (
                 <div
                   key={edu.degree}
-                  className="border-l-4 border-green-600 pl-3 page-break-inside-avoid"
+                  className="border-l-4 border-green-600 pl-3 page-break-inside-avoid education-item"
                 >
                   <div className="flex items-center justify-between mb-1">
                     <h3 className="font-semibold text-base print:text-sm text-gray-800">
@@ -271,7 +324,7 @@ const ResumePage: React.FC<ResumeProps> = ({
           </section>
 
           {/* Certifications */}
-          <section>
+          <section className="page-break-inside-avoid">
             <h2 className="text-lg print:text-base font-bold text-green-800 border-b-2 border-green-800 pb-1 mb-3">
               CERTIFICATIONS
             </h2>
@@ -280,7 +333,7 @@ const ResumePage: React.FC<ResumeProps> = ({
               {data.certifications.map((cert) => (
                 <div
                   key={cert.name}
-                  className="border-l-4 border-green-600 pl-3 page-break-inside-avoid"
+                  className="border-l-4 border-green-600 pl-3 page-break-inside-avoid certification-item"
                 >
                   <div className="flex items-center justify-between mb-1">
                     <h3 className="font-semibold text-base print:text-sm text-gray-800">
@@ -373,17 +426,49 @@ const ResumePage: React.FC<ResumeProps> = ({
                 padding: 0;
               }
 
+              /* Hide browser's default print headers and footers */
+              @page { 
+                margin-top: 0.5in; 
+                margin-bottom: 0.5in; 
+              }
+
+              /* Ensure sections don't break in the middle */
               .page-break-inside-avoid {
                 page-break-inside: avoid;
                 break-inside: avoid;
               }
+
+              /* Force page breaks before major sections when needed */
+              section {
+                page-break-inside: avoid;
+                break-inside: avoid;
+              }
+
+              /* Ensure experience items don't break */
+              .experience-item,
+              .education-item,
+              .certification-item {
+                page-break-inside: avoid;
+                break-inside: avoid;
+              }
+
+              /* Print-specific background and text colors */
+              .print\\:bg-white { background-color: white !important; }
+              .print\\:text-black { color: black !important; }
+              .print\\:text-green-800 { color: #166534 !important; }
+              .print\\:text-green-700 { color: #15803d !important; }
+              .print\\:text-green-600 { color: #16a34a !important; }
+              .print\\:text-gray-700 { color: #374151 !important; }
+              .print\\:border-b-2 { border-bottom-width: 2px !important; }
+              .print\\:border-green-800 { border-color: #166534 !important; }
+              .print\\:shadow-none { box-shadow: none !important; }
+              .print\\:space-x-4 > * + * { margin-left: 1rem !important; }
 
               .print\\:w-full { width: 100% !important; }
               .print\\:h-auto { height: auto !important; }
               .print\\:m-0 { margin: 0 !important; }
               .print\\:p-0 { padding: 0 !important; }
               .print\\:p-4 { padding: 1rem !important; }
-              .print\\:shadow-none { box-shadow: none !important; }
               .print\\:max-w-none { max-width: none !important; }
               .print\\:text-xs { font-size: 0.75rem !important; line-height: 1rem !important; }
               .print\\:text-sm { font-size: 0.875rem !important; line-height: 1.25rem !important; }

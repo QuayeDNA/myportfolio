@@ -13,3 +13,4 @@ export { Toggle3DButton } from "./Toggle3DButton";
 export { LazyImage } from "./LazyImage";
 export { StructuredData } from "./StructuredData";
 export { MetaTags } from "./MetaTags";
+export { ATSResume } from "./ATSResume";
