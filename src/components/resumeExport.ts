@@ -498,7 +498,7 @@ export async function generateProfessionalPDF(
   }
 
   try {
-    // Create canvas from HTML element with better scaling
+    // Create canvas from HTML element
     const canvas = await html2canvas(element, {
       useCORS: true,
       allowTaint: false,
@@ -512,41 +512,42 @@ export async function generateProfessionalPDF(
     const pdf = new jsPDF({
       orientation: "portrait",
       unit: "mm",
-      format: "a4",
+      format: "letter",
     });
 
-    // Calculate dimensions to fit A4 with better margins
+    // Calculate dimensions to fit A4 with proper centering
     const pdfWidth = pdf.internal.pageSize.getWidth();
     const pdfHeight = pdf.internal.pageSize.getHeight();
+    const margin = 0; // No margin for full width
+    const contentWidth = pdfWidth - margin * 2;
+    const contentHeight = pdfHeight - margin * 2;
+
     const imgWidth = canvas.width;
     const imgHeight = canvas.height;
 
-    // Use more of the page width (smaller margins)
-    const marginX = 5; // 5mm margins
-    const marginY = 5;
-    const availableWidth = pdfWidth - marginX * 2;
-    const availableHeight = pdfHeight - marginY * 2;
+    // Calculate scale to fit content properly
+    const scaleX = contentWidth / (imgWidth * 0.264583); // Convert pixels to mm
+    const scaleY = contentHeight / (imgHeight * 0.264583);
+    const scale = Math.min(scaleX, scaleY, 1);
 
-    const ratio = Math.min(
-      availableWidth / imgWidth,
-      availableHeight / imgHeight
-    );
-    const scaledWidth = imgWidth * ratio;
-    const scaledHeight = imgHeight * ratio;
+    const scaledWidth = imgWidth * 0.264583 * scale;
+    const scaledHeight = imgHeight * 0.264583 * scale;
+
+    // Center the content on the page
     const imgX = (pdfWidth - scaledWidth) / 2;
-    const imgY = marginY;
+    const imgY = margin;
 
     pdf.addImage(imgData, "PNG", imgX, imgY, scaledWidth, scaledHeight);
 
     // Handle multiple pages if content is too long
-    const totalPDFPages = Math.ceil(scaledHeight / availableHeight);
+    const totalPDFPages = Math.ceil(scaledHeight / contentHeight);
     for (let i = 1; i < totalPDFPages; i++) {
       pdf.addPage();
       pdf.addImage(
         imgData,
         "PNG",
         imgX,
-        -(availableHeight * i) + imgY,
+        -(contentHeight * i) + imgY,
         scaledWidth,
         scaledHeight
       );
@@ -567,19 +568,21 @@ export function createStyledResumeElement(resumeData: ResumeData): HTMLElement {
     font-family: 'Arial', sans-serif;
     background: white;
     color: #1f2937;
-    width: 210mm;
-    min-height: 297mm;
-    margin: 0;
-    padding: 5mm;
+    width: 216mm;
+    min-height: 279mm;
+    margin: 0 auto;
+    padding: 0;
     box-sizing: border-box;
     line-height: 1.4;
     font-size: 11pt;
     position: absolute;
     left: -9999px;
     top: 0;
+    display: block;
   `;
 
   container.innerHTML = `
+    <div style="padding: 10mm;">
     <div style="text-align: center; margin-bottom: 20pt; border-bottom: 2px solid #059669; padding-bottom: 15pt;">
       <h1 style="margin: 0; font-size: 24pt; font-weight: bold; color: #1f2937;">${
         resumeData.contact.name
@@ -701,6 +704,7 @@ export function createStyledResumeElement(resumeData: ResumeData): HTMLElement {
 
     <div style="text-align: center; margin-top: 20pt; padding-top: 10pt; border-top: 1px solid #e5e7eb;">
       <p style="margin: 0; font-size: 9pt; color: #6b7280; font-style: italic;">References available upon request</p>
+    </div>
     </div>
   `;
 

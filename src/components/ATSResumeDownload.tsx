@@ -5,60 +5,30 @@ import {
   createStyledResumeElement,
 } from "./resumeExport";
 import { Download, FileText, ChevronDown } from "lucide-react";
-
-interface ATSResumeData {
-  contact: {
-    name: string;
-    title: string;
-    location: string;
-    phone: string;
-    email: string;
-    github: string;
-    linkedin?: string;
-  };
-  summary: string;
-  skills: {
-    frontend: string[];
-    backend: string[];
-    design: string[];
-    tools: string[];
-    cloud: string[];
-  };
-  experience: Array<{
-    title: string;
-    company: string;
-    location: string;
-    duration: string;
-    achievements: string[];
-  }>;
-  education: Array<{
-    degree: string;
-    institution: string;
-    duration: string;
-    grade?: string;
-    status?: string;
-  }>;
-  certifications: Array<{
-    name: string;
-    issuer: string;
-    year: string;
-  }>;
-  projects: Array<{
-    name: string;
-    description: string;
-    technologies: string[];
-    url?: string;
-  }>;
-}
+import { resumeData, projectData } from "../constants/resumeData";
 
 type ResumeVariant = "fullstack" | "frontend" | "uiux";
 
 interface ResumeVariants {
   [key: string]: {
     title: string;
-    contact: Partial<ATSResumeData["contact"]>;
+    contact: Partial<{
+      name: string;
+      title: string;
+      location: string;
+      phone: string;
+      email: string;
+      github: string;
+      linkedin?: string;
+    }>;
     summary: string;
-    skills: Partial<ATSResumeData["skills"]>;
+    skills: Partial<{
+      frontend: string[];
+      backend: string[];
+      design: string[];
+      tools: string[];
+      cloud: string[];
+    }>;
     prioritizedProjects: string[];
   };
 }
@@ -245,208 +215,6 @@ const resumeVariants: ResumeVariants = {
   },
 };
 
-const atsResumeData: ATSResumeData = {
-  contact: {
-    name: "QUAYE DAVID NII AYITEY",
-    title: "Freelance Full-Stack Developer & UI/UX Designer",
-    location: "Greater Accra, Ghana",
-    phone: "+233 59 207 8372",
-    email: "quayedavid245@gmail.com",
-    github: "github.com/QuayeDNA",
-    linkedin: "linkedin.com/in/dave-quaye-dna",
-  },
-  summary:
-    "Results-driven Freelance Full-Stack Developer with 3+ years of experience building responsive web applications using React.js, Angular, and Node.js. Currently pursuing Bachelor's degree in Information Technology while delivering high-quality digital solutions. AWS Certified Cloud Practitioner with expertise in modern frontend frameworks, mobile development, and UI/UX design. Increased application performance by 40% through optimization techniques and delivered 10+ successful projects serving 500+ users.",
-  skills: {
-    frontend: [
-      "React.js",
-      "Angular",
-      "Vue.js",
-      "TypeScript",
-      "JavaScript",
-      "HTML5",
-      "CSS3",
-      "React Native",
-      "Expo",
-      "Responsive Design",
-      "Mobile-First Development",
-    ],
-    backend: [
-      "Node.js",
-      "Express.js",
-      "RESTful APIs",
-      "GraphQL",
-      "MongoDB",
-      "MySQL",
-      "PostgreSQL",
-      "Firebase",
-      "Supabase",
-      "Java",
-    ],
-    design: [
-      "Figma",
-      "Adobe XD",
-      "Sketch",
-      "Adobe Photoshop",
-      "Adobe Illustrator",
-      "Inkscape",
-      "Prototyping",
-      "Wireframing",
-      "User Research",
-      "Usability Testing",
-    ],
-    tools: [
-      "Git",
-      "GitHub",
-      "GitLab",
-      "Vite",
-      "Webpack",
-      "Docker",
-      "CI/CD",
-      "Jest",
-      "Cypress",
-      "Postman",
-      "Jira",
-      "Confluence",
-    ],
-    cloud: [
-      "AWS",
-      "Vercel",
-      "Netlify",
-      "WordPress",
-      "Contentful",
-      "Sanity",
-      "Strapi",
-      "SEO Optimization",
-      "Google Analytics",
-    ],
-  },
-  experience: [
-    {
-      title: "Frontend Developer",
-      company: "Amalitech Ghana",
-      location: "Takoradi, Ghana",
-      duration: "2024-2025",
-      achievements: [
-        "Worked largely on front-end using Angular, React, and various CMS tools",
-        "Collaborated using Jira and Confluence for project management and documentation",
-        "Focused on designing and implementing clean, responsive user interfaces",
-        "Integrated content via CMS platforms to deliver dynamic web solutions",
-        "Contributed to team projects following Agile development methodologies",
-      ],
-    },
-    {
-      title: "React Native Developer (Freelancer)",
-      company: "IT Department, Takoradi Technical University",
-      location: "Takoradi, Ghana",
-      duration: "2023 - 2024",
-      achievements: [
-        'Developed "Campus Guide App" using React Native',
-        "Implemented UI features, connected app front-end to backend data/APIs",
-        "Ensured usability and performance optimization for mobile users",
-        "Delivered project meeting university requirements and user expectations",
-      ],
-    },
-    {
-      title: "Freelance Full-Stack Developer",
-      company: "Self-Employed",
-      location: "Ghana (Remote)",
-      duration: "2023 - Present",
-      achievements: [
-        "Developed 10+ responsive web applications using React.js and Angular serving 500+ users",
-        "Built Campus Guide mobile app with React Native for TTU achieving 95% user satisfaction",
-        "Increased application performance by 40% through optimization and code refactoring",
-        "Implemented RESTful APIs and database solutions reducing data retrieval time by 60%",
-        "Created UI/UX designs for 8+ projects resulting in 25% increase in user engagement",
-      ],
-    },
-    {
-      title: "Teaching Assistant, Software Engineering",
-      company: "IPMC",
-      location: "Accra, Ghana",
-      duration: "2022 - 2023",
-      achievements: [
-        "Mentored 50+ students in software engineering principles improving success rate by 25%",
-        "Provided technical guidance on frontend and backend development concepts",
-        "Graded assignments and conducted code reviews for programming projects",
-        "Assisted with curriculum development for React.js and Node.js courses",
-      ],
-    },
-    {
-      title: "Graphic Design Teaching Assistant",
-      company: "Kids Seminar Program",
-      location: "Accra, Ghana",
-      duration: "2021 - 2022",
-      achievements: [
-        "Taught 30+ children basic graphic design principles using Adobe Creative Suite",
-        "Developed engaging educational materials increasing student retention by 40%",
-        "Supervised design projects and provided constructive feedback",
-      ],
-    },
-  ],
-  education: [
-    {
-      degree: "Bachelor of Science in Information Technology",
-      institution: "Takoradi Technical University",
-      duration: "2024 - 2025",
-      status: "In Progress (Final Year)",
-    },
-    {
-      degree: "Higher National Diploma in Information Technology",
-      institution: "Takoradi Technical University",
-      duration: "2021 - 2024",
-      grade: "Second Class Upper (GPA: 3.4/4.0)",
-    },
-  ],
-  certifications: [
-    {
-      name: "AWS Certified Cloud Practitioner",
-      issuer: "Amazon Web Services",
-      year: "2025",
-    },
-    {
-      name: "Python Essentials",
-      issuer: "Cisco Networking Academy",
-      year: "2024",
-    },
-    {
-      name: "React Developer Certification",
-      issuer: "FreeCodeCamp",
-      year: "2023",
-    },
-  ],
-  projects: [
-    {
-      name: "ELMS - Exams Logistic Management System",
-      description:
-        "Comprehensive platform for managing examination logistics with real-time scheduling and automated notifications",
-      technologies: ["React", "Node.js", "Firebase", "TypeScript"],
-      url: "github.com/QuayeDNA/elms",
-    },
-    {
-      name: "Campus Guide Mobile App",
-      description:
-        "React Native application for university campus navigation with interactive maps and real-time location tracking",
-      technologies: ["React Native", "Firebase", "Maps API"],
-      url: "github.com/QuayeDNA/campus-guide-mobile",
-    },
-    {
-      name: "E-commerce Mobile Data Platform",
-      description:
-        "Full-stack platform for mobile data trading with admin management and real-time pricing",
-      technologies: ["React", "Node.js", "MongoDB", "Tailwind CSS"],
-      url: "github.com/QuayeDNA/mobile-data-ecommerce",
-    },
-    {
-      name: "Digital Business Card Generator",
-      description:
-        "Platform for creating and sharing digital business cards with QR code generation and analytics",
-      technologies: ["React", "Java", "PostgreSQL", "QR API"],
-      url: "github.com/QuayeDNA/digital-business-card",
-    },
-  ],
-};
-
 interface ATSResumeDownloadProps {
   className?: string;
 }
@@ -459,20 +227,65 @@ export const ATSResumeDownload: React.FC<ATSResumeDownloadProps> = ({
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   const generateATSResumeHTML = (variant: ResumeVariant) => {
-    const baseData = atsResumeData;
-    const variantData = resumeVariants[variant];
+    // Convert shared data to export format
+    const skills = {
+      frontend: [] as string[],
+      backend: [] as string[],
+      design: [] as string[],
+      tools: [] as string[],
+      cloud: [] as string[],
+    };
 
-    // Merge base data with variant-specific data
+    resumeData.skills.forEach((category) => {
+      const categoryTitle = category.title.toLowerCase();
+      if (categoryTitle.includes("frontend")) {
+        skills.frontend = category.skills;
+      } else if (
+        categoryTitle.includes("backend") ||
+        categoryTitle.includes("database")
+      ) {
+        skills.backend = category.skills;
+      } else if (
+        categoryTitle.includes("ui/ux") ||
+        categoryTitle.includes("design")
+      ) {
+        skills.design = category.skills;
+      } else if (
+        categoryTitle.includes("tools") ||
+        categoryTitle.includes("development")
+      ) {
+        skills.tools = category.skills;
+      } else if (
+        categoryTitle.includes("cloud") ||
+        categoryTitle.includes("content")
+      ) {
+        skills.cloud = category.skills;
+      }
+    });
+
+    const variantData = resumeVariants[variant];
     const data = {
-      ...baseData,
-      contact: { ...baseData.contact, ...variantData.contact },
+      contact: { ...resumeData.contact, ...variantData.contact },
       summary: variantData.summary,
-      skills: { ...baseData.skills, ...variantData.skills },
-      projects: baseData.projects
+      skills: { ...skills, ...variantData.skills },
+      experience: resumeData.experience.map((exp) => ({
+        title: exp.title,
+        company: exp.company,
+        location: exp.location,
+        duration: exp.duration,
+        achievements: exp.responsibilities,
+      })),
+      education: resumeData.education,
+      certifications: resumeData.certifications.map((cert) => ({
+        name: cert.name,
+        issuer: cert.issuer,
+        year: cert.year,
+      })),
+      projects: projectData
         .filter((project) =>
           variantData.prioritizedProjects.includes(project.name)
         )
-        .slice(0, 4), // Limit to top 4 projects for ATS
+        .slice(0, 4),
     };
 
     return `
@@ -663,20 +476,64 @@ export const ATSResumeDownload: React.FC<ATSResumeDownloadProps> = ({
   // Professional DOCX download
   const downloadProfessionalDocx = async () => {
     try {
-      const baseData = atsResumeData;
-      const variantData = resumeVariants[selectedVariant];
+      // Convert shared data to export format
+      const skills = {
+        frontend: [] as string[],
+        backend: [] as string[],
+        design: [] as string[],
+        tools: [] as string[],
+        cloud: [] as string[],
+      };
 
-      const resumeData = {
-        contact: { ...baseData.contact, ...variantData.contact },
+      resumeData.skills.forEach((category) => {
+        const categoryTitle = category.title.toLowerCase();
+        if (categoryTitle.includes("frontend")) {
+          skills.frontend = category.skills;
+        } else if (
+          categoryTitle.includes("backend") ||
+          categoryTitle.includes("database")
+        ) {
+          skills.backend = category.skills;
+        } else if (
+          categoryTitle.includes("ui/ux") ||
+          categoryTitle.includes("design")
+        ) {
+          skills.design = category.skills;
+        } else if (
+          categoryTitle.includes("tools") ||
+          categoryTitle.includes("development")
+        ) {
+          skills.tools = category.skills;
+        } else if (
+          categoryTitle.includes("cloud") ||
+          categoryTitle.includes("content")
+        ) {
+          skills.cloud = category.skills;
+        }
+      });
+
+      const variantData = resumeVariants[selectedVariant];
+      const exportData = {
+        contact: { ...resumeData.contact, ...variantData.contact },
         summary: variantData.summary,
-        skills: { ...baseData.skills, ...variantData.skills },
-        experience: baseData.experience,
-        education: baseData.education,
-        certifications: baseData.certifications,
+        skills: { ...skills, ...variantData.skills },
+        experience: resumeData.experience.map((exp) => ({
+          title: exp.title,
+          company: exp.company,
+          location: exp.location,
+          duration: exp.duration,
+          achievements: exp.responsibilities,
+        })),
+        education: resumeData.education,
+        certifications: resumeData.certifications.map((cert) => ({
+          name: cert.name,
+          issuer: cert.issuer,
+          year: cert.year,
+        })),
       };
 
       await generateProfessionalDocx(
-        resumeData,
+        exportData,
         variantData.title.replace(/\s+/g, "_")
       );
     } catch (error) {
@@ -688,20 +545,64 @@ export const ATSResumeDownload: React.FC<ATSResumeDownloadProps> = ({
   // Professional PDF download
   const downloadProfessionalPDF = async () => {
     try {
-      const baseData = atsResumeData;
-      const variantData = resumeVariants[selectedVariant];
+      // Convert shared data to export format
+      const skills = {
+        frontend: [] as string[],
+        backend: [] as string[],
+        design: [] as string[],
+        tools: [] as string[],
+        cloud: [] as string[],
+      };
 
-      const resumeData = {
-        contact: { ...baseData.contact, ...variantData.contact },
+      resumeData.skills.forEach((category) => {
+        const categoryTitle = category.title.toLowerCase();
+        if (categoryTitle.includes("frontend")) {
+          skills.frontend = category.skills;
+        } else if (
+          categoryTitle.includes("backend") ||
+          categoryTitle.includes("database")
+        ) {
+          skills.backend = category.skills;
+        } else if (
+          categoryTitle.includes("ui/ux") ||
+          categoryTitle.includes("design")
+        ) {
+          skills.design = category.skills;
+        } else if (
+          categoryTitle.includes("tools") ||
+          categoryTitle.includes("development")
+        ) {
+          skills.tools = category.skills;
+        } else if (
+          categoryTitle.includes("cloud") ||
+          categoryTitle.includes("content")
+        ) {
+          skills.cloud = category.skills;
+        }
+      });
+
+      const variantData = resumeVariants[selectedVariant];
+      const exportData = {
+        contact: { ...resumeData.contact, ...variantData.contact },
         summary: variantData.summary,
-        skills: { ...baseData.skills, ...variantData.skills },
-        experience: baseData.experience,
-        education: baseData.education,
-        certifications: baseData.certifications,
+        skills: { ...skills, ...variantData.skills },
+        experience: resumeData.experience.map((exp) => ({
+          title: exp.title,
+          company: exp.company,
+          location: exp.location,
+          duration: exp.duration,
+          achievements: exp.responsibilities,
+        })),
+        education: resumeData.education,
+        certifications: resumeData.certifications.map((cert) => ({
+          name: cert.name,
+          issuer: cert.issuer,
+          year: cert.year,
+        })),
       };
 
       // Create temporary styled element
-      const element = createStyledResumeElement(resumeData);
+      const element = createStyledResumeElement(exportData);
 
       // Generate PDF
       await generateProfessionalPDF(
@@ -717,11 +618,75 @@ export const ATSResumeDownload: React.FC<ATSResumeDownloadProps> = ({
     }
   };
 
+  // Print resume function
+  const printResume = () => {
+    const resumeElement = document.querySelector(".print\\:w-full, .max-w-4xl");
+    if (resumeElement) {
+      const printWindow = window.open("", "_blank");
+      if (printWindow) {
+        const resumeHTML = resumeElement.outerHTML;
+        const printContent = `
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <title>Resume - ${resumeData.contact.name}</title>
+            <style>
+              @media print {
+                * { -webkit-print-color-adjust: exact !important; color-adjust: exact !important; }
+                @page { size: A4; margin: 0.5in; }
+                body { margin: 0; padding: 0; font-family: Arial, sans-serif; }
+                .print\\:w-full { width: 100% !important; }
+                .print\\:h-auto { height: auto !important; }
+                .print\\:m-0 { margin: 0 !important; }
+                .print\\:p-0 { padding: 0 !important; }
+                .print\\:p-4 { padding: 1rem !important; }
+                .print\\:shadow-none { box-shadow: none !important; }
+                .print\\:max-w-none { max-width: none !important; }
+                .print\\:text-xs { font-size: 0.75rem !important; line-height: 1rem !important; }
+                .print\\:text-sm { font-size: 0.875rem !important; line-height: 1.25rem !important; }
+                .print\\:text-base { font-size: 1rem !important; line-height: 1.5rem !important; }
+                .print\\:text-2xl { font-size: 1.5rem !important; line-height: 2rem !important; }
+                .print\\:space-y-2 > * + * { margin-top: 0.5rem !important; }
+                .print\\:space-y-3 > * + * { margin-top: 0.75rem !important; }
+                .print\\:space-y-4 > * + * { margin-top: 1rem !important; }
+                .print\\:gap-3 { gap: 0.75rem !important; }
+                .print\\:mt-2 { margin-top: 0.5rem !important; }
+                .print\\:w-20 { width: 5rem !important; }
+                .print\\:h-20 { height: 5rem !important; }
+                .print\\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+                .print\\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+                .page-break-inside-avoid { page-break-inside: avoid; break-inside: avoid; }
+              }
+              @media screen {
+                body { padding: 20px; }
+              }
+            </style>
+          </head>
+          <body>
+            ${resumeHTML}
+          </body>
+          </html>
+        `;
+
+        printWindow.document.open();
+        printWindow.document.write(printContent);
+        printWindow.document.close();
+
+        printWindow.onload = () => {
+          printWindow.print();
+          printWindow.close();
+        };
+      }
+    } else {
+      alert("Resume content not found. Please make sure the resume is loaded.");
+    }
+  };
+
   // Global event handlers for MainLayout buttons
   useEffect(() => {
     const handleDocx = () => downloadProfessionalDocx();
     const handlePdf = () => downloadProfessionalPDF();
-    const handlePrint = () => openATSResumePreview();
+    const handlePrint = () => printResume();
     window.addEventListener("ats-resume-docx", handleDocx);
     window.addEventListener("ats-resume-pdf", handlePdf);
     window.addEventListener("ats-resume-print", handlePrint);
