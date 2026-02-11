@@ -57,7 +57,8 @@ export const ImageCarousel: React.FC<ImageCarouselProps> = ({
         <LazyImage
           src={images[currentIndex]}
           alt={`${projectTitle} screenshot ${currentIndex + 1}`}
-          className="max-w-full max-h-full object-contain transition-transform duration-300 rounded-lg"
+          className="max-w-full max-h-full transition-transform duration-300 rounded-lg"
+          objectFit="contain"
         />
 
         {/* Navigation Arrows */}

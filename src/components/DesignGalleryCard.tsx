@@ -1,6 +1,7 @@
 import React from 'react';
 import { Star } from 'lucide-react';
 import { Project } from '../types/project';
+import { LazyImage } from './LazyImage';
 
 interface DesignGalleryCardProps {
   project: Project;
@@ -41,10 +42,10 @@ export const DesignGalleryCard: React.FC<DesignGalleryCardProps> = ({
         onClick={onClick}
       >
         {/* Main Image */}
-        <img
+        <LazyImage
           src={project.images[0]}
           alt={project.title}
-          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+          className="w-full h-full group-hover:scale-110 transition-transform duration-700"
         />
         
         {/* Gradient Overlay - subtle, only on hover */}

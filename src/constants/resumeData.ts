@@ -239,27 +239,27 @@ export const projectData = [
     description:
       "Comprehensive platform for managing examination logistics with real-time scheduling and automated notifications",
     technologies: ["React", "Node.js", "Firebase", "TypeScript"],
-    url: "github.com/QuayeDNA/elms",
+    url: "github.com/QuayeDNA/ELMS_WORKSPACE",
   },
   {
     name: "Campus Guide Mobile App",
     description:
       "React Native application for university campus navigation with interactive maps and real-time location tracking",
     technologies: ["React Native", "Firebase", "Maps API"],
-    url: "github.com/QuayeDNA/campus-guide-mobile",
+    url: "github.com/QuayeDNA/CampusGuide",
   },
   {
     name: "E-commerce Mobile Data Platform",
     description:
       "Full-stack platform for mobile data trading with admin management and real-time pricing",
     technologies: ["React", "Node.js", "MongoDB", "Tailwind CSS"],
-    url: "github.com/QuayeDNA/mobile-data-ecommerce",
+    url: "github.com/QuayeDNA/saas-ecommerce",
   },
   {
     name: "Digital Business Card Generator",
     description:
       "Platform for creating and sharing digital business cards with QR code generation and analytics",
     technologies: ["React", "Java", "PostgreSQL", "QR API"],
-    url: "github.com/QuayeDNA/digital-business-card",
+    url: "github.com/QuayeDNA/e-business-card",
   },
 ];

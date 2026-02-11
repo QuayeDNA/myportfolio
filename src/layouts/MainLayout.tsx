@@ -53,7 +53,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
         ${isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"} 
         lg:translate-x-0 
         fixed
-        w-80 md:w-72 sm:w-64
+        w-64 sm:w-72 md:w-80
         bg-gradient-to-b from-green-800 to-green-900 
         h-screen 
         z-40 

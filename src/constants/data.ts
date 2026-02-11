@@ -87,8 +87,8 @@ export const skillsByCategory = {
 export const contactInfo = {
   phone: "+233 592 078 372",
   email: "quayedavid245@gmail.com",
-  github: "@QuayeDNA",
-  linkedin: "@QuayeDNA",
+  github: "https://github.com/QuayeDNA",
+  linkedin: "https://linkedin.com/in/david-quaye-dna",
 };
 
 // Services offered

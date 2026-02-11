@@ -12,6 +12,7 @@ interface LazyImageProps {
   onError?: () => void;
   priority?: boolean;
   sizes?: string;
+  objectFit?: "cover" | "contain" | "fill" | "none";
 }
 
 export const LazyImage: React.FC<LazyImageProps> = ({
@@ -25,6 +26,7 @@ export const LazyImage: React.FC<LazyImageProps> = ({
   onError,
   priority = false,
   sizes = "100vw",
+  objectFit = "cover",
 }) => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
@@ -40,7 +42,6 @@ export const LazyImage: React.FC<LazyImageProps> = ({
   const generateImageUrls = (originalSrc: string) => {
     const isExternal = originalSrc.startsWith("http");
     if (isExternal) {
-      // For external images, we'll use the original and add WebP support if possible
       return {
         webp: originalSrc,
         fallback: originalSrc,
@@ -48,9 +49,17 @@ export const LazyImage: React.FC<LazyImageProps> = ({
       };
     }
 
-    // For local images, generate optimized versions
-    const baseUrl = originalSrc.split(".")[0];
+    // For local images, use lastIndexOf to correctly handle filenames with dots/spaces
+    const lastDotIndex = originalSrc.lastIndexOf(".");
+    if (lastDotIndex === -1) {
+      return {
+        webp: originalSrc,
+        fallback: originalSrc,
+        original: originalSrc,
+      };
+    }
 
+    const baseUrl = originalSrc.substring(0, lastDotIndex);
     return {
       webp: `${baseUrl}.webp`,
       fallback: originalSrc,
@@ -118,7 +127,12 @@ export const LazyImage: React.FC<LazyImageProps> = ({
             onLoad={handleLoad}
             onError={handleError}
             style={imageStyle}
-            className={`w-full h-full object-cover transition-all duration-300 ${
+            className={`w-full h-full transition-all duration-300 ${
+              objectFit === "contain" ? "object-contain" :
+              objectFit === "fill" ? "object-fill" :
+              objectFit === "none" ? "object-none" :
+              "object-cover"
+            } ${
               isLoaded ? "opacity-100" : "opacity-0"
             }`}
           />

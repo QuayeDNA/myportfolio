@@ -325,28 +325,6 @@ export const ProjectsPage: React.FC = () => {
             </button>
           </div>
         )}
-
-        {/* Featured Projects Section */}
-        {activeTab === "all" && (
-          <div className="mt-16">
-            <h2 className="text-2xl font-bold text-green-300 mb-8">
-              Featured Projects
-            </h2>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {projects
-                .filter((project) => project.featured)
-                .slice(0, 4)
-                .map((project) => (
-                  <ProjectCard
-                    key={`featured-${project.id}`}
-                    project={project}
-                    onClick={() => handleProjectClick(project)}
-                    layout="grid"
-                  />
-                ))}
-            </div>
-          </div>
-        )}
       </div>
 
       {/* Project Modal */}

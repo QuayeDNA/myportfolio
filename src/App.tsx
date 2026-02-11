@@ -42,6 +42,11 @@ const BlogPage = lazy(() =>
     default: module.BlogPage,
   }))
 );
+const NotFoundPage = lazy(() =>
+  import("./pages/NotFoundPage").then((module) => ({
+    default: module.NotFoundPage,
+  }))
+);
 
 // Fallback component for lazy loading
 const PageLoadingFallback = () => (
@@ -67,6 +72,7 @@ function App() {
                   <Route path="/contact" element={<ContactPage />} />
                   <Route path="/blog" element={<BlogPage />} />
                   <Route path="/resume" element={<ResumePage />} />
+                  <Route path="*" element={<NotFoundPage />} />
                 </Routes>
               </Suspense>
             </RouteLoadingWrapper>

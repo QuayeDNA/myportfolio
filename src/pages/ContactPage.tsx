@@ -31,12 +31,18 @@ export const ContactPage: React.FC = () => {
   } = useForm<ContactFormData>();
 
   const onSubmit = async (data: ContactFormData) => {
-    // Simulate form submission
-    console.log("Form submitted:", data);
+    // Build mailto link with form data as a reliable contact method
+    const subject = encodeURIComponent(data.subject);
+    const body = encodeURIComponent(
+      `Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`
+    );
+    const mailtoLink = `mailto:quayedavid245@gmail.com?subject=${subject}&body=${body}`;
 
-    // Here you would typically send the data to your backend or email service
-    // For now, we'll just show a success message
-    await new Promise((resolve) => setTimeout(resolve, 1000)); // Simulate API call
+    // Open the user's email client
+    window.location.href = mailtoLink;
+
+    // Brief delay to let the mailto trigger before showing success
+    await new Promise((resolve) => setTimeout(resolve, 500));
 
     setIsSubmitted(true);
     reset();
