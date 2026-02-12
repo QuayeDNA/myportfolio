@@ -11,7 +11,8 @@ import {
   User,
   CheckCircle,
 } from "lucide-react";
-import { contactInfo } from "../constants/data";
+import { useSiteDataContext } from "../contexts/SiteDataContext";
+import { useContactForm } from "../hooks/useContactForm";
 import { StructuredData } from "../components/StructuredData";
 
 interface ContactFormData {
@@ -22,6 +23,8 @@ interface ContactFormData {
 }
 
 export const ContactPage: React.FC = () => {
+  const { contactInfo } = useSiteDataContext();
+  const { submitToSupabase, isEnabled: supabaseEnabled } = useContactForm();
   const [isSubmitted, setIsSubmitted] = useState(false);
   const {
     register,
@@ -31,23 +34,30 @@ export const ContactPage: React.FC = () => {
   } = useForm<ContactFormData>();
 
   const onSubmit = async (data: ContactFormData) => {
-    // Build mailto link with form data as a reliable contact method
+    // Try Supabase first if configured
+    if (supabaseEnabled) {
+      const saved = await submitToSupabase(data);
+      if (saved) {
+        setIsSubmitted(true);
+        reset();
+        setTimeout(() => setIsSubmitted(false), 5000);
+        return;
+      }
+    }
+
+    // Fallback: mailto link
     const subject = encodeURIComponent(data.subject);
     const body = encodeURIComponent(
       `Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`
     );
     const mailtoLink = `mailto:quayedavid245@gmail.com?subject=${subject}&body=${body}`;
 
-    // Open the user's email client
     window.location.href = mailtoLink;
 
-    // Brief delay to let the mailto trigger before showing success
     await new Promise((resolve) => setTimeout(resolve, 500));
 
     setIsSubmitted(true);
     reset();
-
-    // Reset success message after 5 seconds
     setTimeout(() => setIsSubmitted(false), 5000);
   };
   return (

@@ -1,5 +1,5 @@
 import React from "react";
-import { services } from "../constants/data";
+import { useSiteDataContext } from "../contexts/SiteDataContext";
 
 import { ServiceCard } from "../components/ServiceCard";
 import { LazyImage } from "../components/LazyImage";
@@ -7,6 +7,7 @@ import { StructuredData } from "../components/StructuredData";
 import { MetaTags } from "../components/MetaTags";
 
 export const ProfilePage: React.FC = () => {
+  const { services } = useSiteDataContext();
   return (
     <div>
       <MetaTags

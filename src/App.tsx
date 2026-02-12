@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { Suspense, lazy } from "react";
 import { LoadingProvider } from "./contexts/LoadingContext";
 import { Globe3DProvider } from "./contexts/Globe3DContext";
+import { SiteDataProvider } from "./contexts/SiteDataContext";
 import { LoadingOverlay } from "./components/LoadingOverlay";
 import { RouteLoadingWrapper } from "./components/RouteLoadingWrapper";
 import { MainLayout } from "./layouts/MainLayout";
@@ -57,9 +58,10 @@ const PageLoadingFallback = () => (
 
 function App() {
   return (
-    <LoadingProvider>
-      <Globe3DProvider>
-        <Router>
+    <SiteDataProvider>
+      <LoadingProvider>
+        <Globe3DProvider>
+          <Router>
           <LoadingOverlay />
           <MainLayout>
             <RouteLoadingWrapper>
@@ -77,9 +79,10 @@ function App() {
               </Suspense>
             </RouteLoadingWrapper>
           </MainLayout>
-        </Router>
-      </Globe3DProvider>
-    </LoadingProvider>
+          </Router>
+        </Globe3DProvider>
+      </LoadingProvider>
+    </SiteDataProvider>
   );
 }
 

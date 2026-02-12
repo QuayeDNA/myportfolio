@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import * as THREE from 'three';
-import { projects } from '../constants/projectData';
+import { useSiteDataContext } from '../contexts/SiteDataContext';
 import { Project } from '../types/project';
 
 interface ProjectGlobeProps {
@@ -18,6 +18,7 @@ interface GlobeProject {
 }
 
 export const ProjectGlobe: React.FC<ProjectGlobeProps> = ({ onProjectSelect }) => {
+  const { projects } = useSiteDataContext();
   const mountRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<THREE.Scene | null>(null);
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);

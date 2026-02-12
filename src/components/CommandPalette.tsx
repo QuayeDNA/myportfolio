@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Search, Command, ArrowRight, Zap, User, Briefcase, Mail, Github, Linkedin, Download } from 'lucide-react';
-import { projects } from '../constants/projectData';
+import { useSiteDataContext } from '../contexts/SiteDataContext';
 
 interface CommandPaletteProps {
   isOpen: boolean;
@@ -25,6 +25,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   onNavigate, 
   onProjectSelect 
 }) => {
+  const { projects } = useSiteDataContext();
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [filteredCommands, setFilteredCommands] = useState<Command[]>([]);

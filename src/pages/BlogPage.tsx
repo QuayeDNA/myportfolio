@@ -1,10 +1,11 @@
 import React, { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { Calendar, Clock, Tag, ArrowLeft } from "lucide-react";
-import { blogPosts } from "../constants/data";
+import { useSiteDataContext } from "../contexts/SiteDataContext";
 import { StructuredData } from "../components/StructuredData";
 
 export const BlogPage: React.FC = () => {
+  const { blogPosts } = useSiteDataContext();
   const [selectedPost, setSelectedPost] = useState<string | null>(null);
 
   const selectedPostData = selectedPost

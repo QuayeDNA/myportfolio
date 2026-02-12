@@ -1,13 +1,14 @@
 import React from "react";
 import { Phone, Mail, Github, Linkedin, X } from "lucide-react";
 import { SkillCarousel } from "./SkillCarousel";
-import { skillsByCategory, contactInfo } from "../constants/data";
+import { useSiteDataContext } from "../contexts/SiteDataContext";
 
 interface LeftSidebarProps {
   onClose?: () => void;
 }
 
 export const LeftSidebar: React.FC<LeftSidebarProps> = ({ onClose }) => {
+  const { skills: skillsByCategory, contactInfo } = useSiteDataContext();
   return (
     <aside
       className="w-full h-full bg-gradient-to-b from-green-800 to-green-900 text-white overflow-y-auto"

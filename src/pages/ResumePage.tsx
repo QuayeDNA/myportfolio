@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Phone, Mail, Github, MapPin, FileText, Eye } from "lucide-react";
-import { resumeData, type ResumeData } from "../constants/resumeData";
+import { useSiteDataContext } from "../contexts/SiteDataContext";
+import type { ResumeData } from "../constants/resumeData";
 import { ATSResume } from "../components";
 
 // Content summarization utility
@@ -43,10 +44,12 @@ interface ResumeProps {
 }
 
 const ResumePage: React.FC<ResumeProps> = ({
-  data = resumeData,
+  data: dataProp,
   maxExperienceItems = 6,
   maxSkillCategories = 6,
 }) => {
+  const { resumeData } = useSiteDataContext();
+  const data = dataProp ?? resumeData;
   const [showATSView, setShowATSView] = useState(false);
 
   // Summarize content if needed

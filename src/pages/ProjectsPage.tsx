@@ -5,9 +5,9 @@ import { DesignGalleryCard } from "../components/DesignGalleryCard";
 import { ProjectModal } from "../components/ProjectModal";
 import { Toggle3DButton } from "../components/Toggle3DButton";
 import { StructuredData } from "../components/StructuredData";
-import { projects, projectCategories } from "../constants/projectData";
 import { Project } from "../types/project";
 import { useGlobe3D } from "../contexts/Globe3DContext";
+import { useSiteDataContext } from "../contexts/SiteDataContext";
 
 // Lazy load the heavy 3D component
 const ProjectGlobe = lazy(() =>
@@ -34,6 +34,7 @@ const iconMap = {
 };
 
 export const ProjectsPage: React.FC = () => {
+  const { projects, projectCategories } = useSiteDataContext();
   const [activeTab, setActiveTab] = useState("all");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);

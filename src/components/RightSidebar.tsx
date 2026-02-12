@@ -11,7 +11,7 @@ import {
   Menu,
   X,
 } from "lucide-react";
-import { navigationItems } from "../constants/data";
+import { useSiteDataContext } from "../contexts/SiteDataContext";
 
 // Icon mapping
 const iconMap = {
@@ -33,6 +33,7 @@ interface RightSidebarProps {
 export const RightSidebar: React.FC<RightSidebarProps> = ({
   isMobile = false,
 }) => {
+  const { navigationItems } = useSiteDataContext();
   const location = useLocation();
   const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
