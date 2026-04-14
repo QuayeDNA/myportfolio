@@ -1,5 +1,5 @@
 import React from 'react';
-import { useLoading } from '../contexts/LoadingContext';
+import { useLoading } from '../../contexts/old/LoadingContext';
 
 export const LoadingOverlay: React.FC = () => {
   const { isLoading, loadingMessage } = useLoading();

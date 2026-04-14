@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import * as THREE from 'three';
-import { useSiteDataContext } from '../contexts/SiteDataContext';
-import { Project } from '../types/project';
+import { useSiteDataContext } from '../../contexts/old/SiteDataContext';
+import { Project } from '../../types/project';
 
 interface ProjectGlobeProps {
   onProjectSelect: (project: Project) => void;

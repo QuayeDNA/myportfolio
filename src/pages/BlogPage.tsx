@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { Calendar, Clock, Tag, ArrowLeft } from "lucide-react";
-import { useSiteDataContext } from "../contexts/SiteDataContext";
-import { StructuredData } from "../components/StructuredData";
+import { useSiteDataContext } from "../contexts/old/SiteDataContext";
+import { StructuredData } from "../components/old/StructuredData";
 
 export const BlogPage: React.FC = () => {
   const { blogPosts } = useSiteDataContext();

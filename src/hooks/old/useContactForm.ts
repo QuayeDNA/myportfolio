@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { supabase, isSupabaseConfigured } from "../lib/supabase";
+import { supabase, isSupabaseConfigured } from "../../lib/supabase";
 
 interface ContactFormData {
   name: string;

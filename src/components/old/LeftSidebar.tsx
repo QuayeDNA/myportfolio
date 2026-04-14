@@ -1,7 +1,7 @@
 import React from "react";
 import { Phone, Mail, Github, Linkedin, X } from "lucide-react";
 import { SkillCarousel } from "./SkillCarousel";
-import { useSiteDataContext } from "../contexts/SiteDataContext";
+import { useSiteDataContext } from "../../contexts/old/SiteDataContext";
 
 interface LeftSidebarProps {
   onClose?: () => void;

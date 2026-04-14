@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Search, Command, ArrowRight, Zap, User, Briefcase, Mail, Github, Linkedin, Download } from 'lucide-react';
-import { useSiteDataContext } from '../contexts/SiteDataContext';
+import { useSiteDataContext } from '../../contexts/old/SiteDataContext';
 
 interface CommandPaletteProps {
   isOpen: boolean;

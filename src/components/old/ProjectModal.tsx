@@ -8,7 +8,7 @@ import {
   CheckCircle,
   Loader,
 } from "lucide-react";
-import { Project } from "../types/project";
+import { Project } from "../../types/project";
 import { ImageCarousel } from "./ImageCarousel";
 import { StructuredData } from "./StructuredData";
 

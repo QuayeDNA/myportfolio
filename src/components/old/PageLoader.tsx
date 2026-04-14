@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useLoading } from '../contexts/LoadingContext';
+import { useLoading } from '../../contexts/old/LoadingContext';
 
 interface PageLoaderProps {
   children: React.ReactNode;

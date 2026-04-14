@@ -1,6 +1,6 @@
 import React from 'react';
 import { Star } from 'lucide-react';
-import { Project } from '../types/project';
+import { Project } from '../../types/project';
 import { LazyImage } from './LazyImage';
 
 interface DesignGalleryCardProps {

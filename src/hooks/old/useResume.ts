@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
-import { supabase, isSupabaseConfigured } from "../lib/supabase";
-import { resumeData as staticResumeData } from "../constants/resumeData";
-import type { ResumeData } from "../constants/resumeData";
+import { supabase, isSupabaseConfigured } from "../../lib/supabase";
+import { resumeData as staticResumeData } from "../../constants/resumeData";
+import type { ResumeData } from "../../constants/resumeData";
 
 export function useResume() {
   const [resumeData, setResumeData] = useState<ResumeData>(staticResumeData);

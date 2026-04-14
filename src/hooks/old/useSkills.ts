@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
-import { supabase, isSupabaseConfigured } from "../lib/supabase";
-import { skillsByCategory as staticSkills } from "../constants/data";
+import { supabase, isSupabaseConfigured } from "../../lib/supabase";
+import { skillsByCategory as staticSkills } from "../../constants/data";
 
 type SkillCategory = "design" | "software" | "technical" | "gamedev";
 

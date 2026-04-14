@@ -5,8 +5,8 @@ import {
   type ResumeData,
   type SkillCategory,
   type Experience,
-} from "../constants/resumeData";
-import { generateResumeDocx, handlePrintResume } from "../utils/resumeExport";
+} from "../../constants/resumeData";
+import { generateResumeDocx, handlePrintResume } from "../../utils/resumeExport";
 import "../styles/ats-resume.css";
 
 // Job role definitions

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
-import { supabase, isSupabaseConfigured } from "../lib/supabase";
-import { blogPosts as staticBlogPosts } from "../constants/data";
+import { supabase, isSupabaseConfigured } from "../../lib/supabase";
+import { blogPosts as staticBlogPosts } from "../../constants/data";
 
 export interface BlogPost {
   id: string;

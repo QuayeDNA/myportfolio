@@ -1,12 +1,12 @@
 import React, { createContext, useContext } from "react";
-import { useProjects } from "../hooks/useProjects";
-import { useBlogPosts, type BlogPost } from "../hooks/useBlogPosts";
-import { useSkills } from "../hooks/useSkills";
-import { useSiteData } from "../hooks/useSiteData";
-import { useResume } from "../hooks/useResume";
-import type { Project, ProjectCategory } from "../types/project";
-import type { NavItem } from "../types";
-import type { ResumeData } from "../constants/resumeData";
+import { useProjects } from "../../hooks/old/useProjects";
+import { useBlogPosts, type BlogPost } from "../../hooks/old/useBlogPosts";
+import { useSkills } from "../../hooks/old/useSkills";
+import { useSiteData } from "../../hooks/old/useSiteData";
+import { useResume } from "../../hooks/old/useResume";
+import type { Project, ProjectCategory } from "../../types/project";
+import type { NavItem } from "../../types";
+import type { ResumeData } from "../../constants/resumeData";
 
 interface SiteDataContextValue {
   // Projects

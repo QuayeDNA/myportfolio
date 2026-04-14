@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
-import { supabase, isSupabaseConfigured } from "../lib/supabase";
+import { supabase, isSupabaseConfigured } from "../../lib/supabase";
 import {
   projects as staticProjects,
   projectCategories as staticCategories,
-} from "../constants/projectData";
-import type { Project, ProjectCategory } from "../types/project";
+} from "../../constants/projectData";
+import type { Project, ProjectCategory } from "../../types/project";
 
 /** Map Supabase row → frontend Project type */
 function mapProject(row: Record<string, unknown>): Project {

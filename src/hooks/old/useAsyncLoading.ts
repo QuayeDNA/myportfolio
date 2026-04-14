@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import { useLoading } from '../contexts/LoadingContext';
+import { useLoading } from '../../contexts/old/LoadingContext';
 
 interface UseAsyncLoadingOptions {
   loadingMessage?: string;

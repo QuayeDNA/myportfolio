@@ -1,6 +1,6 @@
 import React from "react";
 import { Calendar, ExternalLink, Github, Star } from "lucide-react";
-import { Project } from "../types/project";
+import { Project } from "../../types/project";
 import { LazyImage } from "./LazyImage";
 
 interface ProjectCardProps {

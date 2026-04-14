@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
-import { supabase, isSupabaseConfigured } from "../lib/supabase";
+import { supabase, isSupabaseConfigured } from "../../lib/supabase";
 import {
   navigationItems as staticNav,
   services as staticServices,
   contactInfo as staticContactInfo,
-} from "../constants/data";
-import type { NavItem } from "../types";
+} from "../../constants/data";
+import type { NavItem } from "../../types";
 
 interface Service {
   id: string;
