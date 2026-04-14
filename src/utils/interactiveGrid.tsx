@@ -267,8 +267,7 @@ export function InteractiveGrid() {
           Full-Stack Dev
           <br />
           Game Dev
-          <br />
-          <em className="text-accent not-italic opacity-80">&amp; Design</em>
+          <em className="text-accent not-italic opacity-80"> &amp; Design</em>
         </h2>
         <p className="font-mono text-xs uppercase tracking-[0.1em] text-paper/50">
           End-to-end · Accra to global

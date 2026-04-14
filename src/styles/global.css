@@ -74,7 +74,7 @@ body::before {
 }
 
 .animate-ticker {
-  animation: ticker 28s linear infinite;
+  animation: ticker 60s linear infinite;
 }
 
 .animate-pulse-availability {

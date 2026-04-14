@@ -1,18 +1,13 @@
+import { tickerItems } from "../../data/portfolioData";
+
 interface TickerProps {
   items?: string[];
   label?: string;
 }
 
-const defaultItems = [
-  "Available for freelance and full-time roles",
-  "React . Next.js . Node.js . TypeScript",
-  "UI and UX Design with Full-Stack delivery",
-  "Based in Accra, collaborating globally",
-  "Open to product, platform, and design systems work",
-];
-
-export function Ticker({ items = defaultItems, label = "Latest" }: TickerProps) {
-  const loopItems = [...items, ...items];
+export function Ticker({ items, label = "Latest" }: TickerProps) {
+  const sourceItems = items ?? tickerItems;
+  const loopItems = [...sourceItems, ...sourceItems];
 
   return (
     <div className="flex items-center overflow-hidden border-y-2 border-ink bg-ink text-paper">
