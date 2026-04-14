@@ -37,3 +37,27 @@ body {
   line-height: var(--leading-xs);
   color: var(--color-ink-faint);
 }
+
+/* Editorial newspaper-style initial letter */
+.dropcap {
+  overflow: hidden;
+}
+
+.dropcap::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6vw, 4.6rem);
+  font-weight: 900;
+  line-height: 0.82;
+  margin: 0.05em 0.28em 0 0;
+  color: var(--color-ink);
+}
+
+@supports ((-webkit-initial-letter: 3) or (initial-letter: 3)) {
+  .dropcap::first-letter {
+    float: none;
+    -webkit-initial-letter: 3;
+    initial-letter: 3;
+    margin-right: 0.12em;
+  }
+}

@@ -37,7 +37,7 @@ export function Masthead() {
 
       <div className="px-6 pb-2 pt-3 text-center md:px-8">
         <div className="flex items-center justify-center gap-6 md:gap-8">
-          <span aria-hidden="true" className="hidden h-[2px] flex-1 bg-ink md:block" />
+          <span aria-hidden="true" className="hidden h-[1px] flex-1 bg-ink md:block" />
           <NavLink
             to="/"
             end
@@ -45,10 +45,10 @@ export function Masthead() {
           >
             DAVID QUAYE
           </NavLink>
-          <span aria-hidden="true" className="hidden h-[2px] flex-1 bg-ink md:block" />
+          <span aria-hidden="true" className="hidden h-[1px] flex-1 bg-ink md:block" />
         </div>
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-ink-faint">
-          Full-Stack Developer and Designer . Portfolio
+          Full-Stack Developer, Game Dev & Designer . Portfolio
         </p>
       </div>
 
