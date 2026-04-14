@@ -5,17 +5,9 @@ body {
   line-height: var(--leading-base);
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-.display {
+:where(h1, h2, h3, h4, h5, h6, .display) {
   font-family: var(--font-display);
-  color: var(--color-ink);
   font-weight: 700;
-  line-height: 1.12;
 }
 
 .display-heavy {

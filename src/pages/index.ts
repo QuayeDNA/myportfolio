@@ -5,4 +5,5 @@
 // export { ProjectsPage } from './ProjectsPage';
 // export { ContactPage } from './ContactPage';
 
+export { ProfilePage } from './ProfilePage';
 export { RoutePlaceholder } from './RoutePlaceholder';
