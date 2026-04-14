@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useLoading } from '../../contexts/old/LoadingContext';
 import { useAsyncLoading } from '../../hooks/old/useAsyncLoading';
-import { Skeleton, SkeletonCard } from '../components/Skeleton';
+import { Skeleton, SkeletonCard } from './Skeleton';
 
 export const LoadingDemo: React.FC = () => {
   const { showPageLoading, hidePageLoading } = useLoading();

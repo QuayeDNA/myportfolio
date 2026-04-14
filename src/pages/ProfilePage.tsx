@@ -42,7 +42,7 @@ export function ProfilePage() {
                                 <span className="h-px flex-1 bg-ink/30" aria-hidden="true" />
                             </p>
 
-                            <h1 className="mb-6 font-display text-[clamp(36px,5vw,60px)] font-black leading-[1.12] tracking-tight text-ink">
+                            <h1 className="font-display text-[clamp(36px,5vw,60px)] font-black leading-[1.12] tracking-tight text-ink">
                                 {hero.headlinePre}{" "}
                                 <WordCarousel words={hero.headlineWords} />
                             </h1>
@@ -79,7 +79,7 @@ export function ProfilePage() {
                                     key={label}
                                     className={`p-5 ${index < hero.stats.length - 1 ? "border-r border-ink" : ""}`}
                                 >
-                                    <p className="pb-2 font-display text-[28px] font-black leading-none text-ink">
+                                    <p className="mb-2 font-display text-[28px] font-black leading-none text-ink">
                                         {value}
                                     </p>
                                     <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-ink-faint">

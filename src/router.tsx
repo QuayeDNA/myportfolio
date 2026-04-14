@@ -1,11 +1,15 @@
 import { Routes, Route } from "react-router-dom";
 import { lazy } from "react";
 
-const load = (page: string) =>
-  import(`./pages/${page}`).then((module) => ({ default: module[page] }));
-
-const ProfilePage = lazy(() => load("ProfilePage"));
-const RoutePlaceholder = lazy(() => load("RoutePlaceholder"));
+const ProfilePage = lazy(() =>
+  import("./pages/ProfilePage.tsx").then((module) => ({ default: module.ProfilePage }))
+);
+const ContactPage = lazy(() =>
+  import("./pages/ContactPage.tsx").then((module) => ({ default: module.ContactPage }))
+);
+const RoutePlaceholder = lazy(() =>
+  import("./pages/RoutePlaceholder.tsx").then((module) => ({ default: module.RoutePlaceholder }))
+);
 
 export function RouterLoadingFallback() {
   return (
@@ -25,7 +29,7 @@ export function AppRouter() {
       <Route path="/education" element={<RoutePlaceholder />} />
       <Route path="/experience" element={<RoutePlaceholder />} />
       <Route path="/projects" element={<RoutePlaceholder />} />
-      <Route path="/contact" element={<RoutePlaceholder />} />
+      <Route path="/contact" element={<ContactPage />} />
       <Route path="/blog" element={<RoutePlaceholder />} />
       <Route path="/resume" element={<RoutePlaceholder />} />
       <Route path="*" element={<RoutePlaceholder />} />

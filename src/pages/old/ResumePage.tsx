@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Phone, Mail, Github, MapPin, FileText, Eye } from "lucide-react";
 import { useSiteDataContext } from "../../contexts/old/SiteDataContext";
 import type { ResumeData } from "../../constants/resumeData";
-import { ATSResume } from "../../components";
+import { ATSResume } from "../../components/old/ATSResume";
 
 // Content summarization utility
 const summarizeContent = (items: any[], maxItems: number = 6): any[] => {
