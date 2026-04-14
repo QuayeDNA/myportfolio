@@ -1,0 +1,48 @@
+:root {
+  /* Surfaces */
+  --color-paper: #f4f0e6;
+  --color-paper-mid: #ede8d8;
+  --color-paper-dark: #e2dcc8;
+  --color-ink: #111008;
+  --color-ink-muted: #444038;
+  --color-ink-faint: #888070;
+
+  /* Accent */
+  --color-accent: #c8521a;
+  --color-accent-hover: #a03e10;
+  --color-accent-light: #f2d4c0;
+
+  /* Semantic */
+  --color-available: #4ade80;
+  --color-border: #111008;
+
+  /* Typography */
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Instrument Sans", "Helvetica Neue", sans-serif;
+  --font-mono: "DM Mono", "Courier New", monospace;
+
+  /* Type scale */
+  --text-xs: 10px;
+  --text-sm: 12px;
+  --text-base: 15px;
+  --text-lg: 18px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+  --text-3xl: clamp(36px, 5vw, 60px);
+  --text-hero: clamp(42px, 8vw, 88px);
+
+  /* Line-heights */
+  --leading-xs: 1.4;
+  --leading-sm: 1.6;
+  --leading-base: 1.75;
+  --leading-lg: 1.4;
+  --leading-xl: 1.3;
+  --leading-2xl: 1.15;
+  --leading-3xl: 1.08;
+  --leading-hero: 1;
+
+  /* Borders and rules */
+  --rule: 2px solid var(--color-border);
+  --rule-thin: 1px solid var(--color-border);
+  --rule-faint: 1px solid #d4cebc;
+}
