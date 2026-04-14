@@ -1,10 +1,10 @@
 import React from "react";
-import { useSiteDataContext } from "../contexts/old/SiteDataContext";
+import { useSiteDataContext } from "../../contexts/old/SiteDataContext";
 
-import { ServiceCard } from "../components/old/ServiceCard";
-import { LazyImage } from "../components/old/LazyImage";
-import { StructuredData } from "../components/old/StructuredData";
-import { MetaTags } from "../components/old/MetaTags";
+import { ServiceCard } from "../../components/old/ServiceCard";
+import { LazyImage } from "../../components/old/LazyImage";
+import { StructuredData } from "../../components/old/StructuredData";
+import { MetaTags } from "../../components/old/MetaTags";
 
 export const ProfilePage: React.FC = () => {
   const { services } = useSiteDataContext();

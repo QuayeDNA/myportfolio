@@ -9,22 +9,22 @@ interface MainLayoutProps {
 
 export function MainLayout({ children }: MainLayoutProps) {
   return (
-    <div className="min-h-screen bg-paper text-ink">
-      <section aria-label="Masthead">
+    <div className="flex min-h-screen flex-col bg-paper text-ink">
+      <header aria-label="Masthead">
         <Masthead />
-      </section>
+      </header>
 
       <section aria-label="Ticker">
         <Ticker />
       </section>
 
-      <main id="main-content" className="section-rule-bottom page min-h-[50vh]">
-        {children}
+      <main id="main-content" className="page flex-1 w-full">
+        <div className="min-h-full">{children}</div>
       </main>
 
-      <section aria-label="Footer">
+      <footer aria-label="Footer" className="mt-auto">
         <Footer />
-      </section>
+      </footer>
     </div>
   );
 }

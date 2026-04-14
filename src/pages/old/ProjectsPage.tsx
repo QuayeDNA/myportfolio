@@ -1,17 +1,17 @@
 import React, { useState, lazy, Suspense } from "react";
 import { Code, Palette, Gamepad2, GraduationCap } from "lucide-react";
-import { ProjectCard } from "../components/old/ProjectCard";
-import { DesignGalleryCard } from "../components/old/DesignGalleryCard";
-import { ProjectModal } from "../components/old/ProjectModal";
-import { Toggle3DButton } from "../components/old/Toggle3DButton";
-import { StructuredData } from "../components/old/StructuredData";
-import { Project } from "../types/project";
-import { useGlobe3D } from "../contexts/old/Globe3DContext";
-import { useSiteDataContext } from "../contexts/old/SiteDataContext";
+import { ProjectCard } from "../../components/old/ProjectCard";
+import { DesignGalleryCard } from "../../components/old/DesignGalleryCard";
+import { ProjectModal } from "../../components/old/ProjectModal";
+import { Toggle3DButton } from "../../components/old/Toggle3DButton";
+import { StructuredData } from "../../components/old/StructuredData";
+import { Project } from "../../types/project";
+import { useGlobe3D } from "../../contexts/old/Globe3DContext";
+import { useSiteDataContext } from "../../contexts/old/SiteDataContext";
 
 // Lazy load the heavy 3D component
 const ProjectGlobe = lazy(() =>
-  import("../components/old/ProjectGlobe").then((module) => ({
+  import("../../components/old/ProjectGlobe").then((module) => ({
     default: module.ProjectGlobe,
   }))
 );

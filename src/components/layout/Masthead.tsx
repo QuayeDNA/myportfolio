@@ -36,13 +36,17 @@ export function Masthead() {
       </div>
 
       <div className="px-6 pb-2 pt-3 text-center md:px-8">
-        <NavLink
-          to="/"
-          end
-          className="font-display text-hero font-black leading-hero tracking-tight"
-        >
-          DAVID QUAYE
-        </NavLink>
+        <div className="flex items-center justify-center gap-6 md:gap-8">
+          <span aria-hidden="true" className="hidden h-[2px] flex-1 bg-ink md:block" />
+          <NavLink
+            to="/"
+            end
+            className="relative z-10 bg-paper px-3 font-display text-hero font-black leading-hero tracking-tight md:px-6"
+          >
+            DAVID QUAYE
+          </NavLink>
+          <span aria-hidden="true" className="hidden h-[2px] flex-1 bg-ink md:block" />
+        </div>
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-ink-faint">
           Full-Stack Developer and Designer . Portfolio
         </p>

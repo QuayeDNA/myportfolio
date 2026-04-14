@@ -11,9 +11,9 @@ import {
   User,
   CheckCircle,
 } from "lucide-react";
-import { useSiteDataContext } from "../contexts/old/SiteDataContext";
-import { useContactForm } from "../hooks/old/useContactForm";
-import { StructuredData } from "../components/old/StructuredData";
+import { useSiteDataContext } from "../../contexts/old/SiteDataContext";
+import { useContactForm } from "../../hooks/old/useContactForm";
+import { StructuredData } from "../../components/old/StructuredData";
 
 interface ContactFormData {
   name: string;
