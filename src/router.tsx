@@ -7,6 +7,9 @@ const ProfilePage = lazy(() =>
 const ContactPage = lazy(() =>
   import("./pages/ContactPage.tsx").then((module) => ({ default: module.ContactPage }))
 );
+const ProjectsPage = lazy(() =>
+  import("./pages/ProjectsPage.tsx").then((module) => ({ default: module.ProjectsPage }))
+);
 const RoutePlaceholder = lazy(() =>
   import("./pages/RoutePlaceholder.tsx").then((module) => ({ default: module.RoutePlaceholder }))
 );
@@ -28,7 +31,7 @@ export function AppRouter() {
       <Route path="/" element={<ProfilePage />} />
       <Route path="/education" element={<RoutePlaceholder />} />
       <Route path="/experience" element={<RoutePlaceholder />} />
-      <Route path="/projects" element={<RoutePlaceholder />} />
+      <Route path="/projects" element={<ProjectsPage />} />
       <Route path="/contact" element={<ContactPage />} />
       <Route path="/blog" element={<RoutePlaceholder />} />
       <Route path="/resume" element={<RoutePlaceholder />} />
