@@ -226,7 +226,6 @@ export function InteractiveGrid() {
       className="grid-panel relative min-h-[260px] overflow-hidden bg-ink p-8 lg:p-9"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={{ cursor: "none" }}
     >
       <div
         className="pointer-events-none absolute inset-0 grid opacity-[0.07]"

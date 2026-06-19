@@ -10,7 +10,7 @@ export function Ticker({ items, label = "Latest" }: TickerProps) {
   const loopItems = [...sourceItems, ...sourceItems];
 
   return (
-    <div className="flex items-center overflow-hidden border-y-2 border-ink bg-ink text-paper">
+    <div className="flex items-center overflow-hidden border-b-2 border-ink bg-ink text-paper">
       <span className="shrink-0 border-r-2 border-accent bg-accent px-3.5 py-2 font-mono text-xs uppercase tracking-widest text-paper z-10">
         {label}
       </span>

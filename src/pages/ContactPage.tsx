@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 import { Mail, Phone, Linkedin, Github } from "lucide-react";
 import { SectionHeader } from "../components/layout/SectionHeader";
 import { useReveal } from "../hooks/useReveal";
+import { usePageMeta } from "../hooks/usePageMeta";
 import { contact } from "../data/portfolioData";
 
 function ContactRow({
@@ -48,6 +49,7 @@ function ContactRow({
 }
 
 export function ContactPage() {
+  usePageMeta({ title: "Get In Touch", description: `Contact David Quaye at ${contact.email}` });
   const reveal = useReveal<HTMLElement>();
 
   return (
@@ -114,7 +116,7 @@ export function ContactPage() {
             </p>
             <a
               href={`mailto:${contact.email}`}
-              className="mt-8 inline-flex w-full items-center justify-between border-2 border-paper bg-paper px-6 py-4 font-mono text-xs uppercase tracking-widest text-ink transition-colors duration-150 hover:border-accent hover:bg-accent hover:text-paper"
+              className="btn-inverted mt-8 inline-flex w-full items-center justify-between px-6 py-4 text-xs"
             >
               <span>Send a message</span>
               <span className="text-[18px]">→</span>

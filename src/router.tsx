@@ -10,8 +10,20 @@ const ContactPage = lazy(() =>
 const ProjectsPage = lazy(() =>
   import("./pages/ProjectsPage.tsx").then((module) => ({ default: module.ProjectsPage }))
 );
-const RoutePlaceholder = lazy(() =>
-  import("./pages/RoutePlaceholder.tsx").then((module) => ({ default: module.RoutePlaceholder }))
+const ExperiencePage = lazy(() =>
+  import("./pages/ExperiencePage.tsx").then((module) => ({ default: module.ExperiencePage }))
+);
+const EducationPage = lazy(() =>
+  import("./pages/EducationPage.tsx").then((module) => ({ default: module.EducationPage }))
+);
+const BlogPage = lazy(() =>
+  import("./pages/BlogPage.tsx").then((module) => ({ default: module.BlogPage }))
+);
+const ResumePage = lazy(() =>
+  import("./pages/ResumePage.tsx").then((module) => ({ default: module.ResumePage }))
+);
+const NotFoundPage = lazy(() =>
+  import("./pages/NotFoundPage.tsx").then((module) => ({ default: module.NotFoundPage }))
 );
 
 export function RouterLoadingFallback() {
@@ -29,13 +41,13 @@ export function AppRouter() {
   return (
     <Routes>
       <Route path="/" element={<ProfilePage />} />
-      <Route path="/education" element={<RoutePlaceholder />} />
-      <Route path="/experience" element={<RoutePlaceholder />} />
+      <Route path="/education" element={<EducationPage />} />
+      <Route path="/experience" element={<ExperiencePage />} />
       <Route path="/projects" element={<ProjectsPage />} />
       <Route path="/contact" element={<ContactPage />} />
-      <Route path="/blog" element={<RoutePlaceholder />} />
-      <Route path="/resume" element={<RoutePlaceholder />} />
-      <Route path="*" element={<RoutePlaceholder />} />
+      <Route path="/blog" element={<BlogPage />} />
+      <Route path="/resume" element={<ResumePage />} />
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 }

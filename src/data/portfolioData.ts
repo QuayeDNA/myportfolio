@@ -408,6 +408,6 @@ export const siteMeta = {
   description:
     "Portfolio of David Quaye — full-stack developer, game developer, and UI/UX designer based in Accra, Ghana. Building digital products and game experiences end-to-end.",
   url: "https://quayedna-portfolio.vercel.app",
-  ogImage: "/assets/og-image.png",
+  ogImage: "/og-image.svg",
   twitterHandle: "@quayedna",
 } as const;

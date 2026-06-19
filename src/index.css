@@ -1,9 +1,30 @@
-@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap");
 @import "./styles/reset.css";
 @import "tailwindcss";
 @import "./styles/tokens.css";
 @import "./styles/typography.css";
 @import "./styles/global.css";
+
+@utility btn-primary {
+  @apply border-2 border-ink bg-ink font-mono uppercase tracking-widest text-paper transition-colors duration-150 hover:border-accent hover:bg-accent;
+}
+@utility btn-secondary {
+  @apply border-2 border-ink bg-transparent font-mono uppercase tracking-widest text-ink transition-colors duration-150 hover:bg-paper-dark;
+}
+@utility btn-inverted {
+  @apply border-2 border-paper bg-paper font-mono uppercase tracking-widest text-ink transition-colors duration-150 hover:border-accent hover:bg-accent hover:text-paper;
+}
+@utility tag-pill {
+  @apply border border-ink bg-paper px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ink;
+}
+@utility tag-outline {
+  @apply border border-ink/40 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.1em] text-ink-faint;
+}
+@utility label-mono {
+  @apply font-mono text-[9px] uppercase tracking-[0.14em] text-ink-faint;
+}
+@utility label-mono-wide {
+  @apply font-mono text-[9px] uppercase tracking-[0.16em] text-ink-faint;
+}
 
 @theme {
   --color-paper: var(--color-paper);

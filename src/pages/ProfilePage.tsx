@@ -15,12 +15,14 @@
 
 import { SectionHeader } from "../components/layout/SectionHeader";
 import { useReveal } from "../hooks/useReveal";
+import { usePageMeta } from "../hooks/usePageMeta";
 import { InteractiveGrid } from "../components/InteractiveGrid";
 import { WordCarousel } from "../components/WordCarousel";
 import { bio, hero } from "../data/portfolioData";
 
 
 export function ProfilePage() {
+    usePageMeta({ title: "David Quaye", description: hero.bio });
     const heroReveal = useReveal<HTMLElement>();
     const introReveal = useReveal<HTMLElement>();
 
@@ -32,7 +34,7 @@ export function ProfilePage() {
                 ref={heroReveal.ref}
                 className={`reveal ${heroReveal.isVisible ? "visible" : ""}`}
             >
-                <div className="grid border-b-2 border-ink lg:grid-cols-2">
+                <div className="grid lg:grid-cols-2">
 
                     {/* Left: headline + bio + CTAs */}
                     <div className="flex min-h-[450px] flex-col justify-between border-b-2 border-ink p-8 lg:border-b-0 lg:border-r-2 lg:p-9">
@@ -55,13 +57,13 @@ export function ProfilePage() {
                         <div className="mt-8 flex flex-wrap items-center gap-3">
                             <a
                                 href={hero.ctaPrimary.href}
-                                className="border-2 border-ink bg-ink px-6 py-3 font-mono text-[11px] uppercase tracking-widest text-paper transition-colors duration-150 hover:border-accent hover:bg-accent"
+                                className="btn-primary px-6 py-3 text-[11px]"
                             >
                                 {hero.ctaPrimary.label}
                             </a>
                             <a
                                 href={hero.ctaSecondary.href}
-                                className="border-2 border-ink bg-transparent px-6 py-3 font-mono text-[11px] uppercase tracking-widest text-ink transition-colors duration-150 hover:bg-paper-dark"
+                                className="btn-secondary px-6 py-3 text-[11px]"
                             >
                                 {hero.ctaSecondary.label}
                             </a>

@@ -6,4 +6,8 @@
 // export { ContactPage } from './ContactPage';
 
 export { ProfilePage } from './ProfilePage';
-export { RoutePlaceholder } from './RoutePlaceholder';
+export { ExperiencePage } from './ExperiencePage';
+export { EducationPage } from './EducationPage';
+export { BlogPage } from './BlogPage';
+export { ResumePage } from './ResumePage';
+export { NotFoundPage } from './NotFoundPage';

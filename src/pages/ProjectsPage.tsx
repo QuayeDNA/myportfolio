@@ -19,6 +19,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SectionHeader } from "../components/layout/SectionHeader";
 import { useReveal } from "../hooks/useReveal";
+import { usePageMeta } from "../hooks/usePageMeta";
 import { projects } from "../data/portfolioData";
 import type { ProjectCategory, Project } from "../types/portfolio";
 
@@ -67,77 +68,55 @@ function ProjectPreview({ project }: { project: Project }) {
   const isMobile = project.category === "mobile";
 
   if (isMobile) {
-    // Phone mockup
     return (
       <div className="flex items-center justify-center w-full h-full p-6">
-        <div
-          className="relative flex flex-col"
-          style={{
-            width: 160,
-            height: 290,
-            background: "#111",
-            border: "3px solid #333",
-            borderRadius: 24,
-            overflow: "hidden",
-          }}
-        >
-          {/* Notch */}
-          <div style={{ height: 28, background: "#000", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <div style={{ width: 60, height: 10, background: "#222", borderRadius: 6 }} />
+        <div className="relative flex flex-col w-40 h-[290px] bg-neutral-950 border-[3px] border-neutral-800 rounded-3xl overflow-hidden">
+          <div className="h-7 bg-black flex items-center justify-center">
+            <div className="w-15 h-2.5 bg-neutral-800 rounded-md" />
           </div>
-          {/* Screen */}
-          <div style={{ flex: 1, background: colors.bg, padding: 10, display: "flex", flexDirection: "column", gap: 6 }}>
-            {/* Header bar */}
+          <div className="flex-1 p-2.5 flex flex-col gap-1.5" style={{ background: colors.bg }}>
             <div style={{ height: 20, background: colors.stripe, opacity: 0.9, borderRadius: 2 }} />
-            {/* Rows */}
             {[70, 55, 80, 60, 45].map((w, i) => (
               <div key={i} style={{ height: 8, background: "rgba(255,255,255,0.12)", width: `${w}%`, borderRadius: 2 }} />
             ))}
-            {/* Card */}
-            <div style={{ marginTop: 8, padding: 8, background: "rgba(255,255,255,0.06)", borderRadius: 4 }}>
+            <div className="mt-2 p-2 bg-white/[0.06] rounded">
               <div style={{ height: 8, background: colors.stripe, opacity: 0.7, width: "80%", borderRadius: 2, marginBottom: 6 }} />
               <div style={{ height: 6, background: "rgba(255,255,255,0.1)", width: "60%", borderRadius: 2 }} />
             </div>
           </div>
-          {/* Home indicator */}
-          <div style={{ height: 24, background: "#000", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <div style={{ width: 40, height: 4, background: "#444", borderRadius: 4 }} />
+          <div className="h-6 bg-black flex items-center justify-center">
+            <div className="w-10 h-1 bg-neutral-600 rounded-sm" />
           </div>
         </div>
       </div>
     );
   }
 
-  // Browser / desktop mockup
   return (
     <div className="w-full h-full p-5 flex flex-col gap-0">
-      {/* Browser chrome */}
-      <div style={{ background: "#2A2A2A", borderBottom: "1px solid #444", padding: "7px 10px", display: "flex", alignItems: "center", gap: 6 }}>
-        <div style={{ width: 9, height: 9, borderRadius: "50%", background: "#FF5F57" }} />
-        <div style={{ width: 9, height: 9, borderRadius: "50%", background: "#FEBC2E" }} />
-        <div style={{ width: 9, height: 9, borderRadius: "50%", background: "#28C840" }} />
-        <div style={{ flex: 1, marginLeft: 8, height: 16, background: "#1A1A1A", borderRadius: 3 }} />
+      <div className="bg-neutral-800 border-b border-neutral-700 px-2.5 py-1.5 flex items-center gap-1.5">
+        <div className="w-[9px] h-[9px] rounded-full" style={{ background: "#FF5F57" }} />
+        <div className="w-[9px] h-[9px] rounded-full" style={{ background: "#FEBC2E" }} />
+        <div className="w-[9px] h-[9px] rounded-full" style={{ background: "#28C840" }} />
+        <div className="flex-1 ml-2 h-4 bg-neutral-900 rounded-sm" />
       </div>
-      {/* Screen content */}
-      <div style={{ flex: 1, background: colors.bg, display: "flex", flexDirection: "column", overflow: "hidden" }}>
-        {/* Nav stripe */}
-        <div style={{ height: 32, background: colors.stripe, opacity: 0.85, display: "flex", alignItems: "center", gap: 12, padding: "0 14px" }}>
+      <div className="flex-1 flex flex-col overflow-hidden" style={{ background: colors.bg }}>
+        <div className="h-8 flex items-center gap-3 px-3.5" style={{ background: colors.stripe, opacity: 0.85 }}>
           {[40, 30, 35].map((w, i) => (
             <div key={i} style={{ height: 7, width: w, background: "rgba(255,255,255,0.6)", borderRadius: 2 }} />
           ))}
         </div>
-        {/* Body */}
-        <div style={{ flex: 1, padding: 14, display: "flex", flexDirection: "column", gap: 8 }}>
+        <div className="flex-1 p-3.5 flex flex-col gap-2">
           <div style={{ height: 14, background: "rgba(255,255,255,0.18)", width: "50%", borderRadius: 2 }} />
           <div style={{ height: 7, background: "rgba(255,255,255,0.09)", width: "80%", borderRadius: 2 }} />
           <div style={{ height: 7, background: "rgba(255,255,255,0.09)", width: "65%", borderRadius: 2 }} />
           <div style={{ height: 7, background: "rgba(255,255,255,0.09)", width: "70%", borderRadius: 2 }} />
-          <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
+          <div className="flex gap-2 mt-2">
             {[1, 2, 3].map((i) => (
-              <div key={i} style={{ flex: 1, height: 52, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 3 }} />
+              <div key={i} className="flex-1 h-[52px] bg-white/5 border border-white/10 rounded" />
             ))}
           </div>
-          <div style={{ height: 26, background: colors.stripe, opacity: 0.75, borderRadius: 2, width: 80, marginTop: 4 }} />
+          <div className="h-[26px] w-20 mt-1" style={{ background: colors.stripe, opacity: 0.75, borderRadius: 2 }} />
         </div>
       </div>
     </div>
@@ -231,8 +210,7 @@ function DetailPanel({
 
         {/* Mock preview */}
         <div
-          className="border-b-2 border-ink overflow-hidden"
-          style={{ height: 200, background: "#111", flexShrink: 0 }}
+          className="border-b-2 border-ink overflow-hidden h-[200px] bg-neutral-950 shrink-0"
         >
           <ProjectPreview project={displayed} />
         </div>
@@ -246,15 +224,10 @@ function DetailPanel({
 
         {/* Stack pills */}
         <div className="px-7 py-4 border-b border-ink/20 flex-shrink-0">
-          <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.16em] text-ink-faint">
-            Stack
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {displayed.stack.map((tech) => (
-              <span
-                key={tech}
-                className="border border-ink bg-paper px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ink"
-              >
+            <p className="mb-3 label-mono-wide">Stack</p>
+            <div className="flex flex-wrap gap-2">
+              {displayed.stack.map((tech) => (
+                <span key={tech} className="tag-pill">
                 {tech}
               </span>
             ))}
@@ -268,7 +241,7 @@ function DetailPanel({
               href={displayed.github}
               target="_blank"
               rel="noreferrer"
-              className="border-2 border-ink bg-ink px-5 py-2.5 font-mono text-[10px] uppercase tracking-widest text-paper transition-colors duration-150 hover:border-accent hover:bg-accent"
+              className="btn-primary px-5 py-2.5 text-[10px]"
             >
               View Code →
             </a>
@@ -278,7 +251,7 @@ function DetailPanel({
               href={displayed.live}
               target="_blank"
               rel="noreferrer"
-              className="border-2 border-ink bg-transparent px-5 py-2.5 font-mono text-[10px] uppercase tracking-widest text-ink transition-colors duration-150 hover:bg-paper-dark"
+              className="btn-secondary px-5 py-2.5 text-[10px]"
             >
               Open Live →
             </a>
@@ -409,6 +382,7 @@ function ProjectRow({
 // ─── PROJECTS PAGE ────────────────────────────────────────────────────────────
 
 export function ProjectsPage() {
+  usePageMeta({ title: "Selected Work", description: "Portfolio of David Quaye — full-stack, mobile, game, and design projects." });
   const pageReveal = useReveal<HTMLDivElement>();
 
   const [activeFilter, setActiveFilter] = useState<FilterCategory>("all");
@@ -480,7 +454,7 @@ export function ProjectsPage() {
             className={`px-6 py-4 ${i < stats.length - 1 ? "border-r border-ink" : ""}`}
           >
             <p className="font-display text-3xl font-black leading-none text-ink mb-1">{value}</p>
-            <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-ink-faint">{label}</p>
+            <p className="label-mono">{label}</p>
           </div>
         ))}
       </div>
@@ -519,17 +493,17 @@ export function ProjectsPage() {
       {/* ── MAIN SPREAD ───────────────────────────────────────────────────── */}
       <div
         ref={pageReveal.ref as React.RefObject<HTMLDivElement>}
-        className={`reveal ${pageReveal.isVisible ? "visible" : ""} grid grid-cols-1 border-b-2 border-ink lg:grid-cols-2`}
+        className={`reveal ${pageReveal.isVisible ? "visible" : ""} grid grid-cols-1 lg:grid-cols-2`}
         style={{ minHeight: 320 }}
       >
         {/* LEFT — Project index roll */}
-        <div ref={indexRef} className="border-b-2 lg:border-b-0 lg:border-r-2 border-ink overflow-y-auto lg:max-h-[640px]" style={{ maxHeight: 480 }}>
+        <div ref={indexRef} className="border-b-2 lg:border-b-0 lg:border-r-2 border-ink overflow-y-auto max-h-[480px] lg:max-h-none">
           {/* Column header */}
           <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-2.5 bg-paper-mid border-b border-ink">
-            <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-ink-faint">
+            <span className="label-mono-wide">
               {filtered.length} project{filtered.length !== 1 ? "s" : ""}
             </span>
-            <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-ink-faint">
+            <span className="label-mono-wide">
               {activeFilter === "all" ? "All categories" : CATEGORY_LABEL[activeFilter]}
             </span>
           </div>
@@ -560,7 +534,7 @@ export function ProjectsPage() {
 
           {/* Footer note */}
           <div className="px-5 py-4 border-t border-ink/20 bg-paper-mid">
-            <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-ink-faint">
+            <p className="label-mono">
               More projects available on{" "}
               <a
                 href="https://github.com/QuayeDNA"
@@ -624,7 +598,7 @@ export function ProjectsPage() {
                 {project.stack.slice(0, 4).map((tech) => (
                   <span
                     key={tech}
-                    className="font-mono text-[9px] uppercase tracking-[0.1em] border border-ink/40 px-2 py-0.5 text-ink-faint"
+                    className="tag-outline"
                   >
                     {tech}
                   </span>
