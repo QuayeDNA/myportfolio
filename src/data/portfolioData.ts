@@ -305,12 +305,12 @@ export type Project = {
   status?: Status;
 }
 
-export const projects = [
+export const projects: Project[] = [
   {
     id: "elms",
     name: "ELMS — Exams Logistic Management System",
     shortName: "ELMS",
-    category: "fullstack" as ProjectCategory,
+    category: "fullstack",
     featured: true,
     description:
       "Comprehensive platform for managing examination logistics with real-time scheduling, automated notifications, and admin dashboards. Reduced exam coordination time by 60%.",
@@ -323,7 +323,7 @@ export const projects = [
     id: "campus-guide",
     name: "Campus Guide Mobile App",
     shortName: "Campus Guide",
-    category: "mobile" as ProjectCategory,
+    category: "mobile",
     featured: true,
     description:
       "React Native application for university campus navigation with interactive maps and real-time location tracking. Built for TTU — 95% user satisfaction rating.",
@@ -336,7 +336,7 @@ export const projects = [
     id: "ecommerce-data",
     name: "E-Commerce Mobile Data Platform",
     shortName: "Data Platform",
-    category: "fullstack" as ProjectCategory,
+    category: "fullstack",
     featured: true,
     description:
       "Full-stack platform for mobile data trading with admin management, real-time pricing engine, and payment integration.",
@@ -349,7 +349,7 @@ export const projects = [
     id: "biz-card",
     name: "Digital Business Card Generator",
     shortName: "BizCard Gen",
-    category: "web" as ProjectCategory,
+    category: "web",
     featured: false,
     description:
       "Platform for creating and sharing digital business cards with QR code generation, analytics dashboard, and team management.",
@@ -358,7 +358,7 @@ export const projects = [
     live: null,
     year: "2023",
   },
-] as const;
+];
 
 // ─── BLOG / FIELD NOTES ───────────────────────────────────────────────────────
 

@@ -13,8 +13,7 @@ export default defineConfig({
           vendor: ['react', 'react-dom', 'react-router-dom'],
           // UI libraries chunk
           ui: ['lucide-react'],
-          // Three.js chunk (loaded separately when needed)
-          three: ['three'],
+
         }
       }
     },

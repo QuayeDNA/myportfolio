@@ -1,417 +1,242 @@
-# DESIGN.md — David Quaye Portfolio
-## Brutalist Editorial Design System
+# DESIGN.md — Editorial-Brutalist Design System
 
-> **One sentence:** A newspaper-meets-studio-portfolio — raw grid structure, ink-on-paper warmth, and typographic authority that signals a designer who codes and a developer who designs.
+## Brand Overview
 
----
+David Quaye's portfolio uses a **brutalist-editorial** visual language — the aesthetic of a well-designed print newspaper or literary magazine translated to the web. It's warm, structured, typographically rich, and unapologetically physical.
 
-## 1. Design Philosophy
-
-This portfolio operates on three editorial principles:
-
-1. **The layout is the design.** No decoration compensates for structure. Every border, column, and whitespace gap is a deliberate compositional decision — not a byproduct of components. Grid lines are visible and intentional.
-
-2. **Typography carries the weight.** No gradients, glassmorphism, or illustration. Type hierarchy — display headlines, mono labels, body prose — does all the visual heavy lifting.
-
-3. **Warmth through material.** The colour palette references aged newsprint and book paper, not screens. The result is a digital artefact that feels physical and considered.
+**Keywords:** editorial, warm, structured, typographic, monochrome + rust, heavy rules, print-like, considered.
 
 ---
 
-## 2. Colour Tokens
+## Color Palette
 
-All colours are defined as CSS custom properties on `:root`.
+| Token | Hex | Usage |
+|-------|-----|-------|
+| `--color-paper` | `#f4f0e6` | Page background, light surfaces |
+| `--color-paper-mid` | `#ede8d8` | Muted surface (SectionHeader) |
+| `--color-paper-dark` | `#e2dcc8` | Hover state, subtle borders |
+| `--color-ink` | `#111008` | Primary text, borders, dark bg |
+| `--color-ink-muted` | `#444038` | Body text (readability) |
+| `--color-ink-faint` | `#888070` | Metadata, captions, labels |
+| `--color-accent` | `#c8521a` | Rust accent — CTAs, highlights |
+| `--color-accent-hover` | `#a03e10` | Accent hover state |
+| `--color-accent-light` | `#f2d4c0` | Accent tint (subtle bg) |
+| `--color-available` | `#4ade80` | Status green (available dot) |
+| `--color-border` | `#111008` | Same as ink (for rules) |
 
-```css
-:root {
-  /* ── Surfaces ── */
-  --color-paper:        #F4F0E6;   /* Primary background — warm newsprint */
-  --color-paper-mid:    #EDE8D8;   /* Section backgrounds, stripe rows */
-  --color-paper-dark:   #E2DCC8;   /* Hover states, subtle fills */
-  --color-ink:          #111008;   /* Primary foreground — near-black */
-  --color-ink-muted:    #444038;   /* Body text */
-  --color-ink-faint:    #888070;   /* Labels, captions, secondary */
-
-  /* ── Accent ── */
-  --color-accent:       #C8521A;   /* Burnt sienna — primary accent */
-  --color-accent-hover: #A03E10;   /* Darkened for hover */
-  --color-accent-light: #F2D4C0;   /* Accent tints / backgrounds */
-
-  /* ── Semantic ── */
-  --color-available:    #4ADE80;   /* Availability indicator (green dot) */
-  --color-border:       #111008;   /* Rule colour — always ink */
-}
-```
-
-### Usage Rules
-
-| Token | Use |
-|---|---|
-| `--color-paper` | Page background, card fills |
-| `--color-ink` | Headings, borders, primary UI |
-| `--color-ink-muted` | Body text, descriptions |
-| `--color-ink-faint` | Labels, mono tags, metadata |
-| `--color-accent` | CTAs, featured tags, active states, italic highlights |
-| `--color-accent-light` | Accent backgrounds (never for text) |
-
-**Rules:**
-- Never use pure `#000000` or `#ffffff` — stay within the warm palette.
-- Accent is used at most 2–3 times per screen. Scarcity is its power.
-- Dark panels (e.g. contact CTA, hero visual) use `--color-ink` as background with `--color-paper` text.
+**Rule of thumb:** The palette is intentionally restrained. Color comes from the rust accent — use it sparingly for maximum impact. Never use more than one accent color per view.
 
 ---
 
-## 3. Typography
+## Typography
 
 ### Font Stack
 
-```css
---font-display: 'Playfair Display', Georgia, serif;
---font-body:    'Instrument Sans', 'Helvetica Neue', sans-serif;
---font-mono:    'DM Mono', 'Courier New', monospace;
-```
-
-| Role | Font | Usage |
-|---|---|---|
-| Display | Playfair Display | Hero headlines, project titles, section names, pull quotes |
-| Body | Instrument Sans | Paragraphs, descriptions, navigation, buttons |
-| Mono | DM Mono | Labels, tags, metadata, eyebrows, stat labels, nav items |
+| Role | Font | Fallback | Weight Used |
+|------|------|----------|-------------|
+| Display | Playfair Display | Georgia, serif | 700 (bold), 900 (black) |
+| Body | Instrument Sans | Helvetica Neue, sans-serif | 400 (regular), 500 (medium), 600 (semibold) |
+| Mono | DM Mono | Courier New, monospace | 400 (regular), 500 (medium) |
 
 ### Type Scale
 
+| Token | Size | Leading | Usage |
+|-------|------|---------|-------|
+| `--text-xs` | 10px | 1.4 | Mono labels, metadata, badges |
+| `--text-sm` | 12px | 1.6 | Small body, stats, stack pills |
+| `--text-base` | 15px | 1.75 | Body text (paragraphs) |
+| `--text-lg` | 18px | 1.4 | Section titles, intro quotes |
+| `--text-xl` | 24px | 1.3 | Subheadings |
+| `--text-2xl` | 32px | 1.15 | Major headings |
+| `--text-3xl` | clamp(36px, 5vw, 60px) | 1.08 | Hero headline, page titles |
+| `--text-hero` | clamp(42px, 8vw, 88px) | 1 | Masthead name, large hero text |
+
+### CSS Classes
+
+| Class | Purpose |
+|-------|---------|
+| `.display-heavy` | Font weight 900 on display type |
+| `.mono-label` | Uppercase mono text, 0.1em tracking, 10px |
+| `.body-copy` | Standard body paragraph styling |
+| `.eyebrow` | Faint mono uppercase label (meta text) |
+| `.dropcap` | Editorial initial-letter on first paragraph |
+
+### Text Conventions
+- **Mono text is always uppercase** with tracking `0.1em–0.2em`
+- **Hero headlines use display black (900)** with tight tracking `tracking-tight`
+- **Body text** stays at `text-base` (15px) with relaxed leading `1.75`
+- **Metadata, labels, and counters** are `font-mono text-xs text-ink-faint`
+
+---
+
+## Spacing & Layout
+
+### Grid
+- The site uses a **two-column editorial spread** as its primary layout pattern on large screens (`lg:grid-cols-2`)
+- Columns are separated by `border-r-2 border-ink` (the "gutter rule")
+- Right/left asymmetry is intentional — the heavier visual weight sits on the left
+
+### Container
+- `.page` class: `max-width: 1200px`, centered, horizontal padding `16px` on mobile
+- The masthead spans full viewport width; content sits inside `.page`
+
+### Common Spacing
 ```
---text-xs:    10px / 1.4  — Mono labels, captions, tags
---text-sm:    12px / 1.6  — Secondary body, skill items
---text-base:  15px / 1.75 — Primary body text
---text-lg:    18px / 1.4  — Sub-headings, project card titles
---text-xl:    24px / 1.3  — Pull quotes, section callouts
---text-2xl:   32px / 1.15 — Project feature titles
---text-3xl:   clamp(36px, 5vw, 60px) / 1.08 — Hero headline
---text-hero:  clamp(42px, 8vw, 88px) / 1.0   — Masthead / site name
+Section padding:  p-8 / p-9 (32px–36px)
+Gap between elements:  gap-3 (12px) to gap-6 (24px)
+Vertical rhythm:  space-y-4 (16px between paragraphs)
+Stat padding:  p-5 (20px)
+```
+
+### Border Rules
+```
+Heavy rule: border-2 border-ink     — section breaks, masthead, spread dividers
+Thin rule:  border border-ink/20    — item separators within sections
+Faint rule: border border-[#d4cebc] — subtle dividers
+```
+
+---
+
+## Component Library
+
+### Layout Components
+
+| Component | File | Behavior |
+|-----------|------|----------|
+| `Masthead` | `layout/Masthead.tsx` | Date line + name logo + 7-link nav with active state. Sticky not applied — it scrolls with content. |
+| `Ticker` | `layout/Ticker.tsx` | 60s infinite scroll loop. Label "Latest" pill in accent. `◆` bullet separator. |
+| `SectionHeader` | `layout/SectionHeader.tsx` | Issue number (§ 01) + title + flex rule line + optional right label. Paper-mid background. |
+| `Footer` | `layout/Footer.tsx` | Three-column symmetrical: left copy, center DQ mark (display), right location. |
+
+### Content Components
+
+| Component | File | Behavior |
+|-----------|------|----------|
+| `WordCarousel` | `components/WordCarousel.tsx` | Vertical flip animation, 2.5s cycle. Uses `aria-live="polite"`. |
+| `InteractiveGrid` | `components/InteractiveGrid.tsx` | Canvas 6×6 grid with idle orb drift + hover radial glow + custom crosshair cursor. `cursor: none` on desktop. |
+
+### Shared Patterns
+
+**Buttons (primary):**
+```
+border-2 border-ink bg-ink px-6 py-3 font-mono text-[11px] uppercase tracking-widest text-paper
+hover:border-accent hover:bg-accent
+```
+
+**Buttons (secondary):**
+```
+border-2 border-ink bg-transparent px-6 py-3 font-mono text-[11px] uppercase tracking-widest text-ink
+hover:bg-paper-dark
+```
+
+**Pills (tech stack):**
+```
+border border-ink px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ink bg-paper
+```
+
+**Category badges:**
+```
+font-mono text-[9px] uppercase tracking-[0.14em] px-2 py-0.5
+background: ${accentColor}18   // 18 = ~10% opacity of accent
+color: ${accentColor}
+```
+
+---
+
+## Page Layouts
+
+### ProfilePage
+```
+├── HERO
+│   ├── Left: headline (WordCarousel) + bio + CTAs
+│   └── Right: InteractiveGrid + stats bar (grid-cols-3)
+└── INTRO
+    ├── Left: pull quote + bio paragraphs (dropcap)
+    └── Right: fact list (dl/dt/dd)
+```
+
+### ProjectsPage
+```
+├── SectionHeader (§ 02)
+├── Stats strip (grid-cols-4)
+├── Category tabs (horizontal scroll)
+├── MAIN SPREAD (grid-cols-2)
+│   ├── Left: index roll (scrollable, sticky header)
+│   └── Right: detail panel (preview, stack, links, ghost number)
+└── FULL ARCHIVE (grid-cols-1 sm:grid-cols-2 lg:grid-cols-3)
+```
+
+### ContactPage
+```
+├── SectionHeader (§ 04)
+├── Left: headline + description + ContactRows
+└── Right: dark aside (ready-to-work CTA)
+```
+
+---
+
+## Animations
+
+| Element | Type | Duration | Technique |
+|---------|------|----------|-----------|
+| Scroll reveal | Fade-in + translateY | 550ms | CSS transition via `useReveal` hook + `.reveal.visible` |
+| Word carousel | Vertical flip | 280ms transform + opacity | CSS cubic-bezier transition |
+| Interactive grid | Canvas glow drift | Continuous rAF | `requestAnimationFrame` canvas loop |
+| Ticker | Horizontal scroll | 60s linear | CSS `@keyframes ticker` + `translateX(-50%)` |
+| Availability dot | Pulse opacity | 2s infinite | CSS `@keyframes pulse` |
+| Project row hover | Color swap + arrow slide | 150ms | Tailwind group-hover utilities |
+
+**Rule:** All transitions should be `duration-150` (for interactions) or `duration-200`. Scroll reveals use 550ms. Never use Framer Motion or JS animation libraries for simple CSS animations.
+
+---
+
+## Responsive Behavior
+
+| Breakpoint | Width | Changes |
+|------------|-------|---------|
+| Default (mobile) | < 768px | Single column; `px-4` page padding; grid sections collapse |
+| `md` | ≥ 768px | Tablet-safe spacing (`px-8`) |
+| `lg` | ≥ 1024px | Two-column spreads activate |
+| `xl` | ≥ 1280px | Max width 1200px hit, centered |
+
+**Known responsive gaps (roadmap fixes):**
+- ProjectsPage main spread stays 2-column on mobile — needs collapse
+- Stats grids need `grid-cols-2` fallback
+- Masthead nav wraps awkwardly on small phones
+
+---
+
+## Accessibility Standards
+
+- **All images must have `alt` text**
+- **Interactive elements** need `focus-visible:outline-2` with `outline-accent`
+- **Decorative elements** have `aria-hidden="true"`
+- **Animated content** (ticker, carousel) has `aria-live="polite"`
+- **Semantic HTML:** `<nav>`, `<main>`, `<article>`, `<section>`
+- **Color contrast:** ink (#111008) on paper (#f4f0e6) = ~15.4:1 contrast ratio (well above AAA)
+- **Touch targets:** Buttons are min `py-3` (~12px) which is slightly under the 44px recommendation — consider larger touch targets on mobile
+
+---
+
+## Tailwind v4 Conventions
+
+This project uses **Tailwind CSS v4** with the CSS-based `@theme` approach. There is no `tailwind.config.js` — all theme extensions are in `src/index.css`.
+
+### Custom Utilities Available
+
+```
+Colors:   bg-paper, bg-paper-mid, bg-paper-dark, bg-ink, bg-accent, bg-accent-hover, bg-accent-light
+          text-ink, text-ink-muted, text-ink-faint, text-available
+          border-ink, border-accent
+Fonts:    font-display, font-body, font-mono
+Text:     text-xs (10px), text-sm (12px), text-base (15px), text-lg (18px),
+          text-xl (24px), text-2xl (32px), text-3xl (clamp), text-hero (clamp)
+Leading:  leading-xs (1.4) through leading-hero (1.0)
 ```
 
 ### Rules
-- **Display font** is always `font-weight: 700` or `900`. Never lighter.
-- **Mono font** is always uppercase with `letter-spacing: 0.10em` or more when used as a label.
-- **Body font** is `font-weight: 400` for prose, `500` for interactive labels, `600` for CTA text.
-- Italic in display type (`<em>`) is reserved for the accent colour — it marks the "emotional word" in a headline.
-- No underlines on headings. Underlines are only for hover states on contact links.
-
----
-
-## 4. Border & Rule System
-
-Borders are the skeleton of this design. They are never decorative — they define columns, rows, and hierarchy.
-
-```css
---rule:      2px solid var(--color-ink);   /* Primary — section dividers, hero grid */
---rule-thin: 1px solid var(--color-ink);   /* Secondary — inner dividers, card borders */
---rule-faint: 1px solid #D4CEBC;           /* Tertiary — row separators, subtle lines */
-```
-
-### Grid Rules
-- Every major section is divided by `--rule` (2px).
-- Columns within a section use `--rule-thin` (1px).
-- Row separators inside components (skill items, fact rows) use `--rule-faint`.
-- No `border-radius` anywhere. All corners are square. This is non-negotiable.
-- No `box-shadow`. Depth is created by border weight and background contrast.
-
----
-
-## 5. Spacing
-
-Based on a 4px grid. All spacing values are multiples of 4.
-
-```
-4px   — Tight internal gaps (icon + label, tag + tag)
-8px   — Component internal padding
-12px  — Small component gaps
-16px  — Standard internal padding
-20px  — Medium gaps between elements
-24px  — Card padding (compact)
-28px  — Section column padding
-32px  — Section padding (standard)
-36px  — Section padding (generous)
-40px  — Section padding (hero/contact)
-64px  — Between major sections (mobile only; desktop uses borders)
-```
-
-On desktop, sections are separated by `--rule` borders — not margin. On mobile, `margin-bottom: 0` and the border carries spacing visually.
-
----
-
-## 6. Component Patterns
-
-### 6.1 Masthead
-```
-[LOCATION · EST]           [FULL DATE]
-────────────────────────────────────────
-         D A V I D   Q U A Y E
-     ════════════════════════════
-Full-Stack Developer & Designer — Portfolio
-────────────────────────────────────────
-[WORK]  [SKILLS]  [ABOUT]  [CONTACT]
-```
-- Site name is the largest element on the page. Ego-forward. Editorial.
-- Nav items are mono, uppercase, evenly spaced, with hover inversion (ink bg / paper text).
-- Masthead border-bottom is `--rule`.
-
-### 6.2 Section Header
-```
-§ 01  SELECTED WORK  ────────────────  RECENT PROJECTS
-```
-- Always full-width, `background: --color-paper-mid`.
-- Section number is mono + accent colour.
-- Trailing rule fills remaining space (`flex: 1, height: 1px`).
-- Right label is mono, faint.
-
-### 6.3 Project Feature Card
-```
-[FEATURED PROJECT]
-Big Title In Display Font
-Description paragraph in body text.
-[Tech] [Stack] [Pills]
-View Case Study →
-[ Browser mockup or image ]
-```
-- Tag uses `background: --color-accent; color: white`.
-- Tech pills: `border: 1px solid --color-ink`, no background, mono text.
-- Link underline is `border-bottom: 2px solid --color-ink`, transitions to accent on hover.
-
-### 6.4 Sidebar Project Card
-```
-01 ——
-Big Title
-TYPE · STACK
-```
-- Full hover state: `background: --color-paper-dark`.
-- No border-radius.
-- Card number is mono, faint. Title is display font.
-
-### 6.5 Stat
-```
-12+
-PROJECTS SHIPPED
-```
-- Number: display font, `font-size: 28px`, weight 900.
-- Label: mono, `font-size: 9px`, uppercase, faint.
-- Separated by `--rule-thin` vertical borders.
-
-### 6.6 Ticker / Breaking Bar
-```
-[LATEST ▮]  ◆ Item one   ◆ Item two   ◆ Item three  →→→
-```
-- Background: `--color-ink`. Text: `--color-paper`.
-- Label chip: `background: --color-accent`.
-- Content scrolls via CSS `@keyframes` animation — no JS.
-- Items prefixed with `◆` in accent colour.
-
-### 6.7 Availability Badge
-```
-● Open to new projects
-```
-- Inline pill, `border: 1px solid rgba(green, 0.3)`, `background: rgba(green, 0.1)`.
-- The dot animates with `@keyframes pulse` (opacity 1 → 0.3 → 1).
-- Only used once in the hero visual.
-
-### 6.8 Buttons
-
-| Variant | Style |
-|---|---|
-| Primary | `background: --color-ink; color: --color-paper; border: 2px solid --color-ink` |
-| Ghost | `background: transparent; color: --color-ink; border: 2px solid --color-ink` |
-| Accent | `background: --color-accent; color: white; border: 2px solid --color-accent` |
-
-- All buttons: mono font, uppercase, `letter-spacing: 0.10em`, `font-size: 11px`.
-- No border-radius.
-- Hover: Primary → accent bg. Ghost → paper-dark bg. Accent → accent-hover bg.
-- No icons in buttons — use `→` text arrow suffix instead.
-
----
-
-## 7. Motion & Animation
-
-Motion is used sparingly and purposefully. No parallax, no scroll-jacking, no complex sequences.
-
-### Scroll Reveal
-```css
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.55s ease, transform 0.55s ease;
-}
-.reveal.visible {
-  opacity: 1;
-  transform: none;
-}
-```
-Applied via `IntersectionObserver` with `threshold: 0.08`. Each section fades + rises once on enter.
-
-### Ticker
-```css
-@keyframes ticker {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-```
-Content is duplicated so the loop is seamless. Duration: `28s linear infinite`.
-
-### Availability Pulse
-```css
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0.3; }
-}
-```
-Duration: `2s ease-in-out infinite`. Applied to the green dot only.
-
-### Hover States
-- Nav links: `background` transitions at `0.15s`.
-- Project cards: `background` transitions at `0.15s`.
-- Contact links: `color` + `.contact-arrow { transform: translateX(4px) }` at `0.15s`.
-- Buttons: `background`, `color`, `border-color` at `0.15s`.
-
-No easing beyond `ease` and `ease-in-out`. No spring physics. No `cubic-bezier` curves unless adding a slide-in drawer.
-
----
-
-## 8. Layout System
-
-### Breakpoints
-```
-Mobile:  < 768px
-Tablet:  768px – 1024px
-Desktop: > 1024px
-```
-
-### Page Container
-```css
-.page {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-```
-Full-bleed sections (masthead, ticker) break out of this container but keep inner content constrained.
-
-### Grid Patterns Used
-
-| Section | Grid |
-|---|---|
-| Hero | `grid-template-columns: 1fr 1fr` |
-| Projects | `grid-template-columns: 2fr 1fr` |
-| Skills | `grid-template-columns: repeat(4, 1fr)` |
-| About | `grid-template-columns: 1fr 1fr` |
-| Contact | `grid-template-columns: 1fr 1fr` |
-| Stat bar | `grid-template-columns: repeat(3, 1fr)` |
-
-On mobile, all grids collapse to `grid-template-columns: 1fr`.
-
----
-
-## 9. Texture & Atmosphere
-
-A single noise texture is applied as a fixed pseudo-element overlay at very low opacity. This prevents the design from feeling too "digital clean" and reinforces the paper material metaphor.
-
-```css
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml, ... feTurbulence ...");
-  opacity: 0.5;
-  pointer-events: none;
-  z-index: 9999;
-}
-```
-
-The SVG filter uses `feTurbulence` with `baseFrequency: 0.9` and `numOctaves: 4`. This runs client-side with no external dependency.
-
-No other texture, pattern, gradient, or background treatment is used anywhere.
-
----
-
-## 10. Do / Don't
-
-### Do
-- Use thick 2px borders as the primary design element
-- Set type large and with confidence
-- Use the accent colour at most 2–3 times per screen
-- Keep all corners square (no `border-radius`)
-- Let whitespace breathe inside sections — padding is generous
-- Write mono labels in ALL CAPS with wide letter-spacing
-- Use display italic for the "emotional word" in headlines
-
-### Don't
-- Don't add gradients, shadows, glow, blur, or glassmorphism
-- Don't add illustrations or icon libraries — use `→` text arrows and `◆` symbols
-- Don't round corners
-- Don't use Inter, Roboto, or system-ui as a display font
-- Don't use more than 3 colours on any single screen section
-- Don't animate more than one element at a time on scroll
-- Don't add a dark mode toggle — this palette is intentionally single-mode warm
-
----
-
-## 11. File Structure Reference
-
-```
-src/
-├── assets/
-│   └── fonts/              # Self-hosted Playfair, Instrument Sans, DM Mono (optional)
-├── components/
-│   ├── layout/
-│   │   ├── Masthead.tsx
-│   │   ├── Ticker.tsx
-│   │   ├── SectionHeader.tsx
-│   │   └── Footer.tsx
-│   ├── sections/
-│   │   ├── Hero.tsx
-│   │   ├── Projects.tsx
-│   │   ├── Skills.tsx
-│   │   ├── About.tsx
-│   │   └── Contact.tsx
-│   └── ui/
-│       ├── Button.tsx
-│       ├── TechPill.tsx
-│       ├── StatBlock.tsx
-│       ├── ProjectCard.tsx
-│       └── AvailabilityBadge.tsx
-├── styles/
-│   ├── tokens.css          # All CSS custom properties (this file)
-│   ├── typography.css      # Font-face declarations + type scale
-│   ├── reset.css           # Box-sizing, margin reset
-│   └── global.css          # Body, noise texture, page container
-├── hooks/
-│   └── useReveal.ts        # IntersectionObserver scroll reveal hook
-├── pages/
-│   ├── Home.tsx
-│   └── ProjectDetail.tsx   # Optional case study page
-├── router.tsx
-├── main.tsx
-└── App.tsx
-```
-
----
-
-## 12. Design Tokens — Quick Reference Card
-
-```
-PAPER     #F4F0E6   Primary background
-PAPER-MID #EDE8D8   Section stripe
-PAPER-DRK #E2DCC8   Hover fill
-INK       #111008   Borders, headings, primary UI
-INK-MUT   #444038   Body text
-INK-FAINT #888070   Labels, captions
-ACCENT    #C8521A   CTAs, tags, highlights
-AVAIL     #4ADE80   Open status dot
-
-DISPLAY   Playfair Display 700/900
-BODY      Instrument Sans 400/500/600
-MONO      DM Mono 400/500
-
-RULE      2px solid INK
-RULE-THIN 1px solid INK
-RULE-FAINT 1px solid #D4CEBC
-
-RADIUS    0px — always
-SHADOW    none — always
-```
+- **Never use arbitrary values** if a theme token exists (e.g., `text-[15px]` should be `text-base`)
+- **Arbitrary values are acceptable** for unique cases (e.g., `text-[11px]` for button labels, `text-[9px]` for small badges)
+- **Dynamic colors** (accent colors tied to data) use inline `style` objects — this is the one exception to the "no inline styles" rule
+- **All borders** use `border-ink` as the default border color
+- **Do not use CSS-in-JS** (`styled-jsx` is in deps but unused — pending removal)
