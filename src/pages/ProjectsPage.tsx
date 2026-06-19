@@ -173,7 +173,7 @@ function DetailPanel({
   }, [project]);
 
   return (
-    <div className="relative h-full flex flex-col overflow-hidden border-l-2 border-ink">
+    <div className="relative h-full flex flex-col overflow-hidden lg:border-l-2 border-ink">
 
       {/* Ghost index number — typographic depth */}
       <div
@@ -473,7 +473,7 @@ export function ProjectsPage() {
       <SectionHeader number="§ 02" title="Selected Work" right="ALL PROJECTS" />
 
       {/* ── STATS STRIP ───────────────────────────────────────────────────── */}
-      <div className="grid grid-cols-4 border-b-2 border-ink">
+      <div className="grid grid-cols-2 border-b-2 border-ink md:grid-cols-4">
         {stats.map(({ value, label }, i) => (
           <div
             key={label}
@@ -519,11 +519,11 @@ export function ProjectsPage() {
       {/* ── MAIN SPREAD ───────────────────────────────────────────────────── */}
       <div
         ref={pageReveal.ref as React.RefObject<HTMLDivElement>}
-        className={`reveal ${pageReveal.isVisible ? "visible" : ""} grid border-b-2 border-ink`}
-        style={{ gridTemplateColumns: "1fr 1fr", minHeight: 560 }}
+        className={`reveal ${pageReveal.isVisible ? "visible" : ""} grid grid-cols-1 border-b-2 border-ink lg:grid-cols-2`}
+        style={{ minHeight: 320 }}
       >
         {/* LEFT — Project index roll */}
-        <div ref={indexRef} className="border-r-2 border-ink overflow-y-auto" style={{ maxHeight: 640 }}>
+        <div ref={indexRef} className="border-b-2 lg:border-b-0 lg:border-r-2 border-ink overflow-y-auto lg:max-h-[640px]" style={{ maxHeight: 480 }}>
           {/* Column header */}
           <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-2.5 bg-paper-mid border-b border-ink">
             <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-ink-faint">

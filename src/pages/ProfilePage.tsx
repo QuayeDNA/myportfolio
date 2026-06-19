@@ -73,7 +73,7 @@ export function ProfilePage() {
                         <InteractiveGrid />
 
                         {/* Stats bar */}
-                        <div className="grid grid-cols-3 border-t-2 border-ink">
+                        <div className="grid grid-cols-2 border-t-2 border-ink sm:grid-cols-3">
                             {hero.stats.map(({ value, label }, index) => (
                                 <div
                                     key={label}
