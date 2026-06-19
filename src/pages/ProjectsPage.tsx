@@ -19,11 +19,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SectionHeader } from "../components/layout/SectionHeader";
 import { useReveal } from "../hooks/useReveal";
-import { projects, type ProjectCategory } from "../data/portfolioData";
-
-// ─── TYPES ────────────────────────────────────────────────────────────────────
-
-type Project = (typeof projects)[number];
+import { projects } from "../data/portfolioData";
+import type { ProjectCategory, Project } from "../types/portfolio";
 
 type FilterCategory = "all" | ProjectCategory;
 

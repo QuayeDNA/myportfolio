@@ -279,31 +279,8 @@ export const certifications = [
 
 // ─── PROJECTS ─────────────────────────────────────────────────────────────────
 
-export type ProjectCategory = "web" | "mobile" | "game" | "design" | "fullstack";
-
-export type Orientation = "portrait" | "landscape" | "square";
-
-export enum Status {
-  Completed = "completed",
-  InProgress = "in-progress",
-  Concept = "concept"
-}
-
-export type Project = {
-  id: string;
-  name: string;
-  shortName: string;
-  category: ProjectCategory;
-  featured?: boolean;
-  description: string;
-  stack: string[];
-  github: string | null;
-  live: string | null;
-  year: string;
-  images?: string[];
-  orientation?: Orientation;
-  status?: Status;
-}
+import type { ProjectCategory, Orientation, Status, Project } from "../types/portfolio";
+export type { ProjectCategory, Orientation, Status, Project };
 
 export const projects: Project[] = [
   {
@@ -418,7 +395,8 @@ export const tickerItems = [
 // ─── FOOTER ───────────────────────────────────────────────────────────────────
 
 export const footerData = {
-  copy: `© ${new Date().getFullYear()} David Quaye. All rights reserved.`,
+  copyPrefix: "© ",
+  copySuffix: " David Quaye. All rights reserved.",
   mark: "DQ",
   location: contact.locationShort,
 } as const;

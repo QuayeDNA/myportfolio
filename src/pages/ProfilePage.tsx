@@ -15,8 +15,8 @@
 
 import { SectionHeader } from "../components/layout/SectionHeader";
 import { useReveal } from "../hooks/useReveal";
-import { InteractiveGrid } from "../utils/interactiveGrid";
-import { WordCarousel } from "../utils/wordCarousel";
+import { InteractiveGrid } from "../components/InteractiveGrid";
+import { WordCarousel } from "../components/WordCarousel";
 import { bio, hero } from "../data/portfolioData";
 
 

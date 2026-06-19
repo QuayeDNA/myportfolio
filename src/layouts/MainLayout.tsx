@@ -10,9 +10,9 @@ interface MainLayoutProps {
 export function MainLayout({ children }: MainLayoutProps) {
   return (
     <div className="flex min-h-screen flex-col bg-paper text-ink">
-      <header aria-label="Masthead">
+      <div aria-label="Masthead">
         <Masthead />
-      </header>
+      </div>
 
       <section aria-label="Ticker">
         <Ticker />
@@ -22,9 +22,9 @@ export function MainLayout({ children }: MainLayoutProps) {
         <div className="min-h-full">{children}</div>
       </main>
 
-      <footer aria-label="Footer" className="mt-auto">
+      <div aria-label="Footer" className="mt-auto">
         <Footer />
-      </footer>
+      </div>
     </div>
   );
 }
