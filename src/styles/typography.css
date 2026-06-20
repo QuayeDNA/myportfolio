@@ -3,12 +3,18 @@ body {
   color: var(--color-ink-muted);
   font-size: var(--text-base);
   line-height: var(--leading-base);
+  font-feature-settings: "kern", "liga", "clig";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 :where(h1, h2, h3, h4, h5, h6, .display) {
   font-family: var(--font-display);
   font-weight: 700;
+  font-feature-settings: "kern", "dlig", "liga", "clig";
 }
+
+
 
 .display-heavy {
   font-weight: 900;

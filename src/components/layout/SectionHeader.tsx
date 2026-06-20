@@ -6,7 +6,7 @@ interface SectionHeaderProps {
 
 export function SectionHeader({ number, title, right }: SectionHeaderProps) {
   return (
-    <header className="border-y-2 border-ink bg-paper-mid px-8 py-3.5 md:px-10">
+    <header className="border-y-2 border-ink bg-paper-mid px-8 py-3.5 md:px-10 shadow-edge">
       <div className="flex items-center gap-4">
         <span className="font-mono text-xs uppercase tracking-widest text-accent">
           {number}

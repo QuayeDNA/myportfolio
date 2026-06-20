@@ -51,8 +51,8 @@ export function Masthead() {
             end={end}
             className={({ isActive }) =>
               [
-                "border-r border-ink px-4 py-2 font-mono text-[11px] uppercase tracking-widest transition-colors duration-150 first:border-l",
-                isActive ? "bg-ink text-paper" : "bg-paper text-ink hover:bg-ink hover:text-paper",
+                "nav-link-hover border-r border-ink px-4 py-2 font-mono text-[11px] uppercase tracking-widest transition-colors duration-150 first:border-l focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                isActive ? "bg-ink text-paper" : "bg-paper text-ink hover:text-accent",
               ].join(" ")
             }
           >

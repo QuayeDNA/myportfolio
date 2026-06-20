@@ -154,10 +154,11 @@ function DetailPanel({
   return (
     <div className="relative h-full flex flex-col overflow-hidden lg:border-l-2 border-ink">
 
-      {/* Ghost index number — typographic depth */}
+      {/* Ghost index number — typographic depth, rolls on change */}
       <div
-        className="pointer-events-none absolute right-0 bottom-0 select-none leading-none font-display font-black text-ink/[0.04] z-0"
-        style={{ fontSize: "clamp(140px, 18vw, 240px)", lineHeight: 0.85 }}
+        key={index}
+        className="pointer-events-none absolute right-0 bottom-0 select-none leading-none font-display font-black text-ink/[0.04] z-0 animate-ghost-roll"
+        style={{ fontSize: "clamp(120px, 20vw, 480px)", lineHeight: 0.82 }}
         aria-hidden="true"
       >
         {String(index + 1).padStart(2, "0")}

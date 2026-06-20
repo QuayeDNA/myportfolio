@@ -24,7 +24,7 @@ export function MainLayout({ children }: MainLayoutProps) {
         <Ticker />
       </section>
 
-      <main id="main-content" className="page flex-1 w-full">
+      <main id="main-content" className="page flex-1 w-full shadow-ambient shadow-edge">
         <div className="min-h-full">{children}</div>
       </main>
 

@@ -5,10 +5,10 @@
 @import "./styles/global.css";
 
 @utility btn-primary {
-  @apply border-2 border-ink bg-ink font-mono uppercase tracking-widest text-paper transition-colors duration-150 hover:border-accent hover:bg-accent;
+  @apply border-2 border-ink bg-ink font-mono uppercase tracking-widest text-paper transition-all duration-150 hover:border-accent hover:bg-accent hover:-translate-y-0.5 hover:shadow-card;
 }
 @utility btn-secondary {
-  @apply border-2 border-ink bg-transparent font-mono uppercase tracking-widest text-ink transition-colors duration-150 hover:bg-paper-dark;
+  @apply border-2 border-ink bg-transparent font-mono uppercase tracking-widest text-ink transition-all duration-150 hover:bg-paper-dark hover:-translate-y-0.5;
 }
 @utility btn-inverted {
   @apply border-2 border-paper bg-paper font-mono uppercase tracking-widest text-ink transition-colors duration-150 hover:border-accent hover:bg-accent hover:text-paper;
@@ -62,4 +62,10 @@
   --leading-hero: var(--leading-hero);
 
   --radius-none: 0px;
+
+  --shadow-edge: var(--shadow-edge);
+  --shadow-ambient: var(--shadow-ambient);
+  --shadow-card: var(--shadow-card);
+  --shadow-lifted: var(--shadow-lifted);
+  --shadow-glow-accent: var(--shadow-glow-accent);
 }

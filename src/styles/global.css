@@ -1,6 +1,10 @@
 html,
 body {
-  background: var(--color-paper);
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(ellipse 85% 65% at 10% 15%, rgba(200, 82, 26, 0.10) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 55% at 80% 25%, rgba(180, 70, 20, 0.07) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 45% at 45% 85%, rgba(160, 90, 30, 0.05) 0%, transparent 50%);
 }
 
 body {
@@ -13,7 +17,7 @@ body::before {
   inset: 0;
   pointer-events: none;
   z-index: 9999;
-  opacity: 0.05;
+  opacity: 0.08;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
 }
 
@@ -117,4 +121,108 @@ body::before {
 
 ::-webkit-scrollbar-corner {
   background: var(--color-paper);
+}
+
+/* ── MOTION: STAGGERED REVEALS ─────────────────────────────────────────────── */
+
+.reveal-stagger {
+  opacity: 1;
+}
+
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.reveal-stagger.visible > * {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-stagger > *:nth-child(1) { transition-delay: 80ms; }
+.reveal-stagger > *:nth-child(2) { transition-delay: 180ms; }
+.reveal-stagger > *:nth-child(3) { transition-delay: 280ms; }
+.reveal-stagger > *:nth-child(4) { transition-delay: 380ms; }
+.reveal-stagger > *:nth-child(5) { transition-delay: 480ms; }
+
+/* ── MOTION: TEXT REVEAL (hero headline) ───────────────────────────────────── */
+
+@keyframes text-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero-text-reveal {
+  display: inline-block;
+  animation: text-reveal 0.7s cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+/* ── MOTION: GHOST NUMBER ROLL (ProjectsPage signature moment) ─────────────── */
+
+@keyframes ghost-roll {
+  0% {
+    opacity: 0;
+    transform: translateY(60px) scaleY(0.5);
+    filter: blur(8px);
+  }
+  30% {
+    opacity: 0.6;
+    transform: translateY(-6px) scaleY(1.04);
+    filter: blur(0);
+  }
+  60% {
+    transform: translateY(3px) scaleY(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+    filter: blur(0);
+  }
+}
+
+.animate-ghost-roll {
+  animation: ghost-roll 0.5s cubic-bezier(0.19, 1, 0.22, 1) both;
+  transform-origin: center bottom;
+}
+
+/* ── NAV LIQUID HOVER ──────────────────────────────────────────────────────── */
+
+.nav-link-hover {
+  position: relative;
+}
+
+.nav-link-hover::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--color-accent);
+  transition: width 300ms cubic-bezier(0.19, 1, 0.22, 1), left 300ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.nav-link-hover:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+/* ── REDUCED MOTION ────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

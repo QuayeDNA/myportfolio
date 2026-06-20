@@ -1,25 +1,9 @@
-/**
- * ProfilePage.tsx
- * ─────────────────────────────────────────────────────────────────────────────
- * Features:
- *  1. Animated word carousel on the hero headline (vertical flip)
- *  2. Interactive grid on the dark hero panel:
- *     - Idle: a glowing orb drifts slowly along grid paths
- *     - Hover: a radial glow follows the mouse through the grid
- *     - Mouse leave: smoothly resets to idle drift
- *     - Custom crosshair cursor within the grid
- *  3. Updated copy for Full-Stack Web Dev + Game Dev + Designer identity
- *  4. All content sourced from portfolioData.ts
- * ─────────────────────────────────────────────────────────────────────────────
- */
-
 import { SectionHeader } from "../components/layout/SectionHeader";
 import { useReveal } from "../hooks/useReveal";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { InteractiveGrid } from "../components/InteractiveGrid";
 import { WordCarousel } from "../components/WordCarousel";
 import { bio, hero } from "../data/portfolioData";
-
 
 export function ProfilePage() {
     usePageMeta({ title: "David Quaye", description: hero.bio });
@@ -34,27 +18,27 @@ export function ProfilePage() {
                 ref={heroReveal.ref}
                 className={`reveal ${heroReveal.isVisible ? "visible" : ""}`}
             >
-                <div className="grid lg:grid-cols-2">
+                <div className="grid lg:grid-cols-12">
 
-                    {/* Left: headline + bio + CTAs */}
-                    <div className="flex min-h-[450px] flex-col justify-between border-b-2 border-ink p-8 lg:border-b-0 lg:border-r-2 lg:p-9">
+                    {/* Left: headline + bio + CTAs (7 cols) */}
+                    <div className="flex min-h-[450px] flex-col justify-between border-b-2 border-ink p-8 lg:border-b-0 lg:border-r-2 lg:col-span-7 lg:p-9">
                         <div>
                             <p className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-ink-faint">
                                 {hero.eyebrow}
                                 <span className="h-px flex-1 bg-ink/30" aria-hidden="true" />
                             </p>
 
-                            <h1 className="font-display text-[clamp(36px,5vw,60px)] font-black leading-[1.12] tracking-tight text-ink">
-                                {hero.headlinePre}{" "}
+                            <h1 className="font-display text-hero font-black leading-hero tracking-tight text-ink">
+                                <span className="hero-text-reveal">{hero.headlinePre}</span>{" "}
                                 <WordCarousel words={hero.headlineWords} />
                             </h1>
 
-                            <p className="max-w-[450px] font-body text-base leading-relaxed text-ink-muted">
+                            <p className="max-w-[460px] font-body text-base leading-relaxed text-ink-muted mt-6 hero-text-reveal">
                                 {hero.bio}
                             </p>
                         </div>
 
-                        <div className="mt-8 flex flex-wrap items-center gap-3">
+                        <div className="mt-8 flex flex-wrap items-center gap-3 reveal-stagger">
                             <a
                                 href={hero.ctaPrimary.href}
                                 className="btn-primary px-6 py-3 text-[11px]"
@@ -70,11 +54,13 @@ export function ProfilePage() {
                         </div>
                     </div>
 
-                    {/* Right: interactive grid panel + stats */}
-                    <div className="grid grid-rows-[1fr_auto]">
+                    {/* Right: interactive grid (5 cols) */}
+                    <div className="border-b-2 border-ink lg:border-b-0 lg:col-span-5">
                         <InteractiveGrid />
+                    </div>
 
-                        {/* Stats bar */}
+                    {/* Stats strip — full width bottom */}
+                    <div className="lg:col-span-12">
                         <div className="grid grid-cols-2 border-t-2 border-ink sm:grid-cols-3">
                             {hero.stats.map(({ value, label }, index) => (
                                 <div
@@ -101,13 +87,17 @@ export function ProfilePage() {
                 ref={introReveal.ref}
                 className={`reveal ${introReveal.isVisible ? "visible" : ""}`}
             >
+                {/* Pull quote — full width, giant editorial type */}
+                <blockquote className="border-b-2 border-ink p-8 lg:p-9">
+                    <p className="font-display text-[clamp(28px,4vw,52px)] font-black leading-[1.05] text-ink">
+                        &ldquo;{bio.pullQuote}&rdquo;
+                    </p>
+                </blockquote>
+
                 <div className="grid border-b-2 border-ink lg:grid-cols-2">
 
-                    {/* Left: pull quote + bio paragraphs */}
+                    {/* Left: bio paragraphs */}
                     <article className="border-b-2 border-ink p-8 lg:border-b-0 lg:border-r-2 lg:p-9">
-                        <blockquote className="mb-6 border-l-4 border-accent pl-5 font-display text-xl font-bold leading-[1.4] text-ink">
-                            &ldquo;{bio.pullQuote}&rdquo;
-                        </blockquote>
                         <div className="space-y-4 font-body text-base leading-relaxed text-ink-muted">
                             {bio.paragraphs.map((p, i) => (
                                 <p key={i} className={i === 0 ? "dropcap" : ""}>

@@ -12,7 +12,17 @@ function ExperienceEntry({
 
   return (
     <div className="grid border-b-2 border-ink last:border-b-0 lg:grid-cols-[1fr_2fr]">
-      <div className="border-b-2 border-ink bg-paper-mid p-6 lg:border-b-0 lg:border-r-2 lg:p-8">
+      <div className="relative border-b-2 border-ink bg-paper-mid p-6 lg:border-b-0 lg:border-r-2 lg:p-8">
+        {/* Timeline dot on desktop */}
+        <div
+          className="hidden lg:flex absolute -right-[9px] top-8 items-center justify-center w-4 h-4 rounded-full bg-paper border-2 border-ink z-10"
+          aria-hidden="true"
+        >
+          {current && (
+            <div className="w-2 h-2 rounded-full bg-accent animate-pulse-availability" />
+          )}
+        </div>
+
         <div className="flex items-center justify-between lg:flex-col lg:items-start lg:gap-3">
           <span className="font-mono text-xs tabular-nums tracking-wider text-ink-faint">
             {duration}
@@ -29,7 +39,7 @@ function ExperienceEntry({
         </div>
       </div>
       <div className="p-6 lg:p-8">
-        <h3 className="font-display text-xl font-black leading-tight text-ink">
+        <h3 className="font-display text-[clamp(22px,2.2vw,32px)] font-black leading-tight text-ink">
           {title}
         </h3>
         <p className="mt-1 font-body text-base text-ink-muted">
