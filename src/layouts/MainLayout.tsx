@@ -16,18 +16,18 @@ const navItems = [
 
 export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   return (
-    <div className="min-h-screen bg-gray-900 text-white">
-      <nav className="bg-gray-800 border-b border-gray-700 px-4 py-3 flex gap-4 overflow-x-auto">
+    <div className="min-h-screen bg-surface text-text">
+      <nav className="border-b-2 border-border bg-surface-elevated px-4 py-3 flex gap-4 overflow-x-auto">
         {navItems.map((item) => (
           <NavLink
             key={item.to}
             to={item.to}
             end={item.to === "/"}
             className={({ isActive }) =>
-              `px-3 py-1.5 rounded text-sm font-medium transition-colors ${
+              `px-3 py-1.5 text-sm font-mono uppercase tracking-wider transition-colors duration-200 border-2 ${
                 isActive
-                  ? "bg-green-600 text-white"
-                  : "text-gray-300 hover:text-white hover:bg-gray-700"
+                  ? "bg-accent text-surface border-accent"
+                  : "text-text-muted border-transparent hover:text-accent hover:border-accent"
               }`
             }
           >
