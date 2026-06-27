@@ -1,4 +1,4 @@
-import { ComingSoonHero } from "../components/ComingSoonHero/ComingSoonHero";
+import { ComingSoonHero } from "../../ComingSoonHero/ComingSoonHero";
 
 export const BlogPage = () => {
   return <ComingSoonHero />;

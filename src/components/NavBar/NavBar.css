@@ -1,0 +1,79 @@
+/* ---- Floating bottom rail — one design for every breakpoint ---- */
+.csh-rail {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 24px);
+  max-width: 30rem;
+  z-index: 100;
+
+  background: var(--color-surface-elevated);
+  border: 3px solid var(--color-border-strong);
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  /* closed state: exactly the height of the row below, nothing more */
+  max-height: 4rem;
+  transition: max-height 420ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* open state: the box itself grows taller, anchored at the same bottom
+   edge and same width — it expands out of its own position, not the
+   viewport edge, and never exceeds the rail's footprint horizontally */
+.csh-rail[data-open="true"] {
+  max-height: min(75vh, 34rem);
+}
+
+.csh-rail-row {
+  height: 4rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.25rem;
+}
+
+.csh-rail-panel {
+  padding: 0 1.25rem 1.25rem;
+  overflow-y: auto;
+}
+
+.csh-overlay-item {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 320ms ease,
+    transform 320ms ease;
+}
+.csh-rail[data-open="true"] .csh-overlay-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---- Mode dot ---- */
+.csh-mode-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 200ms ease;
+  padding: 0;
+  flex-shrink: 0;
+}
+.csh-mode-dot:hover {
+  box-shadow: 0 0 12px var(--color-glow, transparent);
+}
+.csh-mode-dot[data-active="true"] {
+  border-color: var(--color-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .csh-rail,
+  .csh-overlay-item {
+    transition: none;
+  }
+}

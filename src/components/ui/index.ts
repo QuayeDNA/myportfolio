@@ -11,3 +11,4 @@ export { Link } from "./Link";
 export { List } from "./List";
 export { Icon } from "./Icon";
 export { Select } from "./Select";
+export { NavLink } from "./NavLink";
