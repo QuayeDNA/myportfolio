@@ -52,25 +52,6 @@
   opacity: 1;
   transform: translateY(0);
 }
-
-/* ---- Mode dot ---- */
-.csh-mode-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  border: 2px solid transparent;
-  cursor: pointer;
-  transition: all 200ms ease;
-  padding: 0;
-  flex-shrink: 0;
-}
-.csh-mode-dot:hover {
-  box-shadow: 0 0 12px var(--color-glow, transparent);
-}
-.csh-mode-dot[data-active="true"] {
-  border-color: var(--color-text);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .csh-rail,
   .csh-overlay-item {
