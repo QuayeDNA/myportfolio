@@ -9,6 +9,7 @@ import { BlogPage } from "./pages/BlogPage";
 import { ResumePage } from "./pages/ResumePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { DesignSystemPage } from "./pages/DesignSystemPage";
+import { SanityTestPage } from "./pages/SanityTestPage";
 import { ModeProvider } from "./contexts/ModeContext";
 import { ThemeProvider } from "./contexts/ThemeContext";
 
@@ -27,6 +28,7 @@ function App() {
             <Route path="/blog" element={<BlogPage />} />
             <Route path="/resume" element={<ResumePage />} />
             <Route path="/design-system" element={<DesignSystemPage />} />
+            <Route path="/sanity-test" element={<SanityTestPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </MainLayout>
