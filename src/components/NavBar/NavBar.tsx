@@ -16,10 +16,41 @@ const navItems = [
 export function NavBar() {
   const { theme, setTheme } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
+  const [highlightIndex, setHighlightIndex] = useState(-1);
+  const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   const railRef = useRef<HTMLElement>(null);
   const close = useCallback(() => setIsOpen(false), []);
   const toggle = useCallback(() => setIsOpen((v) => !v), []);
+  const clearTimers = useCallback(() => {
+    timersRef.current.forEach(clearTimeout);
+    timersRef.current = [];
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) {
+      clearTimers();
+      setHighlightIndex(-1);
+      return;
+    }
+
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mq.matches) return;
+
+    const staggerEnd = 500 + navItems.length * 40;
+    const startTimer = setTimeout(() => {
+      for (let i = 0; i < navItems.length; i++) {
+        const t = setTimeout(() => setHighlightIndex(i), i * 1500);
+        timersRef.current.push(t);
+      }
+    }, staggerEnd);
+    timersRef.current.push(startTimer);
+
+    return () => {
+      clearTimers();
+      setHighlightIndex(-1);
+    };
+  }, [isOpen, clearTimers]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -60,28 +91,36 @@ export function NavBar() {
       </div>
 
       <div className="csh-rail-panel">
-        <nav className="flex flex-col gap-1">
-          {navItems.map((item, i) => (
-            <div
-              key={item.to}
-              className="csh-overlay-item"
-              style={{ transitionDelay: isOpen ? `${i * 40}ms` : "0ms" }}
-            >
-              <NavLink
-                to={item.to}
-                end={item.end}
-                variant="pill"
-                className="!text-2xl !border-0 !py-2 w-full block"
-                onClick={close}
+        <nav className="csh-nav-grid">
+          {navItems.reduce<React.ReactNode[][]>((rows, item, i) => {
+            if (i % 2 === 0) rows.push([]);
+            rows[rows.length - 1].push(
+              <div
+                key={item.to}
+                className={`csh-overlay-item${highlightIndex === i ? " csh-overlay-item--hovered" : ""}`}
+                style={{ transitionDelay: isOpen ? `${i * 40}ms` : "0ms" }}
               >
-                {item.label}
-              </NavLink>
+                <NavLink
+                  to={item.to}
+                  end={item.end}
+                  variant="ghost"
+                  className="csh-nav-card"
+                  onClick={close}
+                >
+                  {item.label}
+                </NavLink>
+              </div>
+            );
+            return rows;
+          }, []).map((row, ri) => (
+            <div key={ri} className="csh-nav-row">
+              {row}
             </div>
           ))}
         </nav>
 
         <div
-          className="csh-overlay-item flex gap-2 mt-3 pt-3 border-t-2 border-border"
+          className="csh-overlay-item flex gap-2 mt-4 pt-3 border-t-2 border-border"
           style={{ transitionDelay: isOpen ? `${navItems.length * 40}ms` : "0ms" }}
         >
           <Button

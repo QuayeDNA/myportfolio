@@ -24,7 +24,7 @@
    edge and same width — it expands out of its own position, not the
    viewport edge, and never exceeds the rail's footprint horizontally */
 .csh-rail[data-open="true"] {
-  max-height: min(75vh, 34rem);
+  max-height: min(80vh, 40rem);
 }
 
 .csh-rail-row {
@@ -41,10 +41,25 @@
   overflow-y: auto;
 }
 
+/* ---- Nav grid: rows split into per-row flex containers ---- */
+.csh-nav-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.csh-nav-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
 .csh-overlay-item {
   opacity: 0;
   transform: translateY(16px);
+  flex: 1.5 0 0%;
+  min-width: 0;
   transition:
+    flex 350ms cubic-bezier(0.19, 1, 0.22, 1),
     opacity 320ms ease,
     transform 320ms ease;
 }
@@ -52,6 +67,54 @@
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Hover: desktop only (hover-capable devices) */
+@media (hover: hover) {
+  .csh-overlay-item:hover {
+    flex: 2 0 0%;
+  }
+  .csh-nav-row:has(.csh-overlay-item:hover) .csh-overlay-item:not(:hover) {
+    flex: 1 0 0%;
+  }
+  .csh-nav-card:hover {
+    background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+    border-color: var(--color-accent);
+  }
+}
+
+/* Simulated hover (mobile auto-cycle) */
+.csh-overlay-item--hovered {
+  flex: 2 0 0%;
+}
+.csh-nav-row:has(.csh-overlay-item--hovered) .csh-overlay-item:not(.csh-overlay-item--hovered) {
+  flex: 1 0 0%;
+}
+.csh-overlay-item--hovered .csh-nav-card {
+  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  border-color: var(--color-accent);
+}
+
+.csh-nav-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  height: 8rem;
+  width: 100%;
+  border: 2px solid var(--color-border-strong);
+  background: var(--color-surface);
+  transition: background 200ms, border-color 200ms, color 200ms;
+}
+.csh-nav-card[aria-current="page"] {
+  background: var(--color-accent);
+  color: var(--color-surface);
+  border-color: var(--color-accent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .csh-rail,
   .csh-overlay-item {
