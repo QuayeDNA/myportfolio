@@ -140,6 +140,19 @@
   border: 3px solid var(--card-accent);
 }
 
+/* ---- Contact slide animation (desktop only) ---- */
+@media (hover: hover) {
+  .csh-contact-label {
+    overflow: hidden;
+    white-space: nowrap;
+    max-width: 0;
+    transition: max-width 350ms cubic-bezier(0.19, 1, 0.22, 1);
+  }
+  .csh-footer-row:hover .csh-contact-label {
+    max-width: 200px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .csh-rail,
   .csh-overlay-item {

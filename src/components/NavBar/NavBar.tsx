@@ -122,12 +122,12 @@ export function NavBar() {
         </nav>
 
         <div
-          className="csh-overlay-item flex items-center justify-between mt-4 pt-3 border-t-2 border-border"
+          className="csh-overlay-item csh-footer-row flex items-center justify-between mt-4 pt-3 border-t-2 border-border"
           style={{ transitionDelay: isOpen ? `${navItems.length * 40}ms` : "0ms" }}
         >
-          <NavLink to="/contact" variant="ghost" className="flex flex-col items-center gap-1.5 text-xl" onClick={close}>
-            <Mail size={24} />
-            <span>Contact</span>
+          <NavLink to="/contact" variant="ghost" className="flex items-center gap-1.5 text-2xl leading-none" onClick={close}>
+            <Mail size={24} className="block" />
+            <span className="csh-contact-label block">Contact</span>
           </NavLink>
           <Button
             variant="ghost"
