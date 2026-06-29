@@ -4,6 +4,7 @@ import { ProfilePage } from "./pages/ProfilePage";
 import { GameDevPage } from "./pages/GameDevPage";
 import { GraphicDesignPage } from "./pages/GraphicDesignPage";
 import { SoftwareDevPage } from "./pages/SoftwareDevPage";
+import { ContactPage } from "./pages/ContactPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { DesignSystemPage } from "./pages/DesignSystemPage";
 import { SanityTestPage } from "./pages/SanityTestPage";
@@ -21,6 +22,7 @@ function App() {
             <Route path="/game-dev" element={<GameDevPage />} />
             <Route path="/graphic-design" element={<GraphicDesignPage />} />
             <Route path="/software-dev" element={<SoftwareDevPage />} />
+            <Route path="/contact" element={<ContactPage />} />
             <Route path="/design-system" element={<DesignSystemPage />} />
             <Route path="/sanity-test" element={<SanityTestPage />} />
             <Route path="*" element={<NotFoundPage />} />

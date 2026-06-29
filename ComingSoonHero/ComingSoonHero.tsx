@@ -8,7 +8,7 @@ interface ComingSoonHeroProps {
 
 export function ComingSoonHero({
   atmosphereText = "COMING SOON",
-  durationSeconds = 30,
+  durationSeconds = 60,
 }: ComingSoonHeroProps) {
   const lineRef = useRef<HTMLDivElement>(null);
   const [repeats, setRepeats] = useState(12);

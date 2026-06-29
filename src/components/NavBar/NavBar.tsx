@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { Menu, X, Sun, Moon } from "lucide-react";
+import { Menu, X, Sun, Moon, Mail } from "lucide-react";
 import { useTheme } from "../../contexts/ThemeContext";
 import { NavLink } from "../ui/NavLink";
 import { Button } from "../ui/Button";
@@ -34,8 +34,9 @@ export function NavBar() {
       return;
     }
 
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mq.matches) return;
+    const mqReduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mqHover = window.matchMedia("(hover: hover)");
+    if (mqReduce.matches || mqHover.matches) return;
 
     const staggerEnd = 500 + navItems.length * 40;
     const startTimer = setTimeout(() => {
@@ -98,6 +99,7 @@ export function NavBar() {
               <div
                 key={item.to}
                 className={`csh-overlay-item${highlightIndex === i ? " csh-overlay-item--hovered" : ""}`}
+                data-card={item.label.toLowerCase().replace(/\s+/g, "-")}
                 style={{ transitionDelay: isOpen ? `${i * 40}ms` : "0ms" }}
               >
                 <NavLink
@@ -120,9 +122,13 @@ export function NavBar() {
         </nav>
 
         <div
-          className="csh-overlay-item flex gap-2 mt-4 pt-3 border-t-2 border-border"
+          className="csh-overlay-item flex items-center justify-between mt-4 pt-3 border-t-2 border-border"
           style={{ transitionDelay: isOpen ? `${navItems.length * 40}ms` : "0ms" }}
         >
+          <NavLink to="/contact" variant="ghost" className="flex flex-col items-center gap-1.5 text-xl" onClick={close}>
+            <Mail size={24} />
+            <span>Contact</span>
+          </NavLink>
           <Button
             variant="ghost"
             size="sm"

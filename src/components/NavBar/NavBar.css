@@ -9,7 +9,7 @@
   z-index: 100;
 
   background: var(--color-surface-elevated);
-  border: 3px solid var(--color-border-strong);
+  border: 2px solid var(--color-border-strong);
 
   display: flex;
   flex-direction: column;
@@ -68,30 +68,22 @@
   transform: translateY(0);
 }
 
-/* Hover: desktop only (hover-capable devices) */
-@media (hover: hover) {
-  .csh-overlay-item:hover {
-    flex: 2 0 0%;
-  }
-  .csh-nav-row:has(.csh-overlay-item:hover) .csh-overlay-item:not(:hover) {
-    flex: 1 0 0%;
-  }
-  .csh-nav-card:hover {
-    background: color-mix(in srgb, var(--color-accent) 10%, transparent);
-    border-color: var(--color-accent);
-  }
+/* ---- Per-card color identities (solid, no transparency) ---- */
+.csh-overlay-item[data-card="home"] {
+  --card-bg: var(--color-ground);
+  --card-accent: var(--color-accent);
 }
-
-/* Simulated hover (mobile auto-cycle) */
-.csh-overlay-item--hovered {
-  flex: 2 0 0%;
+.csh-overlay-item[data-card="game-dev"] {
+  --card-bg: #1e2f14;
+  --card-accent: #7ab84d;
 }
-.csh-nav-row:has(.csh-overlay-item--hovered) .csh-overlay-item:not(.csh-overlay-item--hovered) {
-  flex: 1 0 0%;
+.csh-overlay-item[data-card="graphic-design"] {
+  --card-bg: #2e2414;
+  --card-accent: #d4943a;
 }
-.csh-overlay-item--hovered .csh-nav-card {
-  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
-  border-color: var(--color-accent);
+.csh-overlay-item[data-card="software-dev"] {
+  --card-bg: #142230;
+  --card-accent: #5a8dbc;
 }
 
 .csh-nav-card {
@@ -105,14 +97,47 @@
   letter-spacing: 0.02em;
   height: 8rem;
   width: 100%;
-  border: 2px solid var(--color-border-strong);
-  background: var(--color-surface);
-  transition: background 200ms, border-color 200ms, color 200ms;
+  background: var(--card-bg);
+  color: var(--card-text, var(--color-text));
+  transition: background 200ms, color 200ms;
 }
+
+/* Discipline cards (non-home) have fixed dark bgs → always light text */
+.csh-overlay-item[data-card]:not([data-card="home"]) .csh-nav-card {
+  --card-text: #d6d0c8;
+}
+
+/* Hover: desktop only — each card uses its own accent */
+@media (hover: hover) {
+  .csh-overlay-item:hover {
+    flex: 2 0 0%;
+  }
+  .csh-nav-row:has(.csh-overlay-item:hover) .csh-overlay-item:not(:hover) {
+    flex: 1 0 0%;
+  }
+  .csh-nav-card:hover {
+    background: var(--card-accent);
+    color: var(--color-ground);
+  }
+}
+
+/* Simulated hover (mobile auto-cycle) — each card uses its own accent */
+.csh-overlay-item--hovered {
+  flex: 2 0 0%;
+}
+.csh-nav-row:has(.csh-overlay-item--hovered) .csh-overlay-item:not(.csh-overlay-item--hovered) {
+  flex: 1 0 0%;
+}
+.csh-overlay-item--hovered .csh-nav-card {
+  background: var(--card-accent);
+  color: var(--color-ground);
+}
+
+/* Active page: solid fill + border — uses card's own accent */
 .csh-nav-card[aria-current="page"] {
-  background: var(--color-accent);
-  color: var(--color-surface);
-  border-color: var(--color-accent);
+  background: var(--card-accent);
+  color: var(--color-ground);
+  border: 3px solid var(--card-accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
