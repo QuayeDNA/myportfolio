@@ -10,7 +10,6 @@
   background: var(--color-surface);
 }
 
-/* ---- Atmosphere: scrolling text wall ---- */
 .csh-atmosphere {
   position: absolute;
   inset: 0;
@@ -64,7 +63,6 @@
   to   { transform: translateY(-50%); }
 }
 
-/* ---- Vertical fades ---- */
 .csh-fade {
   position: absolute;
   left: 0;
@@ -82,7 +80,6 @@
   background: linear-gradient(0deg, var(--color-surface), transparent);
 }
 
-/* ---- Reduced motion ---- */
 @media (prefers-reduced-motion: reduce) {
   .csh-track { animation: none; }
 }

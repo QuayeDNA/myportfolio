@@ -1,13 +1,15 @@
 import { Link } from "react-router-dom";
+import { PageReveal } from "../components/ui/PageReveal";
 
 export const NotFoundPage = () => {
   return (
-    <div className="text-center py-20">
-      <h1 className="text-4xl font-bold mb-4">404</h1>
-      <p className="text-gray-400 mb-6">Page not found</p>
-      <Link to="/" className="text-green-400 hover:underline">
-        Go home
-      </Link>
-    </div>
+    <PageReveal title="404">
+      <div className="text-center py-20">
+        <p className="text-text-muted mb-6 font-mono text-sm uppercase tracking-widest">Page not found</p>
+        <Link to="/" className="font-mono text-sm uppercase tracking-wider text-accent hover:underline">
+          Go home
+        </Link>
+      </div>
+    </PageReveal>
   );
 };

@@ -62,6 +62,8 @@ function FetchResult<T>({ state, render }: { state: FetchState<T>; render: (data
   return <>{render(state.data)}</>;
 }
 
+import { PageReveal } from "../components/ui/PageReveal";
+
 export function SanityTestPage() {
   const { mode } = useMode();
 
@@ -73,6 +75,7 @@ export function SanityTestPage() {
   const skills = useSanityFetch<Skill[]>(skillsQuery(mode));
 
   return (
+    <PageReveal title="SANITY TEST">
     <div className="max-w-4xl mx-auto p-6">
       <Heading level={1}>Sanity Integration Test</Heading>
       <Text muted size="lg">
@@ -151,5 +154,6 @@ export function SanityTestPage() {
         )} />
       </Section>
     </div>
+    </PageReveal>
   );
 }

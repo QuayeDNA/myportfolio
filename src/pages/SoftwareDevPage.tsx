@@ -1,5 +1,10 @@
 import { DisciplinePortfolio } from "../components/DisciplinePortfolio";
+import { PageReveal } from "../components/ui/PageReveal";
 
 export function SoftwareDevPage() {
-  return <DisciplinePortfolio mode="software-dev" />;
+  return (
+    <PageReveal title="SOFTWARE DEV">
+      <DisciplinePortfolio mode="software-dev" />
+    </PageReveal>
+  );
 }

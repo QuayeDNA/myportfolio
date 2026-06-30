@@ -1,0 +1,19 @@
+.text-reveal {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: bottom;
+  line-height: 1.1;
+}
+
+.text-reveal-char {
+  display: inline-block;
+  white-space: pre;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-reveal-char {
+    transform: none !important;
+  }
+}

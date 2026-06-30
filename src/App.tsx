@@ -10,7 +10,6 @@ import { DesignSystemPage } from "./pages/DesignSystemPage";
 import { SanityTestPage } from "./pages/SanityTestPage";
 import { ModeProvider } from "./contexts/ModeContext";
 import { ThemeProvider } from "./contexts/ThemeContext";
-
 function App() {
   return (
     <ThemeProvider>

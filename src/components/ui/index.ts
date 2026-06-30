@@ -12,3 +12,5 @@ export { List } from "./List";
 export { Icon } from "./Icon";
 export { Select } from "./Select";
 export { NavLink } from "./NavLink";
+export { TextReveal } from "./TextReveal";
+export { PageReveal } from "./PageReveal";

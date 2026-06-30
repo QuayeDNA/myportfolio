@@ -4,6 +4,7 @@ import {
   Button, Heading, Text, Badge, Card, Divider, Stack,
   Input, Textarea, Link, List, Icon, Select,
 } from "../components/ui";
+import { PageReveal } from "../components/ui/PageReveal";
 import { Zap, Palette, Terminal, CodeXml, Globe, Mail } from "lucide-react";
 
 const modes: { value: Mode; label: string }[] = [
@@ -38,6 +39,7 @@ export function DesignSystemPage() {
   const { theme, setTheme } = useTheme();
 
   return (
+    <PageReveal title="DESIGN SYSTEM">
     <div className="max-w-4xl mx-auto space-y-16 py-8">
       {/* Header */}
       <section className="space-y-6">
@@ -322,5 +324,6 @@ export function DesignSystemPage() {
         <Text size="sm" muted>Built with the design system · Each token, primitive, and mode documented above.</Text>
       </footer>
     </div>
+    </PageReveal>
   );
 }
