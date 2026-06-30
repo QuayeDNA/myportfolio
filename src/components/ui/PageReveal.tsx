@@ -20,7 +20,7 @@ export function PageReveal({ title, children }: PageRevealProps) {
         {!showContent && (
           <motion.div
             key="overlay"
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-ground)]"
+            className="fixed inset-0 z-[9999] flex items-center justify-center bg-[var(--color-ground)]"
             style={{ clipPath: "inset(0)" }}
             exit={{ clipPath: "inset(100% 0 0 0)" }}
             transition={{ duration: 0.8, ease: [0.19, 1, 0.22, 1] }}
