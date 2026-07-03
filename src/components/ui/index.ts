@@ -14,3 +14,4 @@ export { Select } from "./Select";
 export { NavLink } from "./NavLink";
 export { TextReveal } from "./TextReveal";
 export { PageReveal } from "./PageReveal";
+export { LoaderAnim } from "./LoaderAnim";

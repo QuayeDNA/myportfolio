@@ -1,3 +1,5 @@
+import { cn } from "../../lib/utils";
+
 interface TextProps {
   size?: "sm" | "md" | "lg";
   muted?: boolean;
@@ -12,7 +14,7 @@ export function Text({
   muted = false,
   mono = false,
   as: Tag = "p",
-  className = "",
+  className,
   children,
 }: TextProps) {
   return (
@@ -20,20 +22,20 @@ export function Text({
       data-size={size}
       data-muted={muted || undefined}
       data-mono={mono || undefined}
-      className={`
-        font-sans leading-relaxed
-        text-text
+      className={cn(
+        "font-sans leading-relaxed",
+        "text-text",
 
-        data-[muted]:text-text-muted
+        "data-[muted]:text-text-muted",
 
-        data-[mono]:font-mono
+        "data-[mono]:font-mono",
 
-        data-[size=sm]:text-sm
-        data-[size=md]:text-base
-        data-[size=lg]:text-lg
+        "data-[size=sm]:text-sm",
+        "data-[size=md]:text-base",
+        "data-[size=lg]:text-lg",
 
-        ${className}
-      `}
+        className,
+      )}
     >
       {children}
     </Tag>

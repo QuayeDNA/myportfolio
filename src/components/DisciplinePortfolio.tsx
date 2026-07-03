@@ -1,35 +1,13 @@
-import { useEffect, useState } from "react";
-import { client } from "../lib/sanity";
-import {
-  profileQuery,
-  educationQuery,
-  experienceQuery,
-  projectsQuery,
-  skillsQuery,
-} from "../lib/queries";
+import { useEffect } from "react";
 import { useMode, type Mode } from "../contexts/ModeContext";
+import {
+  profile,
+  getEducation,
+  getExperience,
+  getProjects,
+  getSkills,
+} from "../data/content";
 import { Heading, Text, Badge, Divider, Stack, Card } from "../components/ui";
-import type { Profile, Education, Experience, Project, Skill } from "../lib/types";
-
-type FetchState<T> = {
-  data: T | null;
-  loading: boolean;
-};
-
-function useFetch<T>(query: string): FetchState<T> {
-  const [state, setState] = useState<FetchState<T>>({ data: null, loading: true });
-  useEffect(() => {
-    let cancelled = false;
-    setState({ data: null, loading: true });
-    client.fetch<T>(query).then((r) => {
-      if (!cancelled) setState({ data: r, loading: false });
-    }).catch(() => {
-      if (!cancelled) setState({ data: null, loading: false });
-    });
-    return () => { cancelled = true; };
-  }, [query]);
-  return state;
-}
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -40,10 +18,6 @@ function Section({ title, children }: { title: string; children: React.ReactNode
       {children}
     </section>
   );
-}
-
-function LoadingLine() {
-  return <div className="h-4 w-48 bg-text-muted/10 animate-pulse rounded-none mb-2" />;
 }
 
 interface DisciplinePortfolioProps {
@@ -57,13 +31,11 @@ export function DisciplinePortfolio({ mode }: DisciplinePortfolioProps) {
     setMode(mode);
   }, [mode, setMode]);
 
-  const profile = useFetch<Profile>(profileQuery);
-  const education = useFetch<Education[]>(educationQuery(mode));
-  const experience = useFetch<Experience[]>(experienceQuery(mode));
-  const projects = useFetch<Project[]>(projectsQuery(mode));
-  const skills = useFetch<Skill[]>(skillsQuery(mode));
-
-  const portal = profile.data?.modePortals?.find((p) => p.mode === mode);
+  const portal = profile.modePortals?.find((p) => p.mode === mode);
+  const education = getEducation(mode);
+  const experience = getExperience(mode);
+  const projects = getProjects(mode);
+  const skills = getSkills(mode);
 
   const modeLabels: Record<string, string> = {
     "game-dev": "Game Dev",
@@ -73,7 +45,6 @@ export function DisciplinePortfolio({ mode }: DisciplinePortfolioProps) {
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
-      {/* Header */}
       <header className="mb-12">
         <Badge variant="accent">{modeLabels[mode]}</Badge>
         {portal && (
@@ -88,13 +59,10 @@ export function DisciplinePortfolio({ mode }: DisciplinePortfolioProps) {
         )}
       </header>
 
-      {/* Education */}
       <Section title="Learn">
-        {education.loading ? (
-          <LoadingLine />
-        ) : education.data && education.data.length > 0 ? (
+        {education.length > 0 ? (
           <Stack gap="sm">
-            {education.data.map((item) => (
+            {education.map((item) => (
               <Card key={item._id} variant="bordered" pad="md">
                 <Heading level={3} className="font-display text-xl">
                   {item.degree} — {item.institution}
@@ -117,13 +85,10 @@ export function DisciplinePortfolio({ mode }: DisciplinePortfolioProps) {
 
       <Divider weight="sm" />
 
-      {/* Experience */}
       <Section title="Work">
-        {experience.loading ? (
-          <LoadingLine />
-        ) : experience.data && experience.data.length > 0 ? (
+        {experience.length > 0 ? (
           <Stack gap="sm">
-            {experience.data.map((item) => (
+            {experience.map((item) => (
               <Card key={item._id} variant="bordered" pad="md">
                 <Heading level={3} className="font-display text-xl">
                   {item.role} @ {item.company}
@@ -146,13 +111,10 @@ export function DisciplinePortfolio({ mode }: DisciplinePortfolioProps) {
 
       <Divider weight="sm" />
 
-      {/* Projects */}
       <Section title="Play">
-        {projects.loading ? (
-          <LoadingLine />
-        ) : projects.data && projects.data.length > 0 ? (
+        {projects.length > 0 ? (
           <Stack gap="sm">
-            {projects.data.map((item) => (
+            {projects.map((item) => (
               <Card key={item._id} variant="bordered" pad="md">
                 <Heading level={3} className="font-display text-xl">
                   {item.title}
@@ -174,13 +136,10 @@ export function DisciplinePortfolio({ mode }: DisciplinePortfolioProps) {
 
       <Divider weight="sm" />
 
-      {/* Skills */}
       <Section title="Skills">
-        {skills.loading ? (
-          <LoadingLine />
-        ) : skills.data && skills.data.length > 0 ? (
+        {skills.length > 0 ? (
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            {skills.data.map((item) => (
+            {skills.map((item) => (
               <div key={item._id} className="border-2 border-border p-3">
                 <Text mono>{item.name}</Text>
                 <Text size="sm" muted>{item.category}</Text>

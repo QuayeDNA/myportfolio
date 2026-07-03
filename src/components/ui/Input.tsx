@@ -1,31 +1,57 @@
+import { useId } from "react";
+import { cn } from "../../lib/utils";
+
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   variant?: "default" | "accent";
+  label?: string;
+  error?: string;
 }
 
-export function Input({ variant = "default", className = "", ...props }: InputProps) {
+export function Input({ variant = "default", className, label, error, id: idProp, ...props }: InputProps) {
+  const autoId = useId();
+  const id = idProp || autoId;
+  const errorId = `${id}-error`;
+
   return (
-    <input
-      data-variant={variant}
-      className={`
-        w-full px-4 py-2.5
-        font-mono text-sm
-        bg-surface text-text
-        border-2
-        outline-none
-        transition-colors duration-200
-        placeholder:text-text-muted
+    <div className="flex flex-col gap-1.5">
+      {label && (
+        <label htmlFor={id} className="font-mono text-xs uppercase tracking-wider text-text-muted">
+          {label}
+        </label>
+      )}
+      <input
+        id={id}
+        data-variant={variant}
+        aria-invalid={error ? "true" : undefined}
+        aria-describedby={error ? errorId : undefined}
+        className={cn(
+          "w-full px-4 py-2.5",
+          "font-mono text-sm",
+          "bg-surface text-text",
+          "border-2",
+          "outline-none",
+          "transition-colors duration-200",
+          "placeholder:text-text-muted",
 
-        data-[variant=default]:border-border
-        data-[variant=default]:focus:border-text-muted
+          "data-[variant=default]:border-border",
+          "data-[variant=default]:focus:border-text-muted",
 
-        data-[variant=accent]:border-accent
-        data-[variant=accent]:focus:border-accent
+          "data-[variant=accent]:border-accent",
+          "data-[variant=accent]:focus:border-accent",
 
-        disabled:opacity-40 disabled:pointer-events-none
+          error && "border-red-500 focus:border-red-500",
 
-        ${className}
-      `}
-      {...props}
-    />
+          "disabled:opacity-40 disabled:pointer-events-none",
+
+          className,
+        )}
+        {...props}
+      />
+      {error && (
+        <span id={errorId} role="alert" className="font-mono text-xs text-red-500">
+          {error}
+        </span>
+      )}
+    </div>
   );
 }

@@ -1,7 +1,10 @@
 import { Link } from "react-router-dom";
+import { usePageMeta } from "../lib/usePageMeta";
 import { PageReveal } from "../components/ui/PageReveal";
 
 export const NotFoundPage = () => {
+  usePageMeta("404");
+
   return (
     <PageReveal title="404">
       <div className="text-center py-20">

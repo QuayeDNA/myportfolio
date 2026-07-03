@@ -9,7 +9,6 @@
 .text-reveal-char {
   display: inline-block;
   white-space: pre;
-  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {

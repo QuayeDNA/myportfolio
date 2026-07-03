@@ -1,3 +1,4 @@
+import { usePageMeta } from "../lib/usePageMeta";
 import { useMode, type Mode } from "../contexts/ModeContext";
 import { useTheme } from "../contexts/ThemeContext";
 import {
@@ -35,6 +36,7 @@ function VariantRow({ label, children }: { label: string; children: React.ReactN
 }
 
 export function DesignSystemPage() {
+  usePageMeta("Design System");
   const { mode, setMode } = useMode();
   const { theme, setTheme } = useTheme();
 

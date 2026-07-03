@@ -1,4 +1,4 @@
-import { NavBar } from "../components/NavBar/NavBar";
+import { NavBar } from "@/components/NavBar/NavBar";
 
 interface MainLayoutProps {
   children: React.ReactNode;
@@ -6,8 +6,8 @@ interface MainLayoutProps {
 
 export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   return (
-    <div className="min-h-screen phosphor-glow text-text">
-      <main>{children}</main>
+    <div className="min-h-dvh phosphor-glow text-text">
+      <main className="pb-20">{children}</main>
       <NavBar />
       <div className="grain" aria-hidden="true" />
     </div>

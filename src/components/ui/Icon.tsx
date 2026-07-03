@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react";
+import { cn } from "../../lib/utils";
 
 interface IconProps {
   icon: LucideIcon;
@@ -6,9 +7,9 @@ interface IconProps {
   className?: string;
 }
 
-export function Icon({ icon: LucideIcon, size = 18, className = "" }: IconProps) {
+export function Icon({ icon: LucideIcon, size = 18, className }: IconProps) {
   return (
-    <span className={`inline-flex items-center justify-center text-current ${className}`}>
+    <span className={cn("inline-flex items-center justify-center text-current", className)}>
       <LucideIcon size={size} strokeWidth={2} />
     </span>
   );

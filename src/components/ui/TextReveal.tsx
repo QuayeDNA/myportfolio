@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { cn } from "../../lib/utils";
 import "./TextReveal.css";
 
 interface TextRevealProps {
@@ -18,7 +19,7 @@ export function TextReveal({
 
   return (
     <motion.div
-      className={`text-reveal ${className}`}
+      className={cn("text-reveal", className)}
       initial="hidden"
       animate="visible"
       variants={{

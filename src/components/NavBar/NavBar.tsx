@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Menu, X, Sun, Moon, Mail } from "lucide-react";
+import { cn } from "../../lib/utils";
 import { useTheme } from "../../contexts/ThemeContext";
 import { NavLink } from "../ui/NavLink";
 import { Button } from "../ui/Button";
@@ -98,7 +99,7 @@ export function NavBar() {
             rows[rows.length - 1].push(
               <div
                 key={item.to}
-                className={`csh-overlay-item${highlightIndex === i ? " csh-overlay-item--hovered" : ""}`}
+                className={cn("csh-overlay-item", highlightIndex === i && "csh-overlay-item--hovered")}
                 data-card={item.label.toLowerCase().replace(/\s+/g, "-")}
                 style={{ transitionDelay: isOpen ? `${i * 40}ms` : "0ms" }}
               >
