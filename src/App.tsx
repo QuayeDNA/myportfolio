@@ -7,7 +7,6 @@ import { SoftwareDevPage } from "@/pages/SoftwareDevPage";
 import { ContactPage } from "@/pages/ContactPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { DesignSystemPage } from "@/pages/DesignSystemPage";
-import { LandingShowcase } from "@/components/landing/LandingShowcase";
 import { ModeProvider } from "@/contexts/ModeContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { SmoothScroll } from "@/lib/SmoothScroll";
@@ -27,7 +26,6 @@ function App() {
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/design-system" element={<DesignSystemPage />} />
 
-            <Route path="/landing-showcase" element={<LandingShowcase />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </MainLayout>
