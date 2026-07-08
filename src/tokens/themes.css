@@ -1,32 +1,60 @@
-:root,
-[data-theme="dark"] {
-  --color-ground: #0f0c09;
-  --color-surface: #1c1713;
-  --color-surface-elevated: #28211c;
-  --color-text: #e4d9cc;
-  --color-text-muted: #8a7d70;
-  --color-border: color-mix(in srgb, #e4d9cc 10%, transparent);
-  --color-border-strong: color-mix(in srgb, #e4d9cc 25%, transparent);
-}
+/* ============================================================
+   themes.css
+   Raw, theme-switched color tokens. Deliberately named WITHOUT
+   the "color-" prefix Tailwind's @theme block uses, so that
+   @theme can alias --color-ground: var(--ground) without
+   creating a self-referential (invalid) custom property.
 
-[data-theme="light"] {
-  --color-ground: #f2ede6;
-  --color-surface: #ffffff;
-  --color-surface-elevated: #faf7f2;
-  --color-text: #1c1713;
-  --color-text-muted: #8a7d70;
-  --color-border: color-mix(in srgb, #1c1713 10%, transparent);
-  --color-border-strong: color-mix(in srgb, #1c1713 25%, transparent);
-}
+   Lives in the `theme` cascade layer — see index.css for the
+   explicit @layer order that makes `mode` always win over
+   `theme` for anything both define, regardless of import order.
+   ============================================================ */
 
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]):not([data-theme="light"]) {
-    --color-ground: #f2ede6;
-    --color-surface: #ffffff;
-    --color-surface-elevated: #faf7f2;
-    --color-text: #1c1713;
-    --color-text-muted: #8a7d70;
-    --color-border: color-mix(in srgb, #1c1713 10%, transparent);
-    --color-border-strong: color-mix(in srgb, #1c1713 25%, transparent);
+@layer theme {
+  :root,
+  [data-theme="dark"] {
+    --ground: #0f0c09;
+    --surface: #1c1713;
+    --surface-elevated: #28211c;
+    --text: #e4d9cc;
+    --border: color-mix(in oklch, var(--text) 10%, transparent);
+
+    /* Neutral, mode-independent border-strong. `modes.css`
+       composes on top of this rather than replacing it, so a
+       mode's accent tint and the theme's base tone both survive. */
+    --border-strong-neutral: color-mix(in oklch, var(--text) 25%, transparent);
+
+    /* Derived from --text/--ground rather than hardcoded, so it
+       auto-adjusts for contrast per theme instead of reusing the
+       same hex against two very different backgrounds. */
+    --text-muted: color-mix(in oklch, var(--text) 55%, var(--ground));
+  }
+
+  [data-theme="light"] {
+    --ground: #f2ede6;
+    --surface: #ffffff;
+    --surface-elevated: #faf7f2;
+    --text: #1c1713;
+    --border: color-mix(in oklch, var(--text) 10%, transparent);
+    --border-strong-neutral: color-mix(in oklch, var(--text) 25%, transparent);
+    --text-muted: color-mix(in oklch, var(--text) 55%, var(--ground));
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]):not([data-theme="light"]) {
+      --ground: #f2ede6;
+      --surface: #ffffff;
+      --surface-elevated: #faf7f2;
+      --text: #1c1713;
+      --border: color-mix(in oklch, var(--text) 10%, transparent);
+      --border-strong-neutral: color-mix(in oklch, var(--text) 25%, transparent);
+      --text-muted: color-mix(in oklch, var(--text) 55%, var(--ground));
+    }
+  }
+
+  /* Fallback so --border-strong resolves even before a mode is
+     applied (e.g. on pages that don't set data-mode). */
+  :root {
+    --border-strong: var(--border-strong-neutral);
   }
 }

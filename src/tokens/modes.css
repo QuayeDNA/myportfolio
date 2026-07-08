@@ -1,24 +1,53 @@
-/* Phosphor Brutalism — three retro-hardware accent families */
-[data-mode="game-dev"] {
-  --color-accent: #7ab84d;
-  --color-accent-soft: color-mix(in oklch, #7ab84d 15%, var(--color-surface));
-  --color-accent-hover: color-mix(in srgb, #7ab84d 80%, black);
-  --color-border-strong: color-mix(in oklch, #7ab84d 45%, var(--color-surface));
-  --color-accent-glow: radial-gradient(ellipse 100% 50% at 50% 40%, color-mix(in srgb, #7ab84d 12%, transparent), transparent 70%);
-}
+/* ============================================================
+   modes.css
+   Phosphor Brutalism — three retro-hardware accent families.
+   Lives in the `mode` cascade layer, declared AFTER `theme` in
+   index.css's @layer order — so mode always wins over theme for
+   anything both touch, on purpose and predictably, instead of
+   depending on which file happens to be @imported last.
 
-[data-mode="graphic-design"] {
-  --color-accent: #d4943a;
-  --color-accent-soft: color-mix(in oklch, #d4943a 15%, var(--color-surface));
-  --color-accent-hover: color-mix(in srgb, #d4943a 80%, black);
-  --color-border-strong: color-mix(in oklch, #d4943a 45%, var(--color-surface));
-  --color-accent-glow: radial-gradient(ellipse 100% 50% at 50% 40%, color-mix(in srgb, #d4943a 12%, transparent), transparent 70%);
-}
+   --border-strong is *composed* from the theme's neutral value
+   rather than fully replacing it, so light/dark and mode both
+   still contribute to the result. All color-mix here uses the
+   oklch color space consistently (matches themes.css) so accent
+   shades read as one coherent family rather than a mix of
+   perceptual and linear-sRGB blends.
+   ============================================================ */
 
-[data-mode="software-dev"] {
-  --color-accent: #5a8dbc;
-  --color-accent-soft: color-mix(in oklch, #5a8dbc 15%, var(--color-surface));
-  --color-accent-hover: color-mix(in srgb, #5a8dbc 80%, black);
-  --color-border-strong: color-mix(in oklch, #5a8dbc 45%, var(--color-surface));
-  --color-accent-glow: radial-gradient(ellipse 100% 50% at 50% 40%, color-mix(in srgb, #5a8dbc 12%, transparent), transparent 70%);
+@layer mode {
+  [data-mode="game-dev"] {
+    --accent: #7ab84d;
+    --accent-soft: color-mix(in oklch, var(--accent) 15%, var(--surface));
+    --accent-hover: color-mix(in oklch, var(--accent) 80%, black);
+    --accent-glow: radial-gradient(
+      ellipse 100% 50% at 50% 40%,
+      color-mix(in oklch, var(--accent) 12%, transparent),
+      transparent 70%
+    );
+    --border-strong: color-mix(in oklch, var(--accent) 45%, var(--border-strong-neutral));
+  }
+
+  [data-mode="graphic-design"] {
+    --accent: #d4943a;
+    --accent-soft: color-mix(in oklch, var(--accent) 15%, var(--surface));
+    --accent-hover: color-mix(in oklch, var(--accent) 80%, black);
+    --accent-glow: radial-gradient(
+      ellipse 100% 50% at 50% 40%,
+      color-mix(in oklch, var(--accent) 12%, transparent),
+      transparent 70%
+    );
+    --border-strong: color-mix(in oklch, var(--accent) 45%, var(--border-strong-neutral));
+  }
+
+  [data-mode="software-dev"] {
+    --accent: #5a8dbc;
+    --accent-soft: color-mix(in oklch, var(--accent) 15%, var(--surface));
+    --accent-hover: color-mix(in oklch, var(--accent) 80%, black);
+    --accent-glow: radial-gradient(
+      ellipse 100% 50% at 50% 40%,
+      color-mix(in oklch, var(--accent) 12%, transparent),
+      transparent 70%
+    );
+    --border-strong: color-mix(in oklch, var(--accent) 45%, var(--border-strong-neutral));
+  }
 }

@@ -1,9 +1,13 @@
-:root {
-  --font-sans: "Barlow", sans-serif;
-  --font-mono: "IBM Plex Mono", monospace;
-  --font-display: "Teko", sans-serif;
+/* ============================================================
+   base.css
+   Tokens that never change per theme or mode — fonts, spacing
+   unit, radius scale, stroke widths. These are declared once,
+   directly, with no raw/alias split, because there's nothing
+   for them to switch between.
+   ============================================================ */
 
-  --space-grid: 4px;
+:root {
+  --space-unit: 4px;
 
   --radius-none: 0;
   --radius-sm: 2px;
@@ -14,12 +18,11 @@
   --stroke-lg: 3px;
 }
 
+/* Fixed: this used to flip overscroll bounce BACK ON for
+   reduced-motion users, which is backwards — the bounce/scroll
+   chaining is itself a motion effect, so we suppress it
+   unconditionally instead of restoring it under
+   prefers-reduced-motion. */
 html {
   overscroll-behavior: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    overscroll-behavior: auto;
-  }
 }

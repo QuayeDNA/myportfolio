@@ -26,6 +26,6 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src", "ComingSoonHero"],
+  "include": ["src", "src/components/ComingSoonHero"],
   "references": [{ "path": "./tsconfig.node.json" }]
 } 
