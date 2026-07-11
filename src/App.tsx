@@ -1,6 +1,8 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { MainLayout } from "@/layouts/MainLayout";
 import { ProfilePage } from "@/pages/ProfilePage";
+import { WorksPage } from "@/pages/WorksPage";
+import { AboutPage } from "@/pages/AboutPage";
 import { GameDevPage } from "@/pages/GameDevPage";
 import { GraphicDesignPage } from "@/pages/GraphicDesignPage";
 import { SoftwareDevPage } from "@/pages/SoftwareDevPage";
@@ -20,6 +22,8 @@ function App() {
         <MainLayout>
           <Routes>
             <Route path="/" element={<ProfilePage />} />
+            <Route path="/works" element={<WorksPage />} />
+            <Route path="/about" element={<AboutPage />} />
             <Route path="/game-dev" element={<GameDevPage />} />
             <Route path="/graphic-design" element={<GraphicDesignPage />} />
             <Route path="/software-dev" element={<SoftwareDevPage />} />
