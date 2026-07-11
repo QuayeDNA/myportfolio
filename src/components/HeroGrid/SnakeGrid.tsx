@@ -170,70 +170,79 @@ export function SnakeGrid({ excludeRect = null }: SnakeGridProps) {
       const { cols, rows, snake, fruit } = game;
       const wall = wallRef.current;
       const head = snake[0];
-      const tail = snake[snake.length - 1];
 
       const blocked = new Set([...snake.slice(0, -1).map(key), ...wall]);
 
+      // Every safe adjacent cell, computed up front rather than only as
+      // a BFS fallback — needed both for the fallback itself and for
+      // the small chance below of deliberately NOT taking the optimal
+      // route.
+      const safeMoves = DIRS.map(({ dx, dy }) => ({ x: head.x + dx, y: head.y + dy })).filter(
+        (c) => c.x >= 0 && c.y >= 0 && c.x < cols && c.y < rows && !blocked.has(key(c))
+        // Note: no `key(c) !== key(tail)` check — `blocked` already
+        // excludes the tail (it's `snake.slice(0, -1)`), since the tail
+        // vacates that cell this tick unless the snake is growing.
+        // Re-excluding it here was a real bug: it made the one cell
+        // most likely to be the snake's only escape route count as
+        // unsafe, triggering "death" with no actual collision.
+      );
+
       const path = bfsPath(cols, rows, blocked, head, fruit);
 
-      const SUICIDE_CHANCE = 0.015;
-      const trySuicide = Math.random() < SUICIDE_CHANCE;
+      // A perfect shortest-path solver rarely traps itself, so on a
+      // board that's large relative to the snake's length it can grow
+      // for a very long time without ever dying — which read as "death
+      // never triggers." A small chance of taking a random safe move
+      // instead of the optimal one both looks less robotic and
+      // meaningfully raises the odds of a genuine self-trap happening.
+      const RANDOM_MOVE_CHANCE = 0.1;
+      const takeRandomMove = safeMoves.length > 0 && Math.random() < RANDOM_MOVE_CHANCE;
 
       let next: Cell | null = null;
-
-      if (trySuicide) {
-        const allMoves = DIRS.map(({ dx, dy }) => ({ x: head.x + dx, y: head.y + dy }));
-        const inBounds = allMoves.filter((c) => c.x >= 0 && c.y >= 0 && c.x < cols && c.y < rows);
-        if (inBounds.length > 0) {
-          next = inBounds[randomInt(inBounds.length)];
-        }
+      if (takeRandomMove) {
+        next = safeMoves[randomInt(safeMoves.length)];
       } else if (path && path.length > 1) {
         next = path[1];
-      } else {
-        const safeMoves = DIRS.map(({ dx, dy }) => ({ x: head.x + dx, y: head.y + dy })).filter(
-          (c) =>
-            c.x >= 0 &&
-            c.y >= 0 &&
-            c.x < cols &&
-            c.y < rows &&
-            !blocked.has(key(c)) &&
-            key(c) !== key(tail)
-        );
-        if (safeMoves.length > 0) {
-          next = safeMoves[randomInt(safeMoves.length)];
-        }
+      } else if (safeMoves.length > 0) {
+        next = safeMoves[randomInt(safeMoves.length)];
       }
 
-      const die = () => {
+      const endLife = () => {
         game.alive = false;
         forceRender((n) => n + 1);
         setTimeout(() => {
           modeIndexRef.current = (modeIndexRef.current + 1) % MODES.length;
           gameRef.current = freshGame(cols, rows, wall);
           forceRender((n) => n + 1);
-        }, 700);
+        }, 380);
       };
 
       if (!next) {
-        die();
-        return;
-      }
-
-      const bodySet = new Set(snake.slice(0, -1).map(key));
-      if (bodySet.has(key(next)) || wall.has(key(next))) {
-        die();
+        endLife();
         return;
       }
 
       const ateFruit = next.x === fruit.x && next.y === fruit.y;
       const newSnake = [next, ...snake.slice(0, ateFruit ? undefined : -1)];
 
+      // On a large open board, a real self-trap can take a long time
+      // even with the imperfection above. Cap growth at roughly half
+      // the playable board and end the life there anyway — a clean
+      // "it won," so a restart (and the next mode color) is always
+      // guaranteed within a bounded, felt amount of time.
+      const playableCells = cols * rows - wall.size;
+      const maxLength = Math.max(12, Math.floor(playableCells * 0.5));
+      if (newSnake.length >= maxLength) {
+        endLife();
+        return;
+      }
+
       let newFruit = fruit;
       if (ateFruit) {
         const occupied = new Set([...newSnake.map(key), ...wall]);
         const spot = randomEmptyCell(cols, rows, occupied);
         if (!spot) {
-          die();
+          endLife();
           return;
         }
         newFruit = spot;

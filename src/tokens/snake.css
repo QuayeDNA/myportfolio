@@ -1,11 +1,11 @@
 /* ============================================================
    snake.css
-   The self-playing snake hero widget. Grid lines and the fruit
-   stay neutral (var(--text) at low opacity) — the snake is the
-   only thing carrying color, and it cycles through all three
-   mode accents by having the container's data-mode attribute
-   advance each "life." Same nested-mode-accent trick used for the
-   homepage Disciplines grid, just driven by JS instead of markup.
+   The self-playing snake hero widget. Grid lines stay neutral
+   (var(--text) at low opacity) — the snake is the only thing
+   carrying color, and it cycles through all three mode accents by
+   having the container's data-mode attribute advance each "life."
+   Same nested-mode-accent trick used for the homepage Disciplines
+   grid, just driven by JS instead of markup.
 
    Grid-line opacity uses plain `opacity`, not color-mix — keeping
    to the system's "no synthesized shades" rule; --text stays a
@@ -92,21 +92,8 @@
   transition: opacity 320ms ease;
 }
 
-@keyframes snake-flash {
-  0%   { opacity: 1; }
-  12%  { opacity: 0; }
-  25%  { opacity: 1; }
-  37%  { opacity: 0; }
-  50%  { opacity: 1; }
-  62%  { opacity: 0; }
-  75%  { opacity: 1; }
-  87%  { opacity: 0; }
-  100% { opacity: 0; }
-}
-
 .snake-grid[data-alive="false"] .snake-layer {
-  animation: snake-flash 0.65s ease forwards;
-  pointer-events: none;
+  opacity: 0;
 }
 
 .snake-segment {
@@ -140,7 +127,7 @@
   width: 100%;
   height: 100%;
   border: var(--rule-width-hairline) solid var(--text);
-  background: var(--text)
+  background: var(--text);
 }
 
 @media (prefers-reduced-motion: reduce) {

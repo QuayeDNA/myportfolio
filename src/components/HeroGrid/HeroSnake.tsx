@@ -36,12 +36,27 @@ export function HeroSnake({ name, headline, portraitUrl }: HeroSnakeProps) {
       // A little breathing room around the text so the grid doesn't
       // butt right up against the letters.
       const padding = 16;
-      setExcludeRect({
-        left: textBox.left - gridBox.left - padding,
-        top: textBox.top - gridBox.top - padding,
-        right: textBox.right - gridBox.left + padding,
-        bottom: textBox.bottom - gridBox.top + padding,
-      });
+      // Rounded to whole pixels, and only committed if it actually
+      // changed meaningfully — ResizeObserver can fire with sub-pixel
+      // jitter between calls even when nothing visually moved, and
+      // every new excludeRect object retriggers SnakeGrid's wall
+      // rebuild (i.e. a full game reset). Rounding + this comparison
+      // stops that from happening on noise alone.
+      const next: ExcludeRect = {
+        left: Math.round(textBox.left - gridBox.left - padding),
+        top: Math.round(textBox.top - gridBox.top - padding),
+        right: Math.round(textBox.right - gridBox.left + padding),
+        bottom: Math.round(textBox.bottom - gridBox.top + padding),
+      };
+      setExcludeRect((prev) =>
+        prev &&
+        prev.left === next.left &&
+        prev.top === next.top &&
+        prev.right === next.right &&
+        prev.bottom === next.bottom
+          ? prev
+          : next
+      );
     }
 
     measure();
