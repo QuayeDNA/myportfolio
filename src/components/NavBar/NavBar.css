@@ -1,161 +1,61 @@
-/* ---- Floating bottom rail — one design for every breakpoint ---- */
-.csh-rail {
-  position: fixed;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: calc(100% - 24px);
-  max-width: 30rem;
-  z-index: 100;
+/* ============================================================
+   NavBar — inline top nav matching PREVIEW.html
+   .nav / .nav-mark / .nav-links / .nav-link live in tokens/nav.css
+   This file only adds the Skills dropdown styles.
+   ============================================================ */
 
-  background: var(--color-surface-elevated);
-  border: 2px solid var(--color-border-strong);
-
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-
-  /* closed state: exactly the height of the row below, nothing more */
-  max-height: 4rem;
-  transition: max-height 420ms cubic-bezier(0.19, 1, 0.22, 1);
+/* ---- Skills dropdown ---- */
+.nav-dropdown {
+  position: relative;
 }
 
-/* open state: the box itself grows taller, anchored at the same bottom
-   edge and same width — it expands out of its own position, not the
-   viewport edge, and never exceeds the rail's footprint horizontally */
-.csh-rail[data-open="true"] {
-  max-height: min(80vh, 40rem);
+.nav-dropdown-trigger {
+  cursor: pointer;
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  padding: 0;
 }
 
-.csh-rail-row {
-  height: 4rem;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 1.25rem;
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 50;
+  min-width: 180px;
+  background: var(--ground);
+  border: var(--rule-width-hairline) solid var(--text);
+  padding: 0;
 }
 
-.csh-rail-panel {
-  padding: 0 1.25rem 1.25rem;
-  overflow-y: auto;
-}
-
-/* ---- Nav grid: rows split into per-row flex containers ---- */
-.csh-nav-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.csh-nav-row {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.csh-overlay-item {
-  opacity: 0;
-  transform: translateY(16px);
-  flex: 1.5 0 0%;
-  min-width: 0;
-  transition:
-    flex 350ms cubic-bezier(0.19, 1, 0.22, 1),
-    opacity 320ms ease,
-    transform 320ms ease;
-}
-.csh-rail[data-open="true"] .csh-overlay-item {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* ---- Per-card color identities (solid, no transparency) ---- */
-.csh-overlay-item[data-card="home"] {
-  --card-bg: var(--color-ground);
-  --card-accent: var(--color-accent);
-}
-.csh-overlay-item[data-card="game-dev"] {
-  --card-bg: #1e2f14;
-  --card-accent: #7ab84d;
-}
-.csh-overlay-item[data-card="graphic-design"] {
-  --card-bg: #2e2414;
-  --card-accent: #d4943a;
-}
-.csh-overlay-item[data-card="software-dev"] {
-  --card-bg: #142230;
-  --card-accent: #5a8dbc;
-}
-
-.csh-nav-card {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  font-family: var(--font-display);
-  font-size: 1.5rem;
+.dropdown-item {
+  display: block;
+  padding: var(--space-xs) var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
   text-transform: uppercase;
-  letter-spacing: 0.02em;
-  height: 8rem;
-  width: 100%;
-  background: var(--card-bg);
-  color: var(--card-text, var(--color-text));
-  transition: background 200ms, color 200ms;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  text-decoration: none;
+  transition: color 200ms ease;
+  border-bottom: var(--rule-width-hairline) solid var(--text);
 }
 
-/* Discipline cards (non-home) have fixed dark bgs → always light text */
-.csh-overlay-item[data-card]:not([data-card="home"]) .csh-nav-card {
-  --card-text: #d6d0c8;
+.dropdown-item:last-child {
+  border-bottom: none;
 }
 
-/* Hover: desktop only — each card uses its own accent */
-@media (hover: hover) {
-  .csh-overlay-item:hover {
-    flex: 2 0 0%;
-  }
-  .csh-nav-row:has(.csh-overlay-item:hover) .csh-overlay-item:not(:hover) {
-    flex: 1 0 0%;
-  }
-  .csh-nav-card:hover {
-    background: var(--card-accent);
-    color: var(--color-ground);
-  }
+.dropdown-item:hover {
+  color: var(--accent);
 }
 
-/* Simulated hover (mobile auto-cycle) — each card uses its own accent */
-.csh-overlay-item--hovered {
-  flex: 2 0 0%;
-}
-.csh-nav-row:has(.csh-overlay-item--hovered) .csh-overlay-item:not(.csh-overlay-item--hovered) {
-  flex: 1 0 0%;
-}
-.csh-overlay-item--hovered .csh-nav-card {
-  background: var(--card-accent);
-  color: var(--color-ground);
-}
-
-/* Active page: solid fill + border — uses card's own accent */
-.csh-nav-card[aria-current="page"] {
-  background: var(--card-accent);
-  color: var(--color-ground);
-  border: 3px solid var(--card-accent);
-}
-
-/* ---- Contact slide animation (desktop only) ---- */
-@media (hover: hover) {
-  .csh-contact-label {
-    overflow: hidden;
-    white-space: nowrap;
-    max-width: 0;
-    transition: max-width 350ms cubic-bezier(0.19, 1, 0.22, 1);
-  }
-  .csh-footer-row:hover .csh-contact-label {
-    max-width: 200px;
-  }
+.dropdown-item[aria-current="page"] {
+  font-weight: 700;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .csh-rail,
-  .csh-overlay-item {
+  .dropdown-item {
     transition: none;
   }
 }
