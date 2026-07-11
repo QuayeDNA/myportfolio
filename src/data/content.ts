@@ -582,6 +582,14 @@ export function getProjects(mode: Mode): Project[] {
   return projects.filter((p) => p.mode === mode).sort((a, b) => a.order - b.order);
 }
 
+export function getAllProjects(): Project[] {
+  return [...projects].sort((a, b) => a.order - b.order);
+}
+
+export function getFeaturedProjects(): Project[] {
+  return projects.filter((p) => p.featured).sort((a, b) => a.order - b.order);
+}
+
 export function getSkills(mode: Mode): Skill[] {
   return skills.filter((s) => s.mode === mode);
 }
