@@ -57,7 +57,9 @@ export function NavBar() {
   const [desktopDropdownOpen, setDesktopDropdownOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSkillsOpen, setMobileSkillsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef<HTMLLIElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   const location = useLocation();
   const isMobile = useIsMobile();
 
@@ -103,6 +105,14 @@ export function NavBar() {
     setDesktopDropdownOpen(false);
   }, [isMobile]);
 
+  // Show nav border after scrolling past the hero
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 0);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   function isActive(path: string): boolean {
     return location.pathname === path;
   }
@@ -113,7 +123,7 @@ export function NavBar() {
   }
 
   return (
-    <nav className="nav">
+    <nav className="nav" ref={navRef} data-scrolled={scrolled || undefined}>
       <div className="nav-header">
         <NavLink to="/" className="nav-mark" onClick={closeMobileMenu}>
           DNA-Studios —

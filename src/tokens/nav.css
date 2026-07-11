@@ -12,7 +12,12 @@
   align-items: center;
   justify-content: space-between;
   padding: var(--space-md);
-  border-bottom: var(--rule-width) solid var(--text);
+  border-bottom: var(--rule-width) solid transparent;
+  transition: border-color 300ms ease;
+}
+
+.nav[data-scrolled] {
+  border-bottom-color: var(--text);
 }
 
 .nav-mark {
