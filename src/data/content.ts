@@ -118,6 +118,7 @@ export const profile: Profile = {
   socialLinks: [
     { platform: "GitHub", url: "https://github.com/QuayeDNA" },
     { platform: "LinkedIn", url: "https://linkedin.com/in/david-quaye-dna" },
+    { platform: "Instagram", url: "https://instagram.com/dna-neat" },
   ],
   email: "quayedavid245@gmail.com",
   location: "Greater Accra, Ghana",
