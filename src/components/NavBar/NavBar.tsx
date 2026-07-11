@@ -150,7 +150,7 @@ export function NavBar() {
             </button>
             {desktopDropdownOpen && (
               <div className="dropdown-menu">
-                {skillItems.map((item) => (
+                {skillItems.map((item, i) => (
                   <NavLink
                     key={item.to}
                     to={item.to}
@@ -159,7 +159,7 @@ export function NavBar() {
                     aria-current={isActive(item.to) ? "page" : undefined}
                     onClick={closeDesktopDropdown}
                   >
-                    {item.label}
+                    {String(navItems.length + 1).padStart(2, "0")}.{i + 1} — {item.label}
                   </NavLink>
                 ))}
               </div>
