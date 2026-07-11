@@ -1,15 +1,57 @@
 /* ============================================================
-   NavBar — inline top nav matching PREVIEW.html
-   .nav / .nav-mark / .nav-links / .nav-link live in tokens/nav.css
-   This file only adds the Skills dropdown styles.
+   NavBar — full-width top nav with sticky scroll behavior.
+   Base .nav / .nav-mark / .nav-links / .nav-link live in
+   tokens/nav.css. This file adds sticky positioning, the desktop
+   Skills popover, and — the actual redesign — a full-screen
+   mobile menu built from the same index+title pattern as the
+   project ledger, with Skills as an inline accordion instead of
+   a floating popover.
+
+   Previous version just re-skinned the desktop list for mobile
+   and reused the desktop popover at small widths, which doesn't
+   make sense as a touch pattern (an absolutely-positioned flyout
+   over a viewport that small has nowhere good to sit). This
+   throws both out for mobile specifically:
+   - the mobile menu is a full-screen "index" page, not a strip
+     under the header — reusing .ledger-row's own index-number +
+     big-title language rather than inventing a new visual style
+   - Skills expands in place (a real accordion) using the CSS
+     grid-template-rows trick (0fr -> 1fr), not a popover — no JS
+     height measurement needed, and it can't float off-screen
+     because it was never floating.
    ============================================================ */
 
-/* ---- Skills dropdown ---- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--ground);
+}
+
+.nav-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.nav-mobile-toggle {
+  display: none;
+}
+
+.icon-swap {
+  display: inline-flex;
+}
+
+/* ---- Desktop Skills popover (unchanged, desktop only) ---- */
 .nav-dropdown {
   position: relative;
 }
 
 .nav-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   cursor: pointer;
   background: none;
   border: none;
@@ -54,8 +96,171 @@
   font-weight: 700;
 }
 
+/* ============================================================
+   Mobile full-screen menu
+   ============================================================ */
+
+.nav-mobile-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--ground);
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-md) 1.5rem var(--space-xl);
+  overflow-y: auto;
+}
+
+.nav-mobile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--space-md);
+  margin-bottom: var(--space-sm);
+  border-bottom: var(--rule-width) solid var(--text);
+}
+
+.nav-mobile-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-mobile-row {
+  border-bottom: var(--rule-width-hairline) solid var(--text);
+}
+
+.nav-mobile-row:last-child {
+  border-bottom: none;
+}
+
+/* index number + big title — this is .ledger-row's own language,
+   reused deliberately so the nav reads as another page in the
+   same ledger, not a separate "menu" component. */
+.nav-mobile-link,
+.nav-mobile-trigger {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: var(--space-md) 0;
+  background: none;
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+.nav-mobile-index {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  opacity: var(--muted-opacity);
+}
+
+.nav-mobile-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.4rem, 7vw, 2rem);
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-align: left;
+  transition: font-weight 200ms ease;
+}
+
+.nav-mobile-link[aria-current="page"] .nav-mobile-title {
+  font-weight: 800;
+}
+
+.nav-mobile-link:active .nav-mobile-title,
+.nav-mobile-trigger:active .nav-mobile-title {
+  color: var(--accent);
+}
+
+.nav-mobile-chevron {
+  display: inline-flex;
+  color: var(--text);
+  opacity: var(--muted-opacity);
+}
+
+/* ---- Skills accordion ----
+   grid-template-rows: 0fr -> 1fr is what makes this animate to a
+   natural content height with zero JS measurement — the inner
+   wrapper just needs overflow:hidden so the fractional row can
+   actually clip it while collapsed. */
+.nav-mobile-subgrid {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-mobile-subgrid[data-expanded="true"] {
+  grid-template-rows: 1fr;
+}
+
+.nav-mobile-subgrid-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.nav-mobile-sublist {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 var(--space-sm) 2.5rem;
+}
+
+.nav-mobile-sublist li + li {
+  margin-top: var(--space-xs);
+}
+
+.nav-mobile-sublink {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  opacity: 0.8;
+  text-decoration: none;
+  padding: var(--space-xs) 0;
+  transition: color 200ms ease, opacity 200ms ease;
+}
+
+.nav-mobile-sublink:hover {
+  color: var(--accent);
+}
+
+.nav-mobile-sublink[aria-current="page"] {
+  font-weight: 700;
+  opacity: 1;
+}
+
+@media (min-width: 641px) {
+  .nav-mobile-toggle,
+  .nav-mobile-overlay {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-header {
+    width: 100%;
+  }
+
+  .nav-mobile-toggle {
+    display: block;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .dropdown-item {
+  .dropdown-item,
+  .nav-mobile-link,
+  .nav-mobile-trigger,
+  .nav-mobile-title,
+  .nav-mobile-sublink,
+  .nav-mobile-subgrid {
     transition: none;
   }
 }

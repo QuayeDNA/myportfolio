@@ -11,7 +11,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-md) 0;
+  padding: var(--space-md);
   border-bottom: var(--rule-width) solid var(--text);
 }
 
@@ -69,11 +69,8 @@
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .nav-links {
-    gap: var(--space-xs);
-  }
-  .nav-links li + li::before {
-    margin-right: var(--space-xs);
+    display: none;
   }
 }

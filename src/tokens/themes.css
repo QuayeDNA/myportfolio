@@ -17,3 +17,16 @@
     --text: #0b0b0a;
   }
 }
+
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    *,
+    *::before,
+    *::after {
+      transition:
+        background-color 300ms ease,
+        color 300ms ease,
+        border-color 300ms ease;
+    }
+  }
+}

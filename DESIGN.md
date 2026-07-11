@@ -97,11 +97,10 @@ One scale, reused by every primitive so nothing invents its own padding:
 --space-xl: clamp(3rem, 8vw, 6rem);
 ```
 
-Content lives in a single `max-width: 900px` column, centered, at every
-breakpoint. That column width is itself a structural decision — don't widen it
-per-page; if something needs more room, that's a sign it doesn't belong in
-this content system (a data table or gallery might legitimately break out of
-it — treat that as a deliberate, rare exception, not a default).
+Content lives in a `max-width: 1440px` column, centered, at every breakpoint.
+The nav bar sits full-width across the viewport (outside the content column)
+with its own thick bottom rule, anchoring the page regardless of scroll
+position. Page content below is constrained to the column width.
 
 ### 2.4 The rule
 

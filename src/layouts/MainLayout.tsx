@@ -7,8 +7,8 @@ interface MainLayoutProps {
 export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   return (
     <div className="min-h-dvh bg-ground text-text">
+      <NavBar />
       <div className="page">
-        <NavBar />
         <main>{children}</main>
       </div>
     </div>

@@ -9,7 +9,7 @@
 :root {
   --font-display: "Archivo", sans-serif; /* variable font — load wght 100..900 */
   --font-mono: "IBM Plex Mono", monospace;
-  --rule-width: 3px;
+  --rule-width: 2px;
   --rule-width-hairline: 1px;
 
   --muted-opacity: 0.6;
@@ -27,7 +27,7 @@
 
 /* ───────── Page wrapper ───────── */
 .page {
-  max-width: 900px;
+  max-width: 1440px;
   margin: 0 auto;
   padding: 0 1.5rem var(--space-xl);
 }
