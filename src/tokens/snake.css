@@ -92,8 +92,21 @@
   transition: opacity 320ms ease;
 }
 
+@keyframes snake-flash {
+  0%   { opacity: 1; }
+  12%  { opacity: 0; }
+  25%  { opacity: 1; }
+  37%  { opacity: 0; }
+  50%  { opacity: 1; }
+  62%  { opacity: 0; }
+  75%  { opacity: 1; }
+  87%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+
 .snake-grid[data-alive="false"] .snake-layer {
-  opacity: 0;
+  animation: snake-flash 0.65s ease forwards;
+  pointer-events: none;
 }
 
 .snake-segment {

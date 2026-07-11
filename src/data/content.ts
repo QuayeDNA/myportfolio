@@ -24,6 +24,7 @@ export interface Profile {
   headline: string;
   bio: RichTextBlock[];
   avatar?: unknown;
+  portraitUrl?: string;
   modePortals: ModePortal[];
   socialLinks: SocialLink[];
   email: string;

@@ -170,42 +170,43 @@ export function SnakeGrid({ excludeRect = null }: SnakeGridProps) {
       const { cols, rows, snake, fruit } = game;
       const wall = wallRef.current;
       const head = snake[0];
-      const tail = snake[snake.length - 1];
 
       const blocked = new Set([...snake.slice(0, -1).map(key), ...wall]);
 
       const path = bfsPath(cols, rows, blocked, head, fruit);
+
+      const SUICIDE_CHANCE = 0.015;
+
       let next: Cell | null = null;
 
-      if (path && path.length > 1) {
+      if (path && path.length > 1 && Math.random() > SUICIDE_CHANCE) {
         next = path[1];
       } else {
-        const safeMoves = DIRS.map(({ dx, dy }) => ({ x: head.x + dx, y: head.y + dy })).filter(
-          (c) =>
-            c.x >= 0 &&
-            c.y >= 0 &&
-            c.x < cols &&
-            c.y < rows &&
-            !blocked.has(key(c)) &&
-            key(c) !== key(tail)
-        );
-        if (safeMoves.length > 0) {
-          next = safeMoves[randomInt(safeMoves.length)];
+        const allMoves = DIRS.map(({ dx, dy }) => ({ x: head.x + dx, y: head.y + dy }));
+        const inBounds = allMoves.filter((c) => c.x >= 0 && c.y >= 0 && c.x < cols && c.y < rows);
+        if (inBounds.length > 0) {
+          next = inBounds[randomInt(inBounds.length)];
         }
       }
 
-      const endLife = () => {
+      const die = () => {
         game.alive = false;
         forceRender((n) => n + 1);
         setTimeout(() => {
           modeIndexRef.current = (modeIndexRef.current + 1) % MODES.length;
           gameRef.current = freshGame(cols, rows, wall);
           forceRender((n) => n + 1);
-        }, 380);
+        }, 700);
       };
 
       if (!next) {
-        endLife();
+        die();
+        return;
+      }
+
+      const bodySet = new Set(snake.slice(0, -1).map(key));
+      if (bodySet.has(key(next)) || wall.has(key(next))) {
+        die();
         return;
       }
 
@@ -217,7 +218,7 @@ export function SnakeGrid({ excludeRect = null }: SnakeGridProps) {
         const occupied = new Set([...newSnake.map(key), ...wall]);
         const spot = randomEmptyCell(cols, rows, occupied);
         if (!spot) {
-          endLife();
+          die();
           return;
         }
         newFruit = spot;
