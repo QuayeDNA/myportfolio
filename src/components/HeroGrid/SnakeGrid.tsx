@@ -170,22 +170,37 @@ export function SnakeGrid({ excludeRect = null }: SnakeGridProps) {
       const { cols, rows, snake, fruit } = game;
       const wall = wallRef.current;
       const head = snake[0];
+      const tail = snake[snake.length - 1];
 
       const blocked = new Set([...snake.slice(0, -1).map(key), ...wall]);
 
       const path = bfsPath(cols, rows, blocked, head, fruit);
 
       const SUICIDE_CHANCE = 0.015;
+      const trySuicide = Math.random() < SUICIDE_CHANCE;
 
       let next: Cell | null = null;
 
-      if (path && path.length > 1 && Math.random() > SUICIDE_CHANCE) {
-        next = path[1];
-      } else {
+      if (trySuicide) {
         const allMoves = DIRS.map(({ dx, dy }) => ({ x: head.x + dx, y: head.y + dy }));
         const inBounds = allMoves.filter((c) => c.x >= 0 && c.y >= 0 && c.x < cols && c.y < rows);
         if (inBounds.length > 0) {
           next = inBounds[randomInt(inBounds.length)];
+        }
+      } else if (path && path.length > 1) {
+        next = path[1];
+      } else {
+        const safeMoves = DIRS.map(({ dx, dy }) => ({ x: head.x + dx, y: head.y + dy })).filter(
+          (c) =>
+            c.x >= 0 &&
+            c.y >= 0 &&
+            c.x < cols &&
+            c.y < rows &&
+            !blocked.has(key(c)) &&
+            key(c) !== key(tail)
+        );
+        if (safeMoves.length > 0) {
+          next = safeMoves[randomInt(safeMoves.length)];
         }
       }
 
