@@ -1,0 +1,138 @@
+/* ============================================================
+   snake.css
+   The self-playing snake hero widget. Grid lines and the fruit
+   stay neutral (var(--text) at low opacity) — the snake is the
+   only thing carrying color, and it cycles through all three
+   mode accents by having the container's data-mode attribute
+   advance each "life." Same nested-mode-accent trick used for the
+   homepage Disciplines grid, just driven by JS instead of markup.
+
+   Grid-line opacity uses plain `opacity`, not color-mix — keeping
+   to the system's "no synthesized shades" rule; --text stays a
+   flat value, only its opacity changes.
+   ============================================================ */
+
+.hero-snake-wrapper {
+  position: relative;
+  height: 90dvh;
+  width: 100%;
+}
+
+.hero-snake-grid-slot {
+  position: absolute;
+  inset: 0;
+}
+
+/* Overlaid on top of the grid, bottom-left. The grid never
+   renders behind this box's real footprint — HeroSnake measures
+   it and feeds that rectangle to SnakeGrid as a wall/clip region,
+   so this can stay a plain transparent box; there's no card, no
+   background needed to hide anything behind it. */
+.hero-snake-text {
+  position: absolute;
+  left: 0;
+  bottom: var(--space-sm);
+  max-width: min(90vw, 640px);
+  z-index: 2;
+}
+
+.hero-snake-name {
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  font-size: clamp(2.5rem, 8vw, 5.5rem);
+  text-transform: uppercase;
+  color: var(--text);
+  margin: 0;
+  transition: font-weight 250ms ease;
+}
+
+.hero-snake-name:hover {
+  font-weight: 800;
+}
+
+.hero-snake-headline {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin: 0.5rem 0 0;
+  color: var(--text);
+  opacity: var(--muted-opacity);
+  transition: color 200ms ease;
+}
+
+.hero-snake-headline:hover {
+  color: var(--accent);
+}
+
+.snake-grid {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transition: clip-path 200ms ease;
+}
+
+.snake-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(to right, var(--text) 0 1px, transparent 1px var(--cell-size)),
+    repeating-linear-gradient(to bottom, var(--text) 0 1px, transparent 1px var(--cell-size));
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.snake-layer {
+  position: absolute;
+  inset: 0;
+  transition: opacity 320ms ease;
+}
+
+.snake-grid[data-alive="false"] .snake-layer {
+  opacity: 0;
+}
+
+.snake-segment {
+  position: absolute;
+  width: var(--cell-size);
+  height: var(--cell-size);
+  background: var(--accent);
+  transform: translate(var(--seg-x), var(--seg-y));
+}
+
+.snake-segment--head {
+  opacity: 1;
+}
+
+.snake-segment--body {
+  opacity: 0.7;
+}
+
+.snake-fruit {
+  position: absolute;
+  width: var(--cell-size);
+  height: var(--cell-size);
+  transform: translate(var(--fruit-x), var(--fruit-y));
+  box-sizing: border-box;
+  padding: 2px;
+}
+
+.snake-fruit::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: var(--rule-width-hairline) solid var(--text);
+  background: var(--text)
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snake-layer,
+  .snake-grid {
+    transition: none;
+  }
+}

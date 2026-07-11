@@ -1,0 +1,137 @@
+/* ============================================================
+   profile.css
+   Homepage-specific additions. Nothing here breaks the system's
+   rules — no icons, no gradients, no cards, no new colors beyond
+   the mode accent that already exists. Two techniques do all the
+   work: type at a much bigger scale used as a structural/graphic
+   element, and nesting a data-mode attribute per element to pull
+   a different accent from the existing cascade layer.
+   ============================================================ */
+
+/* ---- Section watermark numeral ----
+   A big, very light-weight ghost number behind a section label.
+   Same "numbers as structure" idea the ledger index already
+   uses, just pushed to poster scale. Pure type, z-indexed behind
+   the real content, no image involved. */
+.section-mark {
+  position: relative;
+}
+
+.section-mark::before {
+  content: attr(data-mark);
+  position: absolute;
+  top: -0.5em;
+  right: 0;
+  font-family: var(--font-display);
+  font-weight: 100;
+  font-size: clamp(4rem, 14vw, 9rem);
+  line-height: 1;
+  color: var(--text);
+  opacity: 0.06;
+  pointer-events: none;
+  user-select: none;
+  z-index: -1;
+}
+
+/* ---- Disciplines grid ----
+   Three columns instead of stacked full-width rows — the one
+   place the site's three mode colors can sit next to each other.
+   Each .discipline-cell should be wrapped with its own
+   data-mode="game-dev" / "graphic-design" / "software-dev"
+   attribute in the markup; --accent for that cell then comes
+   from modes.css's existing cascade layer automatically — no new
+   token, no JS color lookup. */
+.discipline-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: var(--rule-width) solid var(--text);
+}
+
+.discipline-cell {
+  padding: var(--space-lg) var(--space-md) var(--space-lg) 0;
+  border-bottom: var(--rule-width-hairline) solid var(--text);
+  border-right: var(--rule-width-hairline) solid var(--text);
+}
+
+.discipline-cell:last-child {
+  border-right: none;
+}
+
+.discipline-index {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  opacity: var(--muted-opacity);
+  margin-bottom: var(--space-sm);
+}
+
+.discipline-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.4rem;
+  color: var(--text);
+  transition: font-weight 250ms ease, color 200ms ease;
+}
+
+.discipline-cell:hover .discipline-title {
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.discipline-tagline {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  opacity: var(--muted-opacity);
+}
+
+@media (max-width: 720px) {
+  .discipline-grid {
+    grid-template-columns: 1fr;
+  }
+  .discipline-cell {
+    border-right: none;
+    padding-right: 0;
+  }
+}
+
+/* ---- Hero portrait (optional) ----
+   Duotone via mix-blend-mode: color, so a photo or the Godot
+   self-portrait sprite stays strictly ground+accent — it never
+   introduces a third color into the page. Omit the element
+   entirely if there's no image; don't render a broken/empty box. */
+.hero-portrait {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  max-width: 220px;
+  background: var(--ground);
+}
+
+.hero-portrait-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.1);
+}
+
+.hero-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  mix-blend-mode: color;
+  opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .discipline-title {
+    transition: none;
+  }
+}

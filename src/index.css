@@ -10,10 +10,13 @@
 @import "./tokens/forms.css";
 @import "./tokens/nav.css";
 @import "./tokens/states.css";
+@import "./tokens/profile.css";
+@import "./tokens/snake.css";
 
 @source "./components";
 @source "./contexts";
 @source "../.ladle";
+@source "../ComingSoonHero";
 
 @theme {
   --font-display: "Archivo", sans-serif;

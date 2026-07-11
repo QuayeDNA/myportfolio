@@ -108,7 +108,7 @@ function block(text: string): RichTextBlock[] {
 export const profile: Profile = {
   _id: "profile-1",
   name: "David Quaye",
-  headline: "Full-Stack Developer & UI/UX Designer",
+  headline: "Full-Stack Developer / Game Developer & Graphic Designer",
   bio: block("Building web applications, brand identities, and interactive experiences from Accra, Ghana. Three years of full-stack development across React, Angular, and Node.js — with a side practice in UI/UX design and game prototyping."),
   modePortals: [
     { mode: "software-dev", portalTitle: "Software Dev", portalTagline: "I build software that ships. Full-stack applications, clean APIs, and interfaces people actually enjoy using." },
@@ -118,7 +118,7 @@ export const profile: Profile = {
   socialLinks: [
     { platform: "GitHub", url: "https://github.com/QuayeDNA" },
     { platform: "LinkedIn", url: "https://linkedin.com/in/david-quaye-dna" },
-    { platform: "Instagram", url: "https://instagram.com/dna-neat" },
+    { platform: "Instagram", url: "https://instagram.com/dna-nheat" },
   ],
   email: "quayedavid245@gmail.com",
   location: "Greater Accra, Ghana",
