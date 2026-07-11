@@ -148,22 +148,30 @@ export function NavBar() {
                 <ChevronDown size={14} strokeWidth={2.5} />
               </motion.span>
             </button>
-            {desktopDropdownOpen && (
-              <div className="dropdown-menu">
-                {skillItems.map((item, i) => (
-                  <NavLink
-                    key={item.to}
-                    to={item.to}
-                    end
-                    className="dropdown-item"
-                    aria-current={isActive(item.to) ? "page" : undefined}
-                    onClick={closeDesktopDropdown}
-                  >
-                    {String(navItems.length + 1).padStart(2, "0")}.{i + 1} — {item.label}
-                  </NavLink>
-                ))}
-              </div>
-            )}
+            <AnimatePresence>
+              {desktopDropdownOpen && (
+                <motion.div
+                  className="dropdown-menu"
+                  initial={{ opacity: 0, y: -4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.2, ease: "easeOut" }}
+                >
+                  {skillItems.map((item, i) => (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      end
+                      className="dropdown-item"
+                      aria-current={isActive(item.to) ? "page" : undefined}
+                      onClick={closeDesktopDropdown}
+                    >
+                      {String(navItems.length + 1).padStart(2, "0")}.{i + 1} — {item.label}
+                    </NavLink>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </li>
           <li>
             <button
