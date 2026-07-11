@@ -1,0 +1,81 @@
+/* ============================================================
+   buttons.css
+   Two variants only, on purpose:
+   - .btn        ghost/text button — the default everywhere
+   - .btn-primary inverted block — reserved for ONE primary
+                  action per screen. Having a second variant at
+                  all is already a concession; a third would
+                  start eroding the "one interaction language"
+                  rule, so don't add one without a real reason.
+   ============================================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  border-bottom: var(--rule-width) solid var(--text);
+  padding: var(--space-xs) 0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text);
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+.btn:hover {
+  color: var(--accent);
+}
+
+.btn:disabled {
+  opacity: var(--disabled-opacity);
+  cursor: not-allowed;
+  color: var(--text);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: var(--focus-offset);
+}
+
+/* Reserved for the single most important action on a screen —
+   "Submit," "Send message," a form's one commit action. Inverted
+   fill is the only place background color is used as a signal
+   anywhere in this system; that scarcity is what makes it read
+   as important. */
+.btn-primary {
+  background: var(--text);
+  color: var(--ground);
+  border: none;
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background 200ms ease, color 200ms ease;
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+  color: var(--ground);
+}
+
+.btn-primary:disabled {
+  opacity: var(--disabled-opacity);
+  cursor: not-allowed;
+}
+
+.btn-primary:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: var(--focus-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn-primary {
+    transition: none;
+  }
+}

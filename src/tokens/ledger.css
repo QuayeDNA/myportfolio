@@ -1,0 +1,75 @@
+/* ============================================================
+   ledger.css
+   No cards. No borders-as-decoration, no icons, no gradients.
+   The rule between rows and the type itself are the entire
+   structure. The only interaction is a font-weight shift on
+   hover — animatable because Archivo is loaded as a variable
+   font across its full 100–900 axis, so the browser can
+   interpolate weight the same way it interpolates color.
+   ============================================================ */
+
+.ledger {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--ground);
+  color: var(--text);
+}
+
+.ledger-row {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 4vw, 3rem) 0;
+  border-bottom: var(--rule-width) solid var(--text);
+  cursor: pointer;
+}
+
+.ledger-row:last-child {
+  border-bottom: none;
+}
+
+.ledger-index {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: var(--text);
+  transition: color 200ms ease;
+}
+
+.ledger-row:hover .ledger-index {
+  color: var(--accent);
+}
+
+.ledger-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 5vw, 3.2rem);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin: 0;
+  color: var(--text);
+  transition: font-weight 250ms ease;
+}
+
+.ledger-row:hover .ledger-title {
+  font-weight: 800;
+}
+
+.ledger-meta {
+  grid-column: 2;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  opacity: 0.55;
+  margin-top: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ledger-index,
+  .ledger-title {
+    transition: none;
+  }
+}

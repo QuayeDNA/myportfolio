@@ -1,7 +1,6 @@
 import { usePageMeta } from "../lib/usePageMeta";
 import { PageReveal } from "../components/ui/PageReveal";
-import { Heading, Text, Input, Textarea, Button, Divider } from "../components/ui";
-import { Mail, MapPin } from "lucide-react";
+import { Heading, Text, Input, Textarea, Button } from "../components/ui";
 
 export function ContactPage() {
   usePageMeta("Contact");
@@ -44,27 +43,25 @@ export function ContactPage() {
             required
           />
           <div className="flex items-center justify-between flex-wrap gap-4">
-            <Button type="submit" variant="solid" size="lg">
+            <Button type="submit" variant="primary">
               Send message
             </Button>
-            <div className="flex items-center gap-4 text-text-muted">
-              <span className="flex items-center gap-1.5 text-sm">
-                <Mail size={14} />
+            <div className="flex items-center gap-4 text-text opacity-60">
+              <span className="flex items-center gap-1.5 text-sm font-mono">
                 dave@example.com
               </span>
-              <span className="flex items-center gap-1.5 text-sm">
-                <MapPin size={14} />
+              <span className="flex items-center gap-1.5 text-sm font-mono">
                 Ghana
               </span>
             </div>
           </div>
         </form>
 
-        <Divider weight="sm" className="my-16" />
+        <div className="border-t-[3px] border-text my-16" />
 
         <footer className="text-center">
           <Text size="sm" muted>
-            Or find me on social media — links coming soon.
+            Or find me on social media &mdash; links coming soon.
           </Text>
         </footer>
       </div>

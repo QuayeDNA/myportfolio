@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-mode="software-dev">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Typographic Ledger — Full System Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+
+  :root {
+    --font-display: "Archivo", sans-serif;
+    --font-mono: "IBM Plex Mono", monospace;
+    --rule-width: 3px;
+    --rule-width-hairline: 1px;
+    --muted-opacity: 0.6;
+    --disabled-opacity: 0.35;
+    --focus-offset: 4px;
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: clamp(1.5rem, 4vw, 3rem);
+    --space-xl: clamp(3rem, 8vw, 6rem);
+  }
+
+  @layer theme, mode;
+  @layer theme {
+    :root, [data-theme="dark"] { --ground: #0b0b0a; --text: #f0efe9; }
+    [data-theme="light"] { --ground: #f0efe9; --text: #0b0b0a; }
+  }
+  @layer mode {
+    [data-mode="game-dev"] { --accent: #4f9c66; }
+    [data-mode="graphic-design"] { --accent: #cf8a44; }
+    [data-mode="software-dev"] { --accent: #5a8dbc; }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: var(--font-mono);
+  }
+  .page { max-width: 900px; margin: 0 auto; padding: 0 1.5rem var(--space-xl); }
+  section { margin-top: var(--space-xl); }
+  .section-label {
+    font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase;
+    letter-spacing: 0.1em; opacity: var(--muted-opacity); margin-bottom: var(--space-sm);
+  }
+
+  /* nav */
+  .nav { display:flex; align-items:center; justify-content:space-between; padding: var(--space-md) 0; border-bottom: var(--rule-width) solid var(--text); }
+  .nav-mark { font-family: var(--font-display); font-weight:800; font-size:1.1rem; color:var(--text); text-decoration:none; }
+  .nav-links { display:flex; align-items:baseline; gap: var(--space-sm); list-style:none; margin:0; padding:0; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em; }
+  .nav-links li + li::before { content:"/"; margin-right: var(--space-sm); opacity: var(--muted-opacity); }
+  .nav-link { color:var(--text); text-decoration:none; font-weight:400; transition: font-weight 200ms ease, color 200ms ease; }
+  .nav-link:hover { color: var(--accent); }
+  .nav-link[aria-current="page"] { font-weight:700; }
+
+  /* ledger */
+  .ledger-row { display:grid; grid-template-columns: 3.5rem 1fr; align-items:baseline; gap:1.5rem; padding: var(--space-lg) 0; border-bottom: var(--rule-width) solid var(--text); cursor:pointer; }
+  .ledger-row:last-child { border-bottom:none; }
+  .ledger-index { font-size:0.85rem; letter-spacing:0.1em; transition: color 200ms ease; }
+  .ledger-row:hover .ledger-index { color: var(--accent); }
+  .ledger-title { font-family: var(--font-display); font-weight:400; font-size: clamp(1.6rem, 5vw, 3.2rem); letter-spacing:-0.02em; line-height:1; margin:0; transition: font-weight 250ms ease; }
+  .ledger-row:hover .ledger-title { font-weight:800; }
+  .ledger-meta { grid-column:2; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; opacity:var(--muted-opacity); margin-top:0.5rem; }
+
+  /* buttons */
+  .btn { display:inline-flex; background:none; border:none; border-bottom: var(--rule-width) solid var(--text); padding: var(--space-xs) 0; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--text); cursor:pointer; transition: color 200ms ease; margin-right: var(--space-md); }
+  .btn:hover { color: var(--accent); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: var(--focus-offset); }
+  .btn-primary { background: var(--text); color: var(--ground); border:none; padding: var(--space-sm) var(--space-md); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.1em; cursor:pointer; transition: background 200ms ease, color 200ms ease; }
+  .btn-primary:hover { background: var(--accent); }
+  .btn-primary:focus-visible { outline: 2px solid var(--text); outline-offset: var(--focus-offset); }
+
+  /* forms */
+  .field { display:flex; flex-direction:column; gap: var(--space-xs); margin-bottom: var(--space-md); max-width: 420px; }
+  .field-label { font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; opacity: var(--muted-opacity); }
+  .field-input { font-family: var(--font-display); font-size:1.1rem; background:none; border:none; border-bottom: var(--rule-width-hairline) solid var(--text); padding: var(--space-xs) 0; color:var(--text); transition: border-color 200ms ease; width:100%; }
+  .field-input:focus { outline:none; border-bottom: var(--rule-width) solid var(--accent); }
+  .field-input::placeholder { color:var(--text); opacity: var(--muted-opacity); }
+
+  /* tags */
+  .tag { font-size:0.7rem; text-transform:uppercase; letter-spacing:0.05em; opacity: var(--muted-opacity); margin-right: var(--space-sm); }
+  .tag::before { content:"[ "; }
+  .tag::after { content:" ]"; }
+
+  /* alert */
+  .alert { border-top: var(--rule-width) solid var(--text); border-bottom: var(--rule-width) solid var(--text); padding: var(--space-sm) 0; display:flex; gap: var(--space-sm); align-items:baseline; }
+  .alert-label { font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color: var(--accent); flex-shrink:0; }
+  .alert-message { font-family: var(--font-display); font-size:0.95rem; }
+
+  /* loading */
+  .loading { font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em; opacity: var(--muted-opacity); animation: pulse 1400ms ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: var(--muted-opacity); } 50% { opacity: 1; } }
+
+  /* empty state */
+  .empty-title { font-family: var(--font-display); font-weight:300; font-size: clamp(1.4rem, 4vw, 2.2rem); margin:0 0 var(--space-xs); }
+  .empty-body { font-size:0.85rem; opacity: var(--muted-opacity); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-link, .ledger-index, .ledger-title, .btn, .btn-primary, .field-input, .loading { transition:none; animation:none; }
+  }
+
+</style>
+</head>
+<body>
+<div class="page">
+
+  <nav class="nav">
+    <a href="#" class="nav-mark">Dave —</a>
+    <ul class="nav-links">
+      <li><a href="#" class="nav-link" aria-current="page">Work</a></li>
+      <li><a href="#" class="nav-link">About</a></li>
+      <li><a href="#" class="nav-link">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section>
+    <div class="section-label">Selected work</div>
+    <div class="ledger-row">
+      <div class="ledger-index">01</div>
+      <div>
+        <h3 class="ledger-title">Street Scene Portfolio</h3>
+        <div class="ledger-meta">Godot 4 — Aseprite — Web export</div>
+      </div>
+    </div>
+    <div class="ledger-row">
+      <div class="ledger-index">02</div>
+      <div>
+        <h3 class="ledger-title">MoMo Bridge</h3>
+        <div class="ledger-meta">Kotlin — Android — Webhook</div>
+        <div style="margin-top: 0.75rem;">
+          <span class="tag">Fintech</span><span class="tag">Ghana</span><span class="tag">SMS parsing</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Buttons</div>
+    <button class="btn">View project</button>
+    <button class="btn-primary">Send message</button>
+  </section>
+
+  <section>
+    <div class="section-label">Form</div>
+    <div class="field">
+      <label class="field-label" for="email">Email</label>
+      <input class="field-input" id="email" type="email" placeholder="you@studio.com" />
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Alert</div>
+    <div class="alert">
+      <span class="alert-label">Sent</span>
+      <span class="alert-message">Your message reached the inbox.</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Loading / empty</div>
+    <div class="loading">Loading…</div>
+    <div style="margin-top: var(--space-lg);">
+      <div class="empty-title">Nothing here yet.</div>
+      <div class="empty-body">Check back once the next project ships.</div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

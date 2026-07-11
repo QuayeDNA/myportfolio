@@ -1,5 +1,4 @@
 import React from "react";
-import { Code, Briefcase, Award, Cloud, Users } from "lucide-react";
 
 // Type definitions for resume data
 export interface ContactInfo {
@@ -75,7 +74,7 @@ export const resumeData: ResumeData = {
   skills: [
     {
       title: "Frontend Technologies",
-      icon: React.createElement(Code, { size: 18, className: "mr-2" }),
+      icon: React.createElement("span", { className: "mr-2 font-mono text-xs" }, "[ FE ]"),
       skills: [
         "React.js, Angular, Vue.js",
         "TypeScript, JavaScript (ES6+)",
@@ -86,7 +85,7 @@ export const resumeData: ResumeData = {
     },
     {
       title: "Backend & Databases",
-      icon: React.createElement(Briefcase, { size: 18, className: "mr-2" }),
+      icon: React.createElement("span", { className: "mr-2 font-mono text-xs" }, "[ BE ]"),
       skills: [
         "Node.js, Express.js",
         "RESTful APIs, GraphQL",
@@ -97,7 +96,7 @@ export const resumeData: ResumeData = {
     },
     {
       title: "UI/UX & Design Tools",
-      icon: React.createElement(Award, { size: 18, className: "mr-2" }),
+      icon: React.createElement("span", { className: "mr-2 font-mono text-xs" }, "[ UX ]"),
       skills: [
         "Figma, Adobe XD, Sketch",
         "Adobe Photoshop, Illustrator",
@@ -108,7 +107,7 @@ export const resumeData: ResumeData = {
     },
     {
       title: "Development Tools & Frameworks",
-      icon: React.createElement(Cloud, { size: 18, className: "mr-2" }),
+      icon: React.createElement("span", { className: "mr-2 font-mono text-xs" }, "[ DV ]"),
       skills: [
         "Vite, Webpack, Tailwind CSS",
         "Git, GitHub, GitLab",
@@ -119,7 +118,7 @@ export const resumeData: ResumeData = {
     },
     {
       title: "Cloud & Content Management",
-      icon: React.createElement(Users, { size: 18, className: "mr-2" }),
+      icon: React.createElement("span", { className: "mr-2 font-mono text-xs" }, "[ CC ]"),
       skills: [
         "AWS (Certified Cloud Practitioner)",
         "Vercel, Netlify Deployment, Render",

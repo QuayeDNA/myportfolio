@@ -1,0 +1,98 @@
+/* ============================================================
+   states.css
+   Tags, alerts, loading, and empty states. None of these get a
+   new visual language — they reuse the rule + mono-label
+   vocabulary already established rather than introducing a
+   spinner, a floating toast card, or a pill/chip shape.
+   ============================================================ */
+
+/* ---- Tags ----
+   Bracket-style, not a chip/pill. No border, no background —
+   the brackets themselves are the boundary. */
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  opacity: var(--muted-opacity);
+}
+
+.tag::before { content: "[ "; }
+.tag::after { content: " ]"; }
+
+/* ---- Inline alert / banner ----
+   A ledger row wearing a message instead of a project — same
+   thick-rule device, not a floating toast with a shadow. */
+.alert {
+  border-top: var(--rule-width) solid var(--text);
+  border-bottom: var(--rule-width) solid var(--text);
+  padding: var(--space-sm) 0;
+  display: flex;
+  gap: var(--space-sm);
+  align-items: baseline;
+}
+
+.alert-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.alert-message {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+/* ---- Loading state ----
+   Text, not a spinner icon — an icon would be the first piece of
+   non-typographic decoration in the whole system. A slow opacity
+   pulse on the label itself is enough motion to read as "in
+   progress" without it. */
+.loading {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  opacity: var(--muted-opacity);
+  animation: loading-pulse 1400ms ease-in-out infinite;
+}
+
+@keyframes loading-pulse {
+  0%, 100% { opacity: var(--muted-opacity); }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading {
+    animation: none;
+  }
+}
+
+/* ---- Empty state ----
+   Large display type making a direct statement, left-aligned
+   like everything else — not centered in a padded box with a
+   muted illustration. The empty state is copy, not a graphic. */
+.empty-state {
+  padding: var(--space-xl) 0;
+}
+
+.empty-state-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(1.4rem, 4vw, 2.2rem);
+  color: var(--text);
+  margin: 0 0 var(--space-xs);
+}
+
+.empty-state-body {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text);
+  opacity: var(--muted-opacity);
+}

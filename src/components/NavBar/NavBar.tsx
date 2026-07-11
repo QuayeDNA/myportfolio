@@ -51,56 +51,54 @@ export function NavBar() {
         DNA-Studios —
       </NavLink>
 
-      <div className="flex items-center gap-4">
-        <ul className="nav-links">
-          {navItems.map((item) => (
-            <li key={item.to}>
-              <NavLink
-                to={item.to}
-                end
-                className="nav-link"
-                aria-current={isActive(item.to) ? "page" : undefined}
-              >
-                {item.label}
-              </NavLink>
-            </li>
-          ))}
-          <li className="nav-dropdown" ref={dropdownRef}>
-            <button
-              className="nav-link nav-dropdown-trigger"
-              onClick={() => setDropdownOpen((v) => !v)}
-              aria-expanded={dropdownOpen}
-            >
-              Skills {dropdownOpen ? "▲" : "▼"}
-            </button>
-            {dropdownOpen && (
-              <div className="dropdown-menu">
-                {skillItems.map((item) => (
-                  <NavLink
-                    key={item.to}
-                    to={item.to}
-                    end
-                    className="dropdown-item"
-                    aria-current={isActive(item.to) ? "page" : undefined}
-                    onClick={closeDropdown}
-                  >
-                    {item.label}
-                  </NavLink>
-                ))}
-              </div>
-            )}
-          </li>
-          <li>
-            <button
+      <ul className="nav-links">
+        {navItems.map((item) => (
+          <li key={item.to}>
+            <NavLink
+              to={item.to}
+              end
               className="nav-link"
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              aria-label="Toggle theme"
+              aria-current={isActive(item.to) ? "page" : undefined}
             >
-              {theme === "dark" ? "light" : "dark"}
-            </button>
+              {item.label}
+            </NavLink>
           </li>
-        </ul>
-      </div>
+        ))}
+        <li className="nav-dropdown" ref={dropdownRef}>
+          <button
+            className="nav-link nav-dropdown-trigger"
+            onClick={() => setDropdownOpen((v) => !v)}
+            aria-expanded={dropdownOpen}
+          >
+            Skills {dropdownOpen ? "▲" : "▼"}
+          </button>
+          {dropdownOpen && (
+            <div className="dropdown-menu">
+              {skillItems.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end
+                  className="dropdown-item"
+                  aria-current={isActive(item.to) ? "page" : undefined}
+                  onClick={closeDropdown}
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+            </div>
+          )}
+        </li>
+        <li>
+          <button
+            className="nav-link"
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            aria-label="Toggle theme"
+          >
+            {theme === "dark" ? "dark" : "light"}
+          </button>
+        </li>
+      </ul>
     </nav>
   );
 }

@@ -1,63 +1,29 @@
 @import "tailwindcss";
 
-/* Explicit layer order — declared once, up front. This is what
-   actually decides that `mode` beats `theme` when both set the
-   same variable (e.g. --border-strong), permanently and
-   regardless of the order the @imports below happen to be
-   written in. Previously this was implicit and depended on
-   import order, which is fragile. */
 @layer theme, mode;
 
 @import "./tokens/base.css";
 @import "./tokens/themes.css";
 @import "./tokens/modes.css";
-@import "./tokens/textures.css";
-@import "./tokens/scrollbar.css";
+@import "./tokens/ledger.css";
+@import "./tokens/buttons.css";
+@import "./tokens/forms.css";
+@import "./tokens/nav.css";
+@import "./tokens/states.css";
 
 @source "./components";
 @source "./contexts";
 @source "../.ladle";
-@source "../ComingSoonHero";
 
 @theme {
-  /* Static tokens: no raw/alias split needed, nothing switches
-     these, so they're defined directly instead of through a
-     same-named var() (which would be self-referential/invalid). */
-  --font-sans: "Barlow", sans-serif;
+  --font-display: "Archivo", sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
-  --font-display: "Teko", sans-serif;
 
-  /* Was --spacing-grid, which Tailwind doesn't recognize as the
-     base spacing unit — only the exact name --spacing hooks into
-     the numeric scale (p-1, gap-4, etc). Renamed so p-* gap-*
-     actually resolve off a 4px grid instead of falling back to
-     Tailwind's own default. */
-  --spacing: var(--space-unit);
-
-  --radius-none: var(--radius-none);
-  --radius-sm: var(--radius-sm);
-  --radius-md: var(--radius-md);
-
-  /* Newly exposed so the stroke scale is reachable as real
-     Tailwind utilities (border-hairline, border-brutal) instead
-     of only via arbitrary values. */
-  --border-width-hairline: var(--stroke-sm);
-  --border-width-default: var(--stroke-md);
-  --border-width-brutal: var(--stroke-lg);
-
-  /* Color aliases: raw tokens are named without the "color-"
-     prefix in themes.css/modes.css specifically so this doesn't
-     become --color-ground: var(--color-ground) — a self-reference
-     that resolves to nothing at computed-value time. */
   --color-ground: var(--ground);
-  --color-surface: var(--surface);
-  --color-surface-elevated: var(--surface-elevated);
   --color-text: var(--text);
-  --color-text-muted: var(--text-muted);
-  --color-border: var(--border);
-  --color-border-strong: var(--border-strong);
   --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-glow: var(--accent-glow);
+}
+
+body {
+  background: var(--ground);
 }

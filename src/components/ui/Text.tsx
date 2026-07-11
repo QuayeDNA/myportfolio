@@ -19,21 +19,13 @@ export function Text({
 }: TextProps) {
   return (
     <Tag
-      data-size={size}
-      data-muted={muted || undefined}
-      data-mono={mono || undefined}
       className={cn(
-        "font-sans leading-relaxed",
         "text-text",
-
-        "data-[muted]:text-text-muted",
-
-        "data-[mono]:font-mono",
-
-        "data-[size=sm]:text-sm",
-        "data-[size=md]:text-base",
-        "data-[size=lg]:text-lg",
-
+        mono && "font-mono",
+        muted && "opacity-60",
+        size === "sm" && "text-sm",
+        size === "md" && "text-base",
+        size === "lg" && "text-lg",
         className,
       )}
     >

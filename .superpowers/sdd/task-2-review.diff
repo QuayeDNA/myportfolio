@@ -1,0 +1,33 @@
+diff --git a/src/data/content.ts b/src/data/content.ts
+index f460abc..9d0ba83 100644
+--- a/src/data/content.ts
++++ b/src/data/content.ts
+@@ -575,20 +575,28 @@ export function getEducation(mode: Mode): Education[] {
+ }
+ 
+ export function getExperience(mode: Mode): Experience[] {
+   return experience.filter((e) => e.mode === mode).sort((a, b) => a.order - b.order);
+ }
+ 
+ export function getProjects(mode: Mode): Project[] {
+   return projects.filter((p) => p.mode === mode).sort((a, b) => a.order - b.order);
+ }
+ 
++export function getAllProjects(): Project[] {
++  return [...projects].sort((a, b) => a.order - b.order);
++}
++
++export function getFeaturedProjects(): Project[] {
++  return projects.filter((p) => p.featured).sort((a, b) => a.order - b.order);
++}
++
+ export function getSkills(mode: Mode): Skill[] {
+   return skills.filter((s) => s.mode === mode);
+ }
+ 
+ export function getBlogPosts(mode: Mode): BlogPost[] {
+   return blogPosts.filter((b) => b.mode === mode);
+ }
+ 
+ export function getProjectBySlug(slug: string): Project | undefined {
+   return projects.find((p) => p.slug.current === slug);

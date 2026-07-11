@@ -1,0 +1,79 @@
+/* ============================================================
+   nav.css
+   No pills, no active-tab underline animation, no icons. Current
+   page is shown by weight — same device as the ledger row hover —
+   and nothing else. Links are separated by a literal "/" in mono,
+   which doubles as wayfinding (breadcrumb-like) without adding a
+   visual component for it.
+   ============================================================ */
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) 0;
+  border-bottom: var(--rule-width) solid var(--text);
+}
+
+.nav-mark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.nav-links li + li::before {
+  content: "/";
+  margin-right: var(--space-sm);
+  opacity: var(--muted-opacity);
+}
+
+.nav-link {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 400;
+  transition: font-weight 200ms ease, color 200ms ease;
+}
+
+.nav-link:hover {
+  color: var(--accent);
+}
+
+/* Current page — weight only, no pill/underline/background. */
+.nav-link[aria-current="page"] {
+  font-weight: 700;
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: var(--focus-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link {
+    transition: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .nav-links {
+    gap: var(--space-xs);
+  }
+  .nav-links li + li::before {
+    margin-right: var(--space-xs);
+  }
+}

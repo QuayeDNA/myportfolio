@@ -7,7 +7,7 @@ import {
   getProjects,
   getSkills,
 } from "../data/content";
-import { Heading, Text, Badge, Divider, Stack, Card } from "../components/ui";
+import { Heading, Text } from "../components/ui";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -46,7 +46,7 @@ export function DisciplinePortfolio({ mode }: DisciplinePortfolioProps) {
   return (
     <div className="max-w-4xl mx-auto px-4 pt-8 pb-20">
       <header className="mb-12">
-        <Badge variant="accent">{modeLabels[mode]}</Badge>
+        <span className="tag">{modeLabels[mode]}</span>
         {portal && (
           <>
             <Heading level={1} className="font-display text-5xl mt-2 mb-2">
@@ -61,86 +61,86 @@ export function DisciplinePortfolio({ mode }: DisciplinePortfolioProps) {
 
       <Section title="Learn">
         {education.length > 0 ? (
-          <Stack gap="sm">
+          <div className="flex flex-col gap-3">
             {education.map((item) => (
-              <Card key={item._id} variant="bordered" pad="md">
+              <div key={item._id} className="border-t-[3px] border-text pt-4 pb-4">
                 <Heading level={3} className="font-display text-xl">
-                  {item.degree} — {item.institution}
+                  {item.degree} &mdash; {item.institution}
                 </Heading>
                 <Text size="sm" muted>
-                  {item.field} &middot; {item.startDate} – {item.endDate || "Present"}
+                  {item.field} &middot; {item.startDate} &ndash; {item.endDate || "Present"}
                 </Text>
                 {item.highlights?.length > 0 && (
-                  <ul className="list-disc list-inside mt-2 text-sm text-text-muted space-y-1">
+                  <ul className="list-disc list-inside mt-2 text-sm text-text opacity-60 space-y-1">
                     {item.highlights.map((h, i) => <li key={i}>{h}</li>)}
                   </ul>
                 )}
-              </Card>
+              </div>
             ))}
-          </Stack>
+          </div>
         ) : (
           <Text muted>No education entries yet.</Text>
         )}
       </Section>
 
-      <Divider weight="sm" />
+      <div className="border-t-[3px] border-text my-8" />
 
       <Section title="Work">
         {experience.length > 0 ? (
-          <Stack gap="sm">
+          <div className="flex flex-col gap-3">
             {experience.map((item) => (
-              <Card key={item._id} variant="bordered" pad="md">
+              <div key={item._id} className="border-t-[3px] border-text pt-4 pb-4">
                 <Heading level={3} className="font-display text-xl">
                   {item.role} @ {item.company}
                 </Heading>
                 <Text size="sm" muted>
-                  {item.location} &middot; {item.startDate} – {item.endDate || "Present"}
+                  {item.location} &middot; {item.startDate} &ndash; {item.endDate || "Present"}
                 </Text>
                 {item.highlights?.length > 0 && (
-                  <ul className="list-disc list-inside mt-2 text-sm text-text-muted space-y-1">
+                  <ul className="list-disc list-inside mt-2 text-sm text-text opacity-60 space-y-1">
                     {item.highlights.map((h, i) => <li key={i}>{h}</li>)}
                   </ul>
                 )}
-              </Card>
+              </div>
             ))}
-          </Stack>
+          </div>
         ) : (
           <Text muted>No experience entries yet.</Text>
         )}
       </Section>
 
-      <Divider weight="sm" />
+      <div className="border-t-[3px] border-text my-8" />
 
       <Section title="Play">
         {projects.length > 0 ? (
-          <Stack gap="sm">
+          <div className="flex flex-col gap-3">
             {projects.map((item) => (
-              <Card key={item._id} variant="bordered" pad="md">
+              <div key={item._id} className="border-t-[3px] border-text pt-4 pb-4">
                 <Heading level={3} className="font-display text-xl">
                   {item.title}
                 </Heading>
                 {item.technologies?.length > 0 && (
                   <div className="flex flex-wrap gap-2 mt-1">
                     {item.technologies.map((t) => (
-                      <Badge key={t} variant="default">{t}</Badge>
+                      <span key={t} className="tag">{t}</span>
                     ))}
                   </div>
                 )}
-              </Card>
+              </div>
             ))}
-          </Stack>
+          </div>
         ) : (
           <Text muted>No projects yet.</Text>
         )}
       </Section>
 
-      <Divider weight="sm" />
+      <div className="border-t-[3px] border-text my-8" />
 
       <Section title="Skills">
         {skills.length > 0 ? (
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {skills.map((item) => (
-              <div key={item._id} className="border-2 border-border p-3">
+              <div key={item._id} className="border-t-[3px] border-text pt-3">
                 <Text mono>{item.name}</Text>
                 <Text size="sm" muted>{item.category}</Text>
               </div>

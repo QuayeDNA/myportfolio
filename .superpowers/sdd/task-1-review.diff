@@ -1,0 +1,71 @@
+diff --git a/src/tokens/base.css b/src/tokens/base.css
+index da32abd..1ba2628 100644
+--- a/src/tokens/base.css
++++ b/src/tokens/base.css
+@@ -1,28 +1,45 @@
+ /* ============================================================
+    base.css
+-   Tokens that never change per theme or mode — fonts, spacing
+-   unit, radius scale, stroke widths. These are declared once,
+-   directly, with no raw/alias split, because there's nothing
+-   for them to switch between.
++   Still tiny. Two additions since the last pass — --muted-opacity
++   and --focus-offset — because primitives (labels, disabled
++   states, focus rings) need them. Both are plain numbers/lengths,
++   not synthesized colors, so the "flat values only" rule holds.
+    ============================================================ */
+ 
+ :root {
+-  --space-unit: 4px;
++  --font-display: "Archivo", sans-serif; /* variable font — load wght 100..900 */
++  --font-mono: "IBM Plex Mono", monospace;
++  --rule-width: 3px;
++  --rule-width-hairline: 1px;
+ 
+-  --radius-none: 0;
+-  --radius-sm: 2px;
+-  --radius-md: 4px;
++  --muted-opacity: 0.6;
++  --disabled-opacity: 0.35;
++  --focus-offset: 4px;
+ 
+-  --stroke-sm: 1px;
+-  --stroke-md: 2px;
+-  --stroke-lg: 3px;
++  /* One vertical-rhythm scale, reused by every primitive instead
++     of each one inventing its own padding. */
++  --space-xs: 0.5rem;
++  --space-sm: 1rem;
++  --space-md: 1.5rem;
++  --space-lg: clamp(1.5rem, 4vw, 3rem);
++  --space-xl: clamp(3rem, 8vw, 6rem);
+ }
+ 
+-/* Fixed: this used to flip overscroll bounce BACK ON for
+-   reduced-motion users, which is backwards — the bounce/scroll
+-   chaining is itself a motion effect, so we suppress it
+-   unconditionally instead of restoring it under
+-   prefers-reduced-motion. */
+-html {
+-  overscroll-behavior: none;
+-}
+\ No newline at end of file
++/* ───────── Page wrapper ───────── */
++.page {
++  max-width: 900px;
++  margin: 0 auto;
++  padding: 0 1.5rem var(--space-xl);
++}
++
++/* ───────── Section headers ───────── */
++.section-label {
++  font-family: var(--font-mono);
++  font-size: 0.7rem;
++  text-transform: uppercase;
++  letter-spacing: 0.1em;
++  opacity: var(--muted-opacity);
++  margin-bottom: var(--space-sm);
++}
++
++html { overscroll-behavior: none; }
+\ No newline at end of file
