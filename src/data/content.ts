@@ -23,8 +23,8 @@ export interface Profile {
   name: string;
   headline: string;
   bio: RichTextBlock[];
-  avatar?: unknown;
   portraitUrl?: string;
+  avatar?: unknown;
   modePortals: ModePortal[];
   socialLinks: SocialLink[];
   email: string;
@@ -110,6 +110,7 @@ export const profile: Profile = {
   _id: "profile-1",
   name: "David Quaye",
   headline: "Full-Stack Developer / Game Developer & Graphic Designer",
+  portraitUrl: "",
   bio: block("Building web applications, brand identities, and interactive experiences from Accra, Ghana. Three years of full-stack development across React, Angular, and Node.js — with a side practice in UI/UX design and game prototyping."),
   modePortals: [
     { mode: "software-dev", portalTitle: "Software Dev", portalTagline: "I build software that ships. Full-stack applications, clean APIs, and interfaces people actually enjoy using." },
