@@ -1,7 +1,20 @@
 import { Link } from "react-router-dom";
 import { usePageMeta } from "../lib/usePageMeta";
 import { PageReveal } from "../components/ui/PageReveal";
-import { profile, getFeaturedProjects } from "../data/content";
+import { profile, getFeaturedProjects, type RichTextBlock } from "../data/content";
+
+function renderRichText(blocks: RichTextBlock[]) {
+  return blocks.map((block, i) => {
+    if (block._type !== "block") return null;
+    return (
+      <p key={i} className="font-display text-[clamp(1rem,2vw,1.15rem)] leading-[1.6] text-text opacity-[var(--muted-opacity)]">
+        {block.children.map((child, j) => (
+          <span key={j}>{child.text}</span>
+        ))}
+      </p>
+    );
+  });
+}
 
 export const ProfilePage = () => {
   usePageMeta("Home");
@@ -14,7 +27,7 @@ export const ProfilePage = () => {
   };
 
   return (
-    <PageReveal title="DNA-STUDIOS">
+    <PageReveal title={profile.name.toUpperCase()}>
       {/* Hero */}
       <section style={{ minHeight: "min(60vh, 32rem)" }} className="flex flex-col justify-end">
         <h1 className="font-display font-light leading-[0.9] tracking-[-0.02em] text-[clamp(2.5rem,8vw,5.5rem)] text-text transition-[font-weight] duration-[250ms] ease-[ease] hover:font-extrabold uppercase">
@@ -23,6 +36,31 @@ export const ProfilePage = () => {
         <p className="font-mono text-[0.75rem] uppercase tracking-[0.15em] mt-2 text-text opacity-[var(--muted-opacity)] transition-colors duration-200 ease-[ease] hover:text-accent">
           {profile.headline}
         </p>
+      </section>
+
+      {/* Bio */}
+      <section className="mt-[var(--space-xl)]">
+        <p className="section-label">About</p>
+        {renderRichText(profile.bio)}
+        <p className="font-mono text-[0.75rem] mt-[var(--space-sm)] text-text opacity-[var(--muted-opacity)]">
+          {profile.location}
+        </p>
+      </section>
+
+      {/* Disciplines */}
+      <section className="mt-[var(--space-xl)]">
+        <p className="section-label">Disciplines</p>
+        {profile.modePortals.map((portal, i) => (
+          <Link key={portal.mode} to={`/${portal.mode}`} className="no-underline">
+            <article className="ledger-row">
+              <div className="ledger-index">{String(i + 1).padStart(2, "0")}</div>
+              <div>
+                <h3 className="ledger-title">{portal.portalTitle}</h3>
+                <div className="ledger-meta">{portal.portalTagline}</div>
+              </div>
+            </article>
+          </Link>
+        ))}
       </section>
 
       {/* Featured work */}
@@ -52,6 +90,12 @@ export const ProfilePage = () => {
           })
         )}
       </section>
+
+      {/* Footer */}
+      <footer className="mt-[var(--space-xl)] pt-[var(--space-md)] border-t-[var(--rule-width)] border-text font-mono text-[0.7rem] text-text opacity-[var(--muted-opacity)] flex flex-wrap gap-x-[var(--space-md)] gap-y-[var(--space-xs)]">
+        <span>{profile.email}</span>
+        <span>{profile.location}</span>
+      </footer>
     </PageReveal>
   );
 };
