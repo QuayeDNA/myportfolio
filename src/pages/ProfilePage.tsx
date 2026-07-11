@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { usePageMeta } from "../lib/usePageMeta";
 import { PageReveal } from "../components/ui/PageReveal";
-import { getFeaturedProjects } from "../data/content";
+import { profile, getFeaturedProjects } from "../data/content";
 
 export const ProfilePage = () => {
   usePageMeta("Home");
@@ -17,11 +17,11 @@ export const ProfilePage = () => {
     <PageReveal title="DNA-STUDIOS">
       {/* Hero */}
       <section style={{ minHeight: "min(60vh, 32rem)" }} className="flex flex-col justify-end">
-        <h1 className="font-display font-light leading-[0.9] tracking-[-0.02em] text-[clamp(2.5rem,8vw,5.5rem)] text-text transition-[font-weight] duration-[250ms] ease-[ease] hover:font-extrabold">
-          DAVID QUAYE
+        <h1 className="font-display font-light leading-[0.9] tracking-[-0.02em] text-[clamp(2.5rem,8vw,5.5rem)] text-text transition-[font-weight] duration-[250ms] ease-[ease] hover:font-extrabold uppercase">
+          {profile.name}
         </h1>
         <p className="font-mono text-[0.75rem] uppercase tracking-[0.15em] mt-2 text-text opacity-[var(--muted-opacity)] transition-colors duration-200 ease-[ease] hover:text-accent">
-          DEVELOPER &amp; DESIGNER
+          {profile.headline}
         </p>
       </section>
 
