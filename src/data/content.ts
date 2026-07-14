@@ -25,6 +25,7 @@ export interface Profile {
   bio: RichTextBlock[];
   portraitUrl?: string;
   avatar?: unknown;
+  businessName: string;
   modePortals: ModePortal[];
   socialLinks: SocialLink[];
   email: string;
@@ -110,6 +111,7 @@ export const profile: Profile = {
   _id: "profile-1",
   name: "David Quaye",
   headline: "Full-Stack Developer / Game Developer & Graphic Designer",
+  businessName: "DNA-Studios",
   portraitUrl: "",
   bio: block("Building web applications, brand identities, and interactive experiences from Accra, Ghana. Three years of full-stack development across React, Angular, and Node.js — with a side practice in UI/UX design and game prototyping."),
   modePortals: [

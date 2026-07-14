@@ -48,10 +48,6 @@
   transition: font-weight 250ms ease;
 }
 
-.hero-snake-name:hover {
-  font-weight: 800;
-}
-
 .hero-snake-headline {
   font-family: var(--font-mono);
   font-size: 0.75rem;

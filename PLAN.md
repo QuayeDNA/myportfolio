@@ -12,7 +12,6 @@ Design authority: [DESIGN.md](./DESIGN.md)
 ## Phase 1 — Foundation
 
 ### 1.1 Tooling
-- ✅ Install Ladle (`@ladle/react`) for component dev
 - ✅ Add `design:dev` script to package.json
 
 ### 1.2 Design Tokens

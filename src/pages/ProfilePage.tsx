@@ -31,7 +31,7 @@ export const ProfilePage = () => {
   const featured = getFeaturedProjects();
 
   return (
-    <PageReveal title={profile.name.toUpperCase()}>
+    <PageReveal title={profile.businessName}>
       {/* Hero — full page height, full-bleed grid with the name/
           headline's real footprint carved out as an L-shaped wall.
           Note: this needs to render outside whatever gives the rest

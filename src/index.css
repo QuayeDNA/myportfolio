@@ -15,7 +15,6 @@
 
 @source "./components";
 @source "./contexts";
-@source "../.ladle";
 @source "../ComingSoonHero";
 
 @theme {
