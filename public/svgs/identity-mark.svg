@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#f0efe9" stroke-width="2">
+  <path d="M60 40h50c27.6 0 50 22.4 50 50s-22.4 50-50 50H60V40z"/>
+  <path d="M60 140v30"/>
+  <path d="M110 40c27.6 0 50 22.4 50 50s-22.4 50-50 50" stroke-width="1.5" opacity="0.4"/>
+  <path d="M70 55c20 0 36 16 36 35s-16 35-36 35" stroke-width="1.5" opacity="0.4"/>
+  <path d="M20 120 Q 40 160 80 170" stroke-width="1.5" opacity="0.3"/>
+  <path d="M160 40 Q 180 90 160 140" stroke-width="1.5" opacity="0.3"/>
+  <path d="M30 30 L 50 30 M 30 35 L 45 35" stroke-width="1" opacity="0.2"/>
+  <path d="M150 170 L 170 170 M 155 175 L 175 175" stroke-width="1" opacity="0.2"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 100" fill="none" stroke="#f0efe9" stroke-width="1.5">
+  <path d="M100 80 L 100 60 L 200 60 L 200 80" opacity="0.3"/>
+  <path d="M150 60 L 150 40 L 300 40 L 300 60" opacity="0.25"/>
+  <path d="M225 40 L 225 20 L 400 20 L 400 40" opacity="0.2"/>
+  <path d="M312 20 L 312 10 L 500 10 L 500 20" opacity="0.15"/>
+  <path d="M700 80 L 700 60 L 800 60 L 800 80" opacity="0.3"/>
+  <path d="M650 60 L 650 40 L 750 40 L 750 60" opacity="0.25"/>
+  <path d="M600 40 L 600 20 L 700 20 L 700 40" opacity="0.2"/>
+  <path d="M550 20 L 550 10 L 650 10 L 650 20" opacity="0.15"/>
+  <path d="M420 90 L 480 90" stroke-width="2" opacity="0.3"/>
+  <path d="M440 85 L 460 85" stroke-width="1" opacity="0.2"/>
+  <path d="M0 80 H 900" stroke-width="0.5" opacity="0.08"/>
+</svg>

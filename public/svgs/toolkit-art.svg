@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 120" fill="none" stroke="#f0efe9" stroke-width="1.5">
+  <circle cx="80" cy="40" r="8" opacity="0.25"/>
+  <circle cx="80" cy="40" r="3" opacity="0.4"/>
+  <path d="M120 30 L 130 50 L 140 30" opacity="0.2"/>
+  <circle cx="200" cy="70" r="6" opacity="0.2"/>
+  <path d="M170 80 L 185 65 L 200 80" opacity="0.15" stroke-width="1"/>
+  <path d="M330 30 L 350 10 L 370 30 Z" opacity="0.2"/>
+  <path d="M340 25 L 350 15 L 360 25" opacity="0.15" stroke-width="1"/>
+  <circle cx="420" cy="50" r="10" opacity="0.15"/>
+  <circle cx="420" cy="50" r="4" opacity="0.3"/>
+  <path d="M460 80 L 470 70 L 480 80 M 465 75 L 470 80 L 475 75" opacity="0.2" stroke-width="1"/>
+  <path d="M380 90 L 390 85 L 400 90" opacity="0.15" stroke-width="1"/>
+  <circle cx="600" cy="35" r="5" opacity="0.25"/>
+  <path d="M620 55 L 640 35 M 630 35 L 640 55" opacity="0.2" stroke-width="1"/>
+  <path d="M680 20 L 700 20 M 690 10 L 690 30" opacity="0.2"/>
+  <circle cx="740" cy="70" r="7" opacity="0.15"/>
+  <path d="M770 40 L 790 60 M 770 60 L 790 40" opacity="0.15" stroke-width="1"/>
+  <path d="M830 50 L 850 50" opacity="0.2"/>
+  <path d="M140 30 Q 200 40 200 70" opacity="0.08" stroke-width="0.5"/>
+  <path d="M370 30 Q 420 20 420 50" opacity="0.08" stroke-width="0.5"/>
+  <path d="M480 80 Q 600 60 600 35" opacity="0.08" stroke-width="0.5"/>
+</svg>
