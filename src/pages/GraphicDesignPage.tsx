@@ -1,13 +1,13 @@
 import { usePageMeta } from "../lib/usePageMeta";
-import { DisciplinePortfolio } from "../components/DisciplinePortfolio";
 import { PageReveal } from "../components/ui/PageReveal";
+import { ComingSoon } from "../components/ComingSoon";
 
 export function GraphicDesignPage() {
   usePageMeta("Graphic Design");
 
   return (
     <PageReveal title="GRAPHIC DESIGN">
-      <DisciplinePortfolio mode="graphic-design" />
+      <ComingSoon mode="graphic-design" label="Graphic Design" />
     </PageReveal>
   );
 }

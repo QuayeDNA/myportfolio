@@ -15,7 +15,6 @@
 
 @source "./components";
 @source "./contexts";
-@source "../ComingSoonHero";
 
 @theme {
   --font-display: "Archivo", sans-serif;

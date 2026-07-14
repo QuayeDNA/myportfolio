@@ -1,13 +1,13 @@
 import { usePageMeta } from "../lib/usePageMeta";
-import { DisciplinePortfolio } from "../components/DisciplinePortfolio";
 import { PageReveal } from "../components/ui/PageReveal";
+import { ComingSoon } from "../components/ComingSoon";
 
 export function SoftwareDevPage() {
   usePageMeta("Software Dev");
 
   return (
     <PageReveal title="SOFTWARE DEV">
-      <DisciplinePortfolio mode="software-dev" />
+      <ComingSoon mode="software-dev" label="Software Dev" />
     </PageReveal>
   );
 }
