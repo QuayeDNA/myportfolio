@@ -375,25 +375,78 @@ export const softwareDevProjects: Project[] = [
   },
 
   {
-    _id: "proj-osuele-ventures",
-    title: "Osuele Ventures Website",
-    slug: { current: "osuele-ventures-website" },
-    tagline: "A business site for a multidisciplinary company",
+    _id: "proj-client-websites",
+    title: "Client Websites",
+    slug: { current: "client-websites" },
+    tagline: "Three brands, three stacks, one practice",
     description:
-      "The official website for Osuele Ventures, a Ghanaian company spanning telecommunications, construction, civil engineering, and a sports club. A modern, responsive React site showcasing the company's services, projects, and values.",
-    shortDescription: "Official site for Osuele Ventures",
+      "A collection of client websites built end to end — Shebre (music & dance ensemble), Osuele Ventures (telecom, construction, sports), and GG-Prosperity Ventures (sustainable energy & agriculture). Each is a live product with its own content model, design system, and stack, rendered here as a single body of client work.",
+    shortDescription: "Three live client sites, one practice",
     mode: "software-dev",
-    category: "software",
+    category: "client-websites",
     role: "Frontend developer",
-    client: "Osuele Ventures",
-    year: "2025",
+    client: "Shebre, Osuele Ventures, GG-Prosperity Ventures",
+    year: "2025–2026",
+    duration: "2025–2026",
     status: "completed",
     order: 12,
 
     images: [],
     orientation: "landscape",
 
-    technologies: ["React", "TypeScript", "Vite"],
+    technologies: ["Next.js", "React", "TypeScript", "Vite", "Tailwind CSS", "Sanity"],
     platform: ["Web"],
+
+    clientSites: [
+      {
+        title: "Shebre",
+        tagline: "Music & Dance Ensemble, Accra",
+        description:
+          "Live drum & dance ensemble carrying rhythm, voice, and movement from Ghana's coastlines and market squares to any stage, hall, or courtyard. Design language drawn from Ghanaian print ephemera — concert flyers, kente cloth, rubber stamps — not template defaults.",
+        role: "Frontend developer",
+        client: "Shebre",
+        year: "2026",
+        status: "completed",
+        technologies: ["Next.js 16", "Sanity", "Tailwind CSS v4", "React Hook Form", "Resend", "Zod"],
+        liveUrl: "https://shebre.com",
+        orientation: "landscape",
+      },
+      {
+        title: "Osuele Ventures",
+        tagline: "Telecom, construction, and a sports club in one site",
+        description:
+          "Official website for Osuele Ventures, a multidisciplinary business providing telecommunications, construction, civil engineering, and sports club services in Ghana. Six pages, responsive, with SEO metadata and structured data throughout.",
+        role: "Frontend developer",
+        client: "Osuele Ventures",
+        year: "2025",
+        status: "completed",
+        technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "Framer Motion", "React Router"],
+        liveUrl: "https://osuele.com",
+        orientation: "landscape",
+      },
+      {
+        title: "GG-Prosperity Ventures",
+        tagline: "Sustainable energy and agriculture, made presentable",
+        description:
+          "Production website for GG-Prosperity Ventures Limited, a Ghanaian sustainable energy and agricultural company based in Accra. Next.js App Router with Sanity schemas, Formspree contact handling, and analytics wiring.",
+        role: "Frontend developer",
+        client: "GG-Prosperity Ventures Limited",
+        year: "2026",
+        status: "completed",
+        technologies: ["Next.js", "Sanity", "Tailwind CSS", "React Hook Form", "Zod", "Formspree"],
+        liveUrl: "https://www.gg-prosperity.com",
+        orientation: "landscape",
+      },
+    ],
+
+    problem:
+      "Client sites are one-off engagements — each a full brand, content model, and deployment. Listed as separate projects they read as disconnected one-offs, and a detail page built around a single preview can't represent a body of client work.",
+    solution:
+      "One collection entry where every site keeps its own live link, preview frame, and stack, navigable as a carousel. The practice reads as a collection — three brands, three stacks, one way of working — without flattening each site into a thumbnail.",
+    highlights: [
+      "Shebre — a print-ephemera design language (kente, stamps, torn paper) over Next.js and Sanity",
+      "Osuele Ventures — a six-page corporate site spanning telecom, construction, and a sports club",
+      "GG-Prosperity — sustainable energy & agriculture site with a full Sanity content model and analytics",
+    ],
   },
 ];
