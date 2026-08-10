@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useElementWidth } from "../hooks/useElementWidth";
 import { useIsMobileViewport } from "../hooks/useIsMobileViewport";
-import type { Project } from "../types";
 
 /**
  * The "viewport" a live-site snapshot is rendered at, before being
@@ -23,7 +22,9 @@ function hostnameOf(url: string): string {
 }
 
 interface WorkPreviewFrameProps {
-  project: Project;
+  title: string;
+  previewImage?: string;
+  liveUrl?: string;
   /** Applied to the outer frame — pass "playable" for game-dev sections per the mode rider. */
   className?: string;
 }
@@ -45,22 +46,22 @@ interface WorkPreviewFrameProps {
  *      previewImage when you have it.
  *   3. Neither — falls back to a plain "no preview available" state.
  */
-export function WorkPreviewFrame({ project, className }: WorkPreviewFrameProps) {
+export function WorkPreviewFrame({ title, previewImage, liveUrl, className }: WorkPreviewFrameProps) {
   const { ref, width } = useElementWidth<HTMLDivElement>();
   const [imageFailed, setImageFailed] = useState(false);
   const isMobile = useIsMobileViewport();
 
   const snapshot = isMobile ? SNAPSHOTS.mobile : SNAPSHOTS.desktop;
   const scale = width > 0 ? width / snapshot.width : 0;
-  const hasLive = Boolean(project.liveUrl);
-  const hasImage = Boolean(project.previewImage) && !imageFailed;
+  const hasLive = Boolean(liveUrl);
+  const hasImage = Boolean(previewImage) && !imageFailed;
   const mode = hasImage ? "image" : hasLive ? "live" : "none";
 
   const barLabel =
-    mode === "live" && project.liveUrl
-      ? hostnameOf(project.liveUrl)
+    mode === "live" && liveUrl
+      ? hostnameOf(liveUrl)
       : mode === "image"
-        ? project.title
+        ? title
         : "No preview available";
 
   const barStatus = mode === "live" ? "Live snapshot" : mode === "image" ? "Preview" : "Unavailable";
@@ -78,9 +79,9 @@ export function WorkPreviewFrame({ project, className }: WorkPreviewFrameProps) 
       </div>
 
       <div className="preview-frame-viewport">
-        {mode === "image" && project.previewImage && (
+        {mode === "image" && previewImage && (
           <img
-            src={project.previewImage}
+            src={previewImage}
             alt=""
             aria-hidden="true"
             className="preview-frame-image"
@@ -99,7 +100,7 @@ export function WorkPreviewFrame({ project, className }: WorkPreviewFrameProps) 
             }}
           >
             <iframe
-              src={project.liveUrl}
+              src={liveUrl}
               width={snapshot.width}
               height={snapshot.height}
               tabIndex={-1}
@@ -113,19 +114,19 @@ export function WorkPreviewFrame({ project, className }: WorkPreviewFrameProps) 
 
         {mode === "none" && (
           <div className="preview-frame-empty">
-            <p className="preview-frame-empty-title">{project.title}</p>
+            <p className="preview-frame-empty-title">{title}</p>
             <p className="preview-frame-empty-body">No preview available.</p>
           </div>
         )}
       </div>
 
-      {hasLive && project.liveUrl && (
+      {hasLive && liveUrl && (
         <a
-          href={project.liveUrl}
+          href={liveUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="preview-frame-overlay"
-          aria-label={`Open the live site for ${project.title}`}
+          aria-label={`Open the live site for ${title}`}
         />
       )}
     </div>

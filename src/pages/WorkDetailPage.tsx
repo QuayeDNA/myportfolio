@@ -153,7 +153,12 @@ export function WorkDetailPage() {
           )}
 
           {view === "preview" || !hasImages ? (
-            <WorkPreviewFrame project={project} className={isGameDev ? "playable" : undefined} />
+            <WorkPreviewFrame
+              title={project.title}
+              previewImage={project.previewImage}
+              liveUrl={project.liveUrl}
+              className={isGameDev ? "playable" : undefined}
+            />
           ) : (
             <div className="work-preview-gallery">
               {project.images.map((img, i) => (
