@@ -5,9 +5,9 @@ import {
   experience,
   education,
   skills,
-  type RichTextBlock,
-} from "../data/content";
-import { resumeData } from "../data/resume-data";
+  resumeData,
+} from "../data";
+import type { RichTextBlock } from "../types";
 import {
   IdentityMark,
   WaveArt,

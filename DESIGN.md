@@ -266,3 +266,176 @@ spacing tokens rather than introducing new ones — the moment a new primitive
 needs a token that doesn't already exist, treat that as a deliberate,
 documented decision (like the accent-brightening note in `modes.css`), not a
 silent addition.
+
+# Typographic Ledger — Mode Riders (Section 7)
+
+*An extension to the base design system. Read this after Sections 1–6 — it
+does not replace them. The base skin (type, color tokens, rule, spacing,
+motion) is the shell every page loads with. A rider only activates once the
+user has navigated into a section that declares a mode, and it only touches
+the page below the nav — the nav bar, ledger list pattern, and type scale
+stay in the base skin everywhere, always.*
+
+---
+
+## 7.0 How activation works
+
+Mode is set once, at the section root, via the same mechanism EduNexus
+already uses for portal scoping — a `data-mode` attribute — so this is a
+pattern you're extending, not inventing:
+
+```html
+<main data-mode="game-dev">
+  <!-- game-dev rider tokens/rules are active for everything inside -->
+</main>
+```
+
+Rules:
+
+- `data-mode` is set **once**, at the section wrapper, never per-component.
+  A component doesn't know or care what mode it's in — it just reads
+  whatever token values cascade down.
+- Leaving the section (nav back to `/` or to a different mode) returns to
+  base skin. No mode's rider leaks into another mode's section or into the
+  shell.
+- The base skin has no `data-mode` — it's the implicit fourth state, not a
+  named mode. If `data-mode` is absent, every rider is inert and every
+  component renders exactly as specced in Sections 1–6.
+- Each rider is additive only. It can add a token or a rule; it cannot
+  override or unset a base rule (a game-dev section still uses the same
+  `--ground`/`--text` pair, the same rule width, the same ledger row markup —
+  it just gets one extra thing layered on top).
+
+---
+
+## 7.1 `software-dev` — no rider
+
+This mode *is* the base skin's native tongue — the weight/color shift, the
+mono metadata, the ledger-as-list-of-everything pattern all read as
+"engineering" already. No additional token, no additional rule. If a future
+software-dev component ever seems to need one, treat that as a base-skin
+proposal (Section 6 process), not a rider — the base skin should keep
+getting refined toward this mode, not diverge from it.
+
+---
+
+## 7.2 `game-dev` rider — one motion primitive
+
+**What it is.** A single additional transition, scoped to one named
+component class, authorized nowhere else:
+
+```css
+[data-mode="game-dev"] .playable {
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-mode="game-dev"] .playable:hover,
+[data-mode="game-dev"] .playable:focus-visible {
+  transform: translateY(-4px);
+}
+```
+
+- One duration (180ms), one easing curve (the overshoot — it's the one place
+  in the whole system allowed to feel springy instead of mechanical), one
+  transform value (`translateY(-4px)`, nothing else — no scale, no rotate).
+- `.playable` is applied deliberately, by you, to the specific things that
+  are *interactive in a game sense*: a project card for IRREGULAR/Abɔde/Gold
+  & Iron, a sprite preview, the snake hero if it ever lives inside a
+  game-dev section. It is not a blanket replacement for `.ledger-row` hover
+  — a game-dev section still uses plain ledger rows for changelog entries,
+  devlogs, credits. `.playable` marks the handful of elements that are
+  meant to feel like they have physical weight.
+- Respects `prefers-reduced-motion` exactly like every other transition in
+  the system — the translate is removed, not slowed, for those users.
+
+**What it does not authorize.** No new easing curves beyond this one, no
+scale/opacity combos, no per-component bespoke motion. If a game-dev
+component wants to animate and `.playable` doesn't fit it, that's a
+Section 6 conversation, not a quiet second class.
+
+**Why it exists.** Weight/color shift reads as *state change* — correct for
+software, wrong for play. One spring-y lift gives game-dev sections a single
+moment of physicality without opening the door to a maximalist motion
+library.
+
+---
+
+## 7.3 `graphic-design` rider — one image treatment
+
+**What it is.** A governed full-bleed or edge-anchored image slot, for case
+studies and poster-style work, plus the token it needs:
+
+```css
+[data-mode="graphic-design"] {
+  --duotone-strength: 1;
+}
+
+[data-mode="graphic-design"] .plate {
+  aspect-ratio: 3 / 4;  /* or 16 / 9 — pick one per plate, not per breakpoint */
+  filter: grayscale(1) sepia(0.15)
+          drop-shadow(0 0 0 transparent); /* placeholder — see note */
+  background-blend-mode: multiply;
+}
+```
+
+- `.plate` is the only element in the system allowed to show a raster
+  image as a compositional device rather than an inline illustration of
+  copy. It gets one crop ratio, chosen once per plate, not responsively
+  reflowed per breakpoint (crop-in-CSS at different ratios per screen size
+  fights the "content sits directly on the ground" principle — pick the
+  ratio the image was composed for and letterbox rather than reflow).
+- Color treatment is capped at a single duotone-in-accent overlay
+  (`background-blend-mode: multiply` against the mode's `--accent`) — no
+  arbitrary filters, no gradient overlays, no vignette. This is the
+  equivalent of the accent-brightening footnote in `modes.css`: a single,
+  documented color operation, not an open-ended toolkit.
+- A `.plate` is always paired with the existing mono label
+  (`--font-mono`, uppercase, tracked) underneath it, exactly like a ledger
+  row's meta line — so an image never floats as an unlabeled object; it's
+  still "data" the way everything else in the system is.
+- Rule discipline still applies: a `.plate` sits between the same
+  `--rule-width` dividers as any other section, it does not get its own
+  border, shadow, or rounded corner.
+
+**What it does not authorize.** No card treatment around the image, no
+gradient scrims, no more than one duotone accent per plate, no
+grid-of-thumbnails gallery component (that's a Section 6 conversation if you
+ever need it — this rider covers one image at a time, composed
+deliberately, not a masonry grid).
+
+**Why it exists.** Graphic design's other language — composition, image,
+texture — currently has no system-native way to appear; it can only sit on
+top of the system as an embedded picture. This gives it exactly one
+governed slot instead of leaving the boundary undefined.
+
+---
+
+## 7.4 What stays true in every mode, no exceptions
+
+- `--ground` / `--text` per theme, unchanged.
+- The ledger row is still the default list pattern in every mode — riders
+  add a component *alongside* it (`.playable`, `.plate`), they never
+  replace it.
+- Rule width stays 3px / 1px, no third weight, in every mode.
+- Type scale, both families, unchanged in every mode. A rider adds motion or
+  imagery, never a typeface.
+- Focus states stay hard-edged (`outline: 2px solid var(--accent)`) in every
+  mode, including inside `.playable` and around `.plate` when it's
+  interactive.
+
+---
+
+## 7.5 File structure addition
+
+```
+tokens/
+  ...(unchanged)
+  riders/
+    game-dev.css          # .playable — one transition, gated by data-mode
+    graphic-design.css    # .plate — one image treatment, gated by data-mode
+```
+
+Each rider file is intentionally tiny — if `game-dev.css` or
+`graphic-design.css` ever approaches the size of `ledger.css`, that's a
+signal the rider has grown into a second design system, not a scoped
+exception, and it's worth a real conversation before it grows further.

@@ -1,39 +1,74 @@
-# Task 1: Add `.page` and `.section-label` primitives to base.css
+### Task 1: `ImageWithFallback` component
 
 **Files:**
-- Modify: `src/tokens/base.css` — append the new CSS classes at the end
+- Create: `src/components/ImageWithFallback.tsx`
 
-## Requirements
+**Interfaces:**
+- Consumes: nothing (React + types only).
+- Produces: `export function ImageWithFallback({ images, alt, fallback, className }: ImageWithFallbackProps): JSX.Element` where `ImageWithFallbackProps = { images: string[]; alt: string; fallback: React.ReactNode; className?: string }`. Renders `<img src={images[index]} alt={alt} className={className}>`; advances `index` on `onError`; renders `fallback` when all images failed or the array is empty. Resets its state when the `images` prop identity changes.
 
-Add these CSS classes to `src/tokens/base.css`:
+- [ ] **Step 1: Create the component**
 
-```css
-/* ───────── Page wrapper ───────── */
-.page {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 0 1.5rem var(--space-xl);
+Create `src/components/ImageWithFallback.tsx` with exactly:
+
+```tsx
+import { useEffect, useState } from "react";
+
+interface ImageWithFallbackProps {
+  images: string[];
+  alt: string;
+  fallback: React.ReactNode;
+  className?: string;
 }
 
-/* ───────── Section headers ───────── */
-.section-label {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  opacity: var(--muted-opacity);
-  margin-bottom: var(--space-sm);
+export function ImageWithFallback({ images, alt, fallback, className }: ImageWithFallbackProps) {
+  const [index, setIndex] = useState(0);
+  const [exhausted, setExhausted] = useState(false);
+
+  useEffect(() => {
+    setIndex(0);
+    setExhausted(false);
+  }, [images]);
+
+  if (images.length === 0 || exhausted) {
+    return <>{fallback}</>;
+  }
+
+  return (
+    <img
+      src={images[index]}
+      alt={alt}
+      className={className}
+      onError={() => {
+        if (index + 1 < images.length) {
+          setIndex(index + 1);
+        } else {
+          setExhausted(true);
+        }
+      }}
+    />
+  );
 }
 ```
 
-## Verify
+Note: the `useEffect` resets on `images` prop identity change. In the gallery each slot passes a single-element array (`images={[img]}`), so "advance" degenerates to "exhausted → fallback"; in any future single-image consumer, passing the full array gives real advance-to-next behavior.
 
-Run: `npx tsc --noEmit`
-Expected: No output (clean)
+- [ ] **Step 2: Verify typecheck**
 
-## Commit
+Run: `npm run build`
+Expected: `tsc` succeeds and `vite build` completes with no errors mentioning `ImageWithFallback`.
+
+- [ ] **Step 3: Verify lint**
+
+Run: `npm run lint`
+Expected: passes with 0 warnings (`--max-warnings 0`). Note: an empty-JSX-first-line is fine; do not add comments unless lint requires.
+
+- [ ] **Step 4: Commit**
 
 ```bash
-git add src/tokens/base.css
-git commit -m "feat(tokens): add .page and .section-label primitives"
+git add src/components/ImageWithFallback.tsx
+git commit -m "feat: add ImageWithFallback with advance + placeholder fallback"
 ```
+
+---
+

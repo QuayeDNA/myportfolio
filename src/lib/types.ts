@@ -10,4 +10,4 @@ export type {
   Project,
   BlogPost,
   Skill,
-} from "../data/content";
+} from "../types";

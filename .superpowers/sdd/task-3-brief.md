@@ -1,45 +1,18 @@
-# Task 3: Refactor MainLayout — NavBar at top inside .page wrapper
+# Task 3: WorkDetailPage
 
-**Files:**
-- Modify: `src/layouts/MainLayout.tsx` (full rewrite)
+Implement `docs/superpowers/plans/2026-08-10-works-showcase.md` Task 3 verbatim.
 
-## Requirements
+Files:
+- Create `src/pages/WorkDetailPage.tsx` with the EXACT code in the plan (Step 1).
 
-Replace the entire file content with:
+Verification (Steps 2-4), from repo root:
+1. `npm run build` — must succeed (tsc typecheck).
+2. `npm run lint` — must pass with 0 warnings (`--max-warnings 0`).
+3. Commit exactly the one file with the message from Step 4.
 
-```tsx
-import { NavBar } from "@/components/NavBar/NavBar";
-
-interface MainLayoutProps {
-  children: React.ReactNode;
-}
-
-export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
-  return (
-    <div className="min-h-dvh bg-ground text-text">
-      <div className="page">
-        <NavBar />
-        <main>{children}</main>
-      </div>
-    </div>
-  );
-};
-```
-
-Key changes from current:
-- Removed `flex flex-col` from outer div
-- Wrapped content in `.page` div
-- NavBar moved inside `.page` before `<main>`
-- No changes to imports
-
-## Verify
-
-Run: `npx tsc --noEmit`
-Expected: No output (clean)
-
-## Commit
-
-```bash
-git add src/layouts/MainLayout.tsx
-git commit -m "refactor(layout): move NavBar to top inside .page wrapper"
-```
+Constraints:
+- The code must match the plan exactly — copy it verbatim, no reformatting, no extra imports, no comments.
+- Do not touch any other file.
+- The data layer and types already exist in the working tree (`src/data/index.ts` exports `getProjectBySlug`, `src/types/index.ts` exports `Project`). The plan's imports `../data` and `../types` resolve correctly.
+- Do NOT run `git add -A` or `git add .` — stage ONLY `src/pages/WorkDetailPage.tsx`.
+- Report: the commit hash, build/lint results, and any deviations.

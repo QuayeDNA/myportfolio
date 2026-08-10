@@ -6,7 +6,7 @@ import {
   getExperience,
   getProjects,
   getSkills,
-} from "../data/content";
+} from "../data";
 import { Heading, Text } from "../components/ui";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {

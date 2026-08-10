@@ -1,32 +1,17 @@
-# Task 2: Add getAllProjects() and getFeaturedProjects() to data layer
+# Task 2: works.css preview-block styles
 
-**Files:**
-- Modify: `src/data/content.ts` — add two new exported functions after `getProjects()`
+Implement `docs/superpowers/plans/2026-08-10-works-showcase.md` Task 2 verbatim.
 
-## Requirements
+Files:
+- Create `src/tokens/works.css` with the EXACT CSS block in the plan (Step 1).
+- Modify `src/index.css`: add `@import "./tokens/works.css";` immediately after the `@import "./tokens/snake.css";` line (Step 2).
 
-Add these functions to `src/data/content.ts` after the `getProjects` function (around line 583):
+Verification (Steps 3-4), from repo root:
+1. `npm run build` — must succeed.
+2. `npm run lint` — must pass with 0 warnings (`--max-warnings 0`).
+3. Commit exactly the two files with the message from Step 4.
 
-```typescript
-export function getAllProjects(): Project[] {
-  return [...projects].sort((a, b) => a.order - b.order);
-}
-
-export function getFeaturedProjects(): Project[] {
-  return projects.filter((p) => p.featured).sort((a, b) => a.order - b.order);
-}
-```
-
-The `projects` array and `Project` type are already defined in this file. `Project` has a `featured?: boolean` field and an `order: number` field.
-
-## Verify
-
-Run: `npx tsc --noEmit`
-Expected: No output (clean)
-
-## Commit
-
-```bash
-git add src/data/content.ts
-git commit -m "feat(data): add getAllProjects and getFeaturedProjects helpers"
-```
+Constraints:
+- The CSS must match the plan exactly — copy it verbatim, no reformatting or extra rules.
+- Do not touch any other file.
+- Report: the commit hash, build/lint results, and any deviations.

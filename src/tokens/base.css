@@ -9,7 +9,7 @@
 :root {
   --font-display: "Archivo", sans-serif; /* variable font — load wght 100..900 */
   --font-mono: "IBM Plex Mono", monospace;
-  --rule-width: 2px;
+  --rule-width: 1px;
   --rule-width-hairline: 1px;
 
   --muted-opacity: 0.6;

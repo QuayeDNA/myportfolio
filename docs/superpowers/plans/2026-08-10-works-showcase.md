@@ -161,7 +161,7 @@ Create `src/tokens/works.css` with exactly:
   color: var(--text);
   opacity: var(--muted-opacity);
   cursor: pointer;
-  transition: color 200ms ease, opacity 200ms ease;
+  transition: color 200ms ease, font-weight 250ms ease;
 }
 
 .work-preview-toggle button[data-active="true"] {

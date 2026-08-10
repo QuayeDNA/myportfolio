@@ -1,8 +1,7 @@
 import { useState } from "react";
 
 import { usePageMeta } from "../lib/usePageMeta";
-import { profile } from "../data/content";
-import { contactInfo } from "../data/data";
+import { profile, contactInfo } from "../data";
 import { PageReveal } from "../components/ui/PageReveal";
 
 type FormStatus = "idle" | "loading" | "success" | "error";
