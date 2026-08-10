@@ -13,6 +13,9 @@
 @import "./tokens/profile.css";
 @import "./tokens/snake.css";
 @import "./tokens/works.css";
+@import "./tokens/preview-frame.css";
+@import "./tokens/riders/game-dev.css";
+@import "./tokens/riders/graphic-design.css";
 
 @source "./components";
 @source "./contexts";

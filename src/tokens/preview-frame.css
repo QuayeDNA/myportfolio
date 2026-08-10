@@ -1,0 +1,139 @@
+/* tokens/preview-frame.css
+   The static "landing page fold" preview. Uses --rule-width as the
+   frame boundary — the same structural device the rest of the system
+   uses for section dividers, just closed into a box. No new border
+   weight, no shadow, no radius. */
+
+.preview-frame {
+  position: relative;
+  border: var(--rule-width) solid var(--text);
+}
+
+.preview-frame-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  border-bottom: var(--rule-width-hairline) solid var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.preview-frame-bar-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: var(--muted-opacity);
+}
+
+.preview-frame-bar-status {
+  flex-shrink: 0;
+}
+
+.preview-frame-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--ground);
+}
+
+/* Small screens get an actual phone-frame snapshot (390×844) instead
+   of a desktop page scaled down until it's illegible. */
+.preview-frame[data-mobile="true"] .preview-frame-viewport {
+  aspect-ratio: 390 / 844;
+}
+
+.preview-frame-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+/* The iframe is a snapshot, not a website. `inert` is the hard
+   kill-switch: it blocks input, focus, and selection at the browser
+   level, including across the iframe's separate browsing context.
+   pointer-events: none is kept as the fallback for engines that
+   predate inert support. */
+.preview-frame-scaled {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+  pointer-events: none;
+}
+
+.preview-frame-scaled iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.preview-frame-empty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  text-align: center;
+  padding: var(--space-md);
+}
+
+.preview-frame-empty-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+}
+
+.preview-frame-empty-body {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: var(--muted-opacity);
+}
+
+/* The overlay link is the frame's one interactive surface. It sits on
+   top of bar and viewport in paint order, so a click anywhere opens the
+   live site — no relying on pointer-events inheritance or clicks
+   falling through a wrapper to reach an iframe. */
+.preview-frame-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: pointer;
+}
+
+.preview-frame-overlay:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* The frame's only feedback is the approved color shift — the bar
+   status flips to accent while the overlay is hovered or focused. */
+.preview-frame-overlay:hover ~ .preview-frame-bar .preview-frame-bar-status,
+.preview-frame-overlay:focus-visible ~ .preview-frame-bar .preview-frame-bar-status {
+  color: var(--accent);
+}
+
+/* Inert state — no liveUrl means no overlay and no interaction, so the
+   cursor reads as unavailable, not clickable-but-broken. */
+.preview-frame[data-interactive="false"] {
+  cursor: default;
+}
+
+/* The game-dev spring lift (tokens/riders/game-dev.css) targets
+   .playable directly and fires on hover since the frame fills its
+   parent — but keyboard focus lands on the overlay link, not the frame
+   div, so this one line extends the same rule to that case. Nothing new
+   is introduced; it's plumbing for the existing rider, not a new motion. */
+[data-mode="game-dev"] .playable:has(.preview-frame-overlay:focus-visible) {
+  transform: translateY(-4px);
+}

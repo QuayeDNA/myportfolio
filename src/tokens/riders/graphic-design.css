@@ -1,0 +1,41 @@
+/* tokens/riders/graphic-design.css — Section 7.3
+   One governed image slot, scoped to [data-mode="graphic-design"].
+   A single duotone-in-accent overlay, one crop ratio per plate, always
+   paired with the existing mono label pattern — never a card, never a
+   filter stack. */
+
+[data-mode="graphic-design"] .plate {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+
+[data-mode="graphic-design"] .plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+[data-mode="graphic-design"] {
+  /* One documented color operation — a subtle duotone wash, not an
+     opaque overlay. Override per-plate with an inline custom property
+     if a specific image needs more or less, but keep it a single value. */
+  --duotone-strength: 0.16;
+}
+
+[data-mode="graphic-design"] .plate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  mix-blend-mode: multiply;
+  opacity: var(--duotone-strength);
+  pointer-events: none;
+}
+
+/* Landscape-oriented plates (posters, campaign shots) can opt into the
+   wider ratio — still exactly one ratio per plate, chosen once. */
+[data-mode="graphic-design"] .plate[data-ratio="wide"] {
+  aspect-ratio: 16 / 9;
+}

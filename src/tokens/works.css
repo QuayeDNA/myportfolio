@@ -95,3 +95,36 @@
   opacity: var(--muted-opacity);
   margin: 0;
 }
+
+/* Section spine — the recurring mono label heading every section, so
+   the detail page reads as one continuous ledger. */
+.section-index {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: var(--muted-opacity);
+  margin-bottom: var(--space-sm);
+}
+
+/* Spec strip — the compact facts under the hero. Mono label/value pairs
+   wrapping into a grid; no rule of its own, spacing does the work. */
+.work-spec {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--space-sm) var(--space-lg);
+}
+
+.work-spec-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: var(--muted-opacity);
+}
+
+.work-spec-value {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  margin-top: 2px;
+}

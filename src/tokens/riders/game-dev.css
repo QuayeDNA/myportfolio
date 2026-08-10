@@ -1,0 +1,23 @@
+/* tokens/riders/game-dev.css — Section 7.2
+   One motion primitive, scoped to [data-mode="game-dev"], applied only
+   to elements explicitly marked .playable. Nowhere else in the system
+   gets a transform transition. */
+
+[data-mode="game-dev"] .playable {
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-mode="game-dev"] .playable:hover,
+[data-mode="game-dev"] .playable:focus-visible {
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-mode="game-dev"] .playable {
+    transition: none;
+  }
+  [data-mode="game-dev"] .playable:hover,
+  [data-mode="game-dev"] .playable:focus-visible {
+    transform: none;
+  }
+}
