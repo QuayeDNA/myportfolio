@@ -110,6 +110,10 @@ export interface ProjectLink {
 
 export type ProjectStatus = "concept" | "in-progress" | "completed" | "archived";
 
+/**
+ * One website inside a client-work collection. Rendered as its own preview
+ * frame and live link in the detail-page carousel.
+ */
 export interface ClientSite {
   title: string;
   tagline?: string;

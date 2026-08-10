@@ -25,12 +25,12 @@ export function ClientSitesCarousel({ sites }: ClientSitesCarouselProps) {
   };
 
   return (
-    <div className="client-carousel" onKeyDown={handleKeyDown}>
+    <div className="client-carousel" role="region" aria-roledescription="carousel" onKeyDown={handleKeyDown}>
       <div className="client-carousel-nav" role="group" aria-label="Client websites">
         <button type="button" onClick={() => goTo(index - 1)} disabled={count <= 1} aria-label="Previous site">
           ←
         </button>
-        <span className="client-carousel-index">
+        <span className="client-carousel-index" aria-live="polite">
           {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
         </span>
         <button type="button" onClick={() => goTo(index + 1)} disabled={count <= 1} aria-label="Next site">
@@ -38,7 +38,7 @@ export function ClientSitesCarousel({ sites }: ClientSitesCarouselProps) {
         </button>
       </div>
 
-      <WorkPreviewFrame title={site.title} previewImage={site.previewImage} liveUrl={site.liveUrl} />
+      <WorkPreviewFrame key={site.title} title={site.title} previewImage={site.previewImage} liveUrl={site.liveUrl} />
 
       <div className="client-carousel-meta">
         {site.tagline && <p className="client-carousel-caption">{site.tagline}</p>}
