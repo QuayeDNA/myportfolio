@@ -1,0 +1,97 @@
+/* ============================================================
+   works.css
+   Detail-page preview block: iframe frame, gallery, slots, and
+   the typographic placeholder. All structure comes from the rule
+   and spacing tokens — the iframe and images are content, not
+   decoration, so no borders-as-decoration, no shadows, no cards.
+   ============================================================ */
+
+.work-preview {
+  border-top: var(--rule-width) solid var(--text);
+  border-bottom: var(--rule-width) solid var(--text);
+  padding: var(--space-md) 0;
+}
+
+/* Preview / Images toggle — two .btn-like mono buttons, active
+   state shown by accent color + weight (the two approved
+   interactions; no new hover effect). */
+.work-preview-toggle {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-sm);
+}
+
+.work-preview-toggle button {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--text);
+  opacity: var(--muted-opacity);
+  cursor: pointer;
+  transition: color 200ms ease, font-weight 250ms ease;
+}
+
+.work-preview-toggle button[data-active="true"] {
+  opacity: 1;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.work-preview-toggle span {
+  opacity: var(--muted-opacity);
+}
+
+.work-preview-iframe {
+  display: block;
+  width: 100%;
+  height: clamp(320px, 60vh, 640px);
+  border: none;
+  background: var(--ground);
+}
+
+.work-preview-gallery {
+  display: flex;
+  flex-direction: column;
+}
+
+.work-preview-slot {
+  border-bottom: var(--rule-width-hairline) solid var(--text);
+  padding: var(--space-md) 0;
+}
+
+.work-preview-slot:last-child {
+  border-bottom: none;
+}
+
+.work-preview-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.work-preview-placeholder {
+  padding: var(--space-xl) 0;
+}
+
+.work-preview-placeholder-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(1.4rem, 4vw, 2.2rem);
+  color: var(--text);
+  margin: 0 0 var(--space-xs);
+}
+
+.work-preview-placeholder-body {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text);
+  opacity: var(--muted-opacity);
+  margin: 0;
+}
