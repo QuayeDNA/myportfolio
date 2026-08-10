@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { usePageMeta } from "../lib/usePageMeta";
 import { PageReveal } from "../components/ui/PageReveal";
-import { getAllProjects } from "../data/content";
+import { getAllProjects } from "../data";
 
 const modeLabel: Record<string, string> = {
   "game-dev": "Game Dev",
@@ -23,7 +23,7 @@ export function WorksPage() {
           all.map((project, i) => {
             const label = modeLabel[project.mode] || project.mode;
             return (
-              <Link key={project._id} to="#" className="no-underline">
+              <Link key={project._id} to={`/works/${project.slug.current}`} className="no-underline">
                 <article className="ledger-row">
                   <div className="ledger-index">{String(i + 1).padStart(2, "0")}</div>
                   <div>

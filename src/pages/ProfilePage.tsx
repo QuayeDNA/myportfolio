@@ -2,7 +2,8 @@ import { Link } from "react-router-dom";
 import { usePageMeta } from "../lib/usePageMeta";
 import { PageReveal } from "../components/ui/PageReveal";
 import { HeroSnake } from "../components/HeroGrid/HeroSnake";
-import { profile, getFeaturedProjects, type RichTextBlock } from "../data/content";
+import { profile, getFeaturedProjects } from "../data";
+import type { RichTextBlock } from "../types";
 
 function renderRichText(blocks: RichTextBlock[]) {
   return blocks.map((block, i) => {
@@ -79,7 +80,7 @@ export const ProfilePage = () => {
           featured.map((project, i) => {
             const label = modeLabel[project.mode] || project.mode;
             return (
-              <Link key={project._id} to="#" className="no-underline">
+              <Link key={project._id} to={`/works/${project.slug.current}`} className="no-underline">
                 <article className="ledger-row">
                   <div className="ledger-index">{String(i + 1).padStart(2, "0")}</div>
                   <div>
