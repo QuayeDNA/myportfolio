@@ -4,6 +4,7 @@ import { usePageMeta } from "../lib/usePageMeta";
 import { PageReveal } from "../components/ui/PageReveal";
 import { ImageWithFallback } from "../components/ImageWithFallback";
 import { WorkPreviewFrame } from "../components/WorkPreviewFrame";
+import { ClientSitesCarousel } from "../components/ClientSitesCarousel";
 import { NotFoundPage } from "./NotFoundPage";
 import { getProjectBySlug, getProjects } from "../data";
 import type { Project, RichTextBlock } from "../types";
@@ -25,11 +26,11 @@ export function WorkDetailPage() {
 
   // Default to the gallery only when there's genuinely nothing to preview
   // (no live site, no dedicated screenshot) but images exist.
-  const [view, setView] = useState<"preview" | "images">(() =>
-    project && !project.liveUrl && !project.previewImage && project.images.length > 0
-      ? "images"
-      : "preview"
-  );
+  const [view, setView] = useState<"preview" | "images">(() => {
+    if (!project) return "preview";
+    if (project.clientSites?.length) return "preview";
+    return !project.liveUrl && !project.previewImage && project.images.length > 0 ? "images" : "preview";
+  });
 
   usePageMeta(project?.title ?? "Work");
 
@@ -38,9 +39,14 @@ export function WorkDetailPage() {
   }
 
   const label = modeLabel[project.mode] || project.mode;
-  const hasImages = project.images.length > 0;
   const isGameDev = project.mode === "game-dev";
   const isGraphicDesign = project.mode === "graphic-design";
+
+  const clientSites = project.clientSites ?? [];
+  const isCollection = clientSites.length > 0;
+  const hasImages = isCollection
+    ? clientSites.some((site) => Boolean(site.previewImage))
+    : project.images.length > 0;
 
   const specRows: { label: string; value: string }[] = [
     { label: "Year", value: project.year },
@@ -53,12 +59,19 @@ export function WorkDetailPage() {
   ].filter((row): row is { label: string; value: string } => row !== null);
 
   const links =
-    project.links?.length
-      ? project.links
-      : ([
-          project.liveUrl ? { label: "Visit live site", url: project.liveUrl, kind: "live" } : null,
-          project.githubUrl ? { label: "Source", url: project.githubUrl, kind: "source" } : null,
-        ].filter((l): l is { label: string; url: string; kind: string } => l !== null));
+    isCollection
+      ? [
+          ...clientSites
+            .filter((site) => site.liveUrl)
+            .map((site) => ({ label: `Visit ${site.title}`, url: site.liveUrl as string, kind: "live" as const })),
+          ...(project.links ?? []),
+        ]
+      : project.links?.length
+        ? project.links
+        : ([
+            project.liveUrl ? { label: "Visit live site", url: project.liveUrl, kind: "live" } : null,
+            project.githubUrl ? { label: "Source", url: project.githubUrl, kind: "source" } : null,
+          ].filter((l): l is { label: string; url: string; kind: string } => l !== null));
 
   const story = (
     [
@@ -153,24 +166,43 @@ export function WorkDetailPage() {
           )}
 
           {view === "preview" || !hasImages ? (
-            <WorkPreviewFrame
-              title={project.title}
-              previewImage={project.previewImage}
-              liveUrl={project.liveUrl}
-              className={isGameDev ? "playable" : undefined}
-            />
+            isCollection ? (
+              <ClientSitesCarousel sites={clientSites} />
+            ) : (
+              <WorkPreviewFrame
+                title={project.title}
+                previewImage={project.previewImage}
+                liveUrl={project.liveUrl}
+                className={isGameDev ? "playable" : undefined}
+              />
+            )
           ) : (
             <div className="work-preview-gallery">
-              {project.images.map((img, i) => (
-                <div key={img} className={isGraphicDesign ? "plate" : "work-preview-slot"}>
-                  <ImageWithFallback
-                    images={[img]}
-                    alt={`${project.title} — image ${i + 1}`}
-                    className="work-preview-img"
-                    fallback={<span className="tag">image unavailable</span>}
-                  />
-                </div>
-              ))}
+              {isCollection
+                ? clientSites.map((site) => (
+                    <div key={site.title} className="work-preview-slot">
+                      {site.previewImage ? (
+                        <ImageWithFallback
+                          images={[site.previewImage]}
+                          alt={site.title}
+                          className="work-preview-img"
+                          fallback={<span className="tag">image unavailable</span>}
+                        />
+                      ) : (
+                        <span className="tag">{site.title}</span>
+                      )}
+                    </div>
+                  ))
+                : project.images.map((img, i) => (
+                    <div key={img} className={isGraphicDesign ? "plate" : "work-preview-slot"}>
+                      <ImageWithFallback
+                        images={[img]}
+                        alt={`${project.title} — image ${i + 1}`}
+                        className="work-preview-img"
+                        fallback={<span className="tag">image unavailable</span>}
+                      />
+                    </div>
+                  ))}
             </div>
           )}
         </section>
