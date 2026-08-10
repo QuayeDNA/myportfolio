@@ -110,6 +110,21 @@ export interface ProjectLink {
 
 export type ProjectStatus = "concept" | "in-progress" | "completed" | "archived";
 
+export interface ClientSite {
+  title: string;
+  tagline?: string;
+  description?: string;
+  role?: string;
+  client?: string;
+  year: string;
+  status?: ProjectStatus;
+  technologies: string[];
+  liveUrl?: string;
+  previewImage?: string;
+  links?: ProjectLink[];
+  orientation?: "landscape" | "portrait" | "square";
+}
+
 export interface Project {
   _id: string;
   title: string;
@@ -157,6 +172,12 @@ export interface Project {
   liveUrl?: string;
   githubUrl?: string;
   links?: ProjectLink[];
+
+  /**
+   * A client-website collection. When present, the detail page renders each
+   * site as its own preview frame (carousel) instead of a single preview.
+   */
+  clientSites?: ClientSite[];
 
   // ── Narrative ──
   problem?: string;
