@@ -128,3 +128,60 @@
   font-size: 0.85rem;
   margin-top: 2px;
 }
+
+/* Client-websites collection carousel — the same mono nav language as
+   the Preview/Images toggle, no new interactions beyond color shift. */
+.client-carousel-nav {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-sm);
+}
+
+.client-carousel-nav button {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--text);
+  opacity: var(--muted-opacity);
+  cursor: pointer;
+  transition: color 200ms ease, font-weight 250ms ease;
+}
+
+.client-carousel-nav button:hover:not(:disabled) {
+  color: var(--accent);
+}
+
+.client-carousel-nav button:disabled {
+  opacity: calc(var(--muted-opacity) * 0.4);
+  cursor: default;
+}
+
+.client-carousel-index {
+  opacity: var(--muted-opacity);
+}
+
+.client-carousel-meta {
+  margin-top: var(--space-sm);
+}
+
+.client-carousel-caption {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: var(--muted-opacity);
+}
+
+.client-carousel-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
