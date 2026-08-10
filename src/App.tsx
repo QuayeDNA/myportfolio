@@ -9,8 +9,8 @@ import { SoftwareDevPage } from "@/pages/SoftwareDevPage";
 import { ContactPage } from "@/pages/ContactPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { DesignSystemPage } from "@/pages/DesignSystemPage";
-import { ModeProvider } from "@/contexts/ModeContext";
-import { ThemeProvider } from "@/contexts/ThemeContext";
+import { ModeProvider } from "@/contexts/ModeProvider";
+import { ThemeProvider } from "@/contexts/ThemeProvider";
 import { SmoothScroll } from "@/lib/SmoothScroll";
 
 function App() {

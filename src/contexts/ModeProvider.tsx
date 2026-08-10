@@ -1,13 +1,5 @@
-import { createContext, useContext, useEffect, useState } from "react";
-
-export type Mode = "game-dev" | "graphic-design" | "software-dev";
-
-interface ModeContextValue {
-  mode: Mode;
-  setMode: (mode: Mode) => void;
-}
-
-const ModeContext = createContext<ModeContextValue | null>(null);
+import { useEffect, useState } from "react";
+import { ModeContext, type Mode } from "./ModeContext";
 
 export function ModeProvider({ children }: { children: React.ReactNode }) {
   const [mode, setMode] = useState<Mode>(() => {
@@ -27,10 +19,4 @@ export function ModeProvider({ children }: { children: React.ReactNode }) {
       {children}
     </ModeContext.Provider>
   );
-}
-
-export function useMode() {
-  const ctx = useContext(ModeContext);
-  if (!ctx) throw new Error("useMode must be used within a ModeProvider");
-  return ctx;
 }
