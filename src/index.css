@@ -9,6 +9,7 @@
 @import "./tokens/buttons.css";
 @import "./tokens/forms.css";
 @import "./tokens/nav.css";
+@import "./tokens/filter.css";
 @import "./tokens/states.css";
 @import "./tokens/profile.css";
 @import "./tokens/snake.css";

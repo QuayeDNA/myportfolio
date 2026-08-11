@@ -1,0 +1,56 @@
+/* ============================================================
+   filter.css
+   One new interaction on the ledger: a row of bracket tags that
+   filter a list by skill. No new visual language — each tag is a
+   .tag wearing button semantics, and selection uses the same two
+   approved interactions (a color shift and a font-weight shift),
+   never a new active style.
+   ============================================================ */
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  padding: var(--space-sm) 0;
+  border-top: var(--rule-width) solid var(--text);
+  border-bottom: var(--rule-width) solid var(--text);
+  margin-bottom: var(--space-lg);
+}
+
+.filter-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  opacity: var(--muted-opacity);
+  cursor: pointer;
+  padding: 0.75rem 0;
+  transition: color 200ms ease, font-weight 200ms ease;
+}
+
+.filter-tag::before { content: "[ "; }
+.filter-tag::after { content: " ]"; }
+
+.filter-tag:hover,
+.filter-tag:focus-visible {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.filter-tag:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: var(--focus-offset);
+}
+
+.filter-tag[aria-pressed="true"] {
+  color: var(--accent);
+  opacity: 1;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter-tag {
+    transition: none;
+  }
+}

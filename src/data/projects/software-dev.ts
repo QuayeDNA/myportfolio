@@ -66,7 +66,7 @@ export const softwareDevProjects: Project[] = [
     status: "in-progress",
     featured: true,
     order: 2,
-
+    liveUrl: "https://edunexus-web-three.vercel.app/",
     images: [],
     orientation: "landscape",
 
@@ -236,42 +236,6 @@ export const softwareDevProjects: Project[] = [
   },
 
   {
-    _id: "proj-gamehub-mobile",
-    title: "GameHub Mobile",
-    slug: { current: "gamehub-mobile" },
-    tagline: "A mobile-first web games portal",
-    description:
-      "A cyberpunk-themed, mobile-first games portal — Friv or Y8, rebuilt for phone browsers. Pulls 400+ free-to-play games from the FreeToGame API with real thumbnails, genre filters, search, and detail pages, with an offline mock fallback when the API is unreachable.",
-    shortDescription: "Mobile-first portal for 400+ free-to-play games",
-    mode: "software-dev",
-    category: "software",
-    role: "Solo developer",
-    client: "Self-initiated",
-    year: "2026",
-    status: "completed",
-    featured: true,
-    order: 7,
-
-    images: [],
-    orientation: "portrait",
-
-    technologies: ["React", "TypeScript", "FreeToGame API", "CSS"],
-    platform: ["Web (mobile-first)"],
-
-    githubUrl: "https://github.com/QuayeDNA/gamehub-mobile",
-
-    problem:
-      "Game portals are built for desktop first and buried in clutter; on a phone they're a wall of thumbnails with no way to filter 400+ titles down to something you actually want to play.",
-    solution:
-      "A mobile-first portal with bottom navigation and touch gestures — genre filters, search, and real metadata from the FreeToGame API, styled in a cyberpunk neon so the portal itself has a personality.",
-    highlights: [
-      "400+ free-to-play games with real thumbnails and metadata, no API key required",
-      "Genre browsing and search tuned for thumb-driven mobile navigation",
-      "Offline mock fallback and a CORS proxy fallback so the portal never hard-fails",
-    ],
-  },
-
-  {
     _id: "proj-skaflo",
     title: "skaflo",
     slug: { current: "skaflo" },
@@ -385,7 +349,7 @@ export const softwareDevProjects: Project[] = [
     mode: "software-dev",
     category: "client-websites",
     role: "Frontend developer",
-    client: "Shebre, Osuele Ventures, GG-Prosperity Ventures",
+    client: "Shebre, Osuele Ventures, GG-Prosperity Ventures, Ritafos Crafts",
     year: "2025–2026",
     duration: "2025–2026",
     status: "completed",
@@ -408,7 +372,7 @@ export const softwareDevProjects: Project[] = [
         year: "2026",
         status: "completed",
         technologies: ["Next.js 16", "Sanity", "Tailwind CSS v4", "React Hook Form", "Resend", "Zod"],
-        liveUrl: "https://shebre.com",
+        liveUrl: "https://shebre.org",
         orientation: "landscape",
       },
       {
@@ -421,7 +385,7 @@ export const softwareDevProjects: Project[] = [
         year: "2025",
         status: "completed",
         technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "Framer Motion", "React Router"],
-        liveUrl: "https://osuele.com",
+        liveUrl: "https://osv-web.vercel.app/",
         orientation: "landscape",
       },
       {
@@ -434,7 +398,20 @@ export const softwareDevProjects: Project[] = [
         year: "2026",
         status: "completed",
         technologies: ["Next.js", "Sanity", "Tailwind CSS", "React Hook Form", "Zod", "Formspree"],
-        liveUrl: "https://www.gg-prosperity.com",
+        liveUrl: "https://gg-prosperity.vercel.app/",
+        orientation: "landscape",
+      },
+      {
+        title: "Ritafos Crafts",
+        tagline: "Storefront for an arts and crafts business",
+        description:
+          "A production website for an arts and crafts website that specializes in the selling of traditional art works and art peices with a catalogue and access to artisans",
+        role: "Frontend developer",
+        client: "Ritafos Crafts",
+        year: "2024",
+        status: "completed",
+        technologies: ["React", "Sanity", "Tailwind CSS", "React Hook Form", "Zod", "Formspree"],
+        liveUrl: "https://www.ritafoscrafts.com/",
         orientation: "landscape",
       },
     ],
@@ -447,6 +424,7 @@ export const softwareDevProjects: Project[] = [
       "Shebre — a print-ephemera design language (kente, stamps, torn paper) over Next.js and Sanity",
       "Osuele Ventures — a six-page corporate site spanning telecom, construction, and a sports club",
       "GG-Prosperity — sustainable energy & agriculture site with a full Sanity content model and analytics",
+      "Ritafos Craft — a comprehensive website showcasing the arts and crafts of rich ghanaian culture and heritage."
     ],
   },
 ];

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Lenis from "lenis";
+import { setScrollInstance } from "./scrollManager";
 
 function useReducedMotion() {
   const [reduce, setReduce] = useState(false);
@@ -29,8 +30,12 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       touchMultiplier: 1.5,
       autoRaf: true,
     });
+    setScrollInstance(lenis);
 
-    return () => lenis.destroy();
+    return () => {
+      setScrollInstance(null);
+      lenis.destroy();
+    };
   }, [reducedMotion]);
 
   return <>{children}</>;

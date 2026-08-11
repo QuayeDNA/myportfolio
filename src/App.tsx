@@ -13,6 +13,7 @@ import { DesignSystemPage } from "@/pages/DesignSystemPage";
 import { ModeProvider } from "@/contexts/ModeProvider";
 import { ThemeProvider } from "@/contexts/ThemeProvider";
 import { SmoothScroll } from "@/lib/SmoothScroll";
+import { ScrollToTop } from "@/components/ui/ScrollToTop";
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
     <ModeProvider>
       <Router>
         <SmoothScroll>
+        <ScrollToTop />
         <MainLayout>
           <Routes>
             <Route path="/" element={<ProfilePage />} />
