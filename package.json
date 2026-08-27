@@ -13,6 +13,7 @@
     "sanity:deploy": "sanity deploy"
   },
   "dependencies": {
+    "@react-three/drei": "^10.7.8",
     "@react-three/fiber": "^9.7.0",
     "@sanity/client": "^7.23.0",
     "@sanity/image-url": "^2.1.1",

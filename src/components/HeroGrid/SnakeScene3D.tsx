@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Canvas } from "@react-three/fiber";
+import { Canvas, useThree } from "@react-three/fiber";
+import { OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
 
 /**
@@ -180,6 +181,29 @@ function Voxel({
   );
 }
 
+/**
+ * Double-clicking the canvas snaps the camera back to the auto-fit
+ * isometric framing. OrbitControls (makeDefault) exposes the instance
+ * it created as state.controls; its constructor snapshot the pose at
+ * mount, which is exactly the auto-fit we want as the anchor.
+ */
+function ResetView() {
+  const gl = useThree((s) => s.gl);
+  const controls = useThree((s) => s.controls) as { reset: () => void; update: () => void } | null;
+
+  useEffect(() => {
+    const el = gl.domElement;
+    const onDoubleClick = () => {
+      controls?.reset();
+      controls?.update();
+    };
+    el.addEventListener("dblclick", onDoubleClick);
+    return () => el.removeEventListener("dblclick", onDoubleClick);
+  }, [gl, controls]);
+
+  return null;
+}
+
 // ---- main component -----------------------------------------------------
 
 interface SnakeScene3DProps {
@@ -205,12 +229,15 @@ export function SnakeScene3D({ excludeRect = null }: SnakeScene3DProps) {
     if (!el) return;
     const observer = new ResizeObserver((entries) => {
       const { width, height } = entries[0].contentRect;
-      const cols = Math.min(MAX_CELLS, Math.max(MIN_CELLS, Math.round(width / TARGET_CELL_PX)));
-      const rows = Math.min(MAX_CELLS, Math.max(MIN_CELLS, Math.round(height / TARGET_CELL_PX)));
+      // Square board: cols === rows always (2x2, 8x8, 20x20…). The side
+      // length is driven by the smaller container dimension so the board
+      // never overflows either axis.
+      const side = Math.min(width, height);
+      const n = Math.min(MAX_CELLS, Math.max(MIN_CELLS, Math.round(side / TARGET_CELL_PX)));
       setDims((prev) =>
-        prev && prev.cols === cols && prev.rows === rows && prev.widthPx === width && prev.heightPx === height
+        prev && prev.cols === n && prev.rows === n && prev.widthPx === width && prev.heightPx === height
           ? prev
-          : { cols, rows, widthPx: width, heightPx: height }
+          : { cols: n, rows: n, widthPx: width, heightPx: height }
       );
     });
     observer.observe(el);
@@ -219,7 +246,9 @@ export function SnakeScene3D({ excludeRect = null }: SnakeScene3DProps) {
 
   useEffect(() => {
     if (!dims) return;
-    const cellPx = dims.widthPx / dims.cols;
+    // Square cells (CUBE = 1): a cell's screen size is the square side
+    // divided by n, identical on both axes.
+    const cellPx = Math.min(dims.widthPx, dims.heightPx) / dims.cols;
     wallRef.current = wallCells(dims.cols, dims.rows, excludeRect, cellPx);
     gameRef.current = freshGame(dims.cols, dims.rows, wallRef.current);
     setTick((n) => n + 1);
@@ -363,6 +392,17 @@ export function SnakeScene3D({ excludeRect = null }: SnakeScene3DProps) {
           height={0.35}
           color={colors.food}
         />
+        <OrbitControls
+          makeDefault
+          enableDamping
+          dampingFactor={0.08}
+          target={[0, 0, 0]}
+          minDistance={camDist * 0.2}
+          maxDistance={camDist * 8}
+          minZoom={zoom * 0.25}
+          maxZoom={zoom * 6}
+        />
+        <ResetView />
       </Canvas>
     </div>
   );
