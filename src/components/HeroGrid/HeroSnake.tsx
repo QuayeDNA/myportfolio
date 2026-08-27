@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { SnakeGrid } from "./SnakeGrid";
-import "../../tokens/snake.css"; // adjust path to wherever tokens/ actually lives in your project
+import { SnakeScene3D } from "./SnakeScene3D";
+import "../../tokens/snake.css";
 
 interface HeroSnakeProps {
   name: string;
@@ -77,7 +77,7 @@ export function HeroSnake({ name, headline, portraitUrl }: HeroSnakeProps) {
   return (
     <div className="hero-snake-wrapper">
       <div ref={gridSlotRef} className="hero-snake-grid-slot">
-        <SnakeGrid excludeRect={excludeRect} />
+        <SnakeScene3D excludeRect={excludeRect} />
       </div>
 
       <div ref={textRef} className="hero-snake-text">

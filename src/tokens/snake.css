@@ -132,3 +132,13 @@
     transition: none;
   }
 }
+
+.snake-3d-wrapper {
+  position: absolute;
+  inset: 0;
+}
+.snake-3d-wrapper canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}

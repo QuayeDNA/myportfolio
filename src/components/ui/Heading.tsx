@@ -20,7 +20,8 @@ export function Heading({
   className,
   children,
 }: HeadingProps) {
-  const Tag: React.ElementType = as || (`h${level}` as React.ElementType);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const Tag = (as || `h${level}`) as any;
 
   return (
     <Tag
