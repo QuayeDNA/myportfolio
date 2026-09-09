@@ -1,11 +1,14 @@
 import type { NavItem } from "../types";
 
 export const navigationItems: NavItem[] = [
-  { id: "profile", label: "Profile", icon: "User", path: "/", tooltip: "Profile & About" },
-  { id: "education", label: "Education", icon: "GraduationCap", path: "/education", tooltip: "Education & Courses" },
-  { id: "experience", label: "Experience", icon: "Briefcase", path: "/experience", tooltip: "Work Experience" },
-  { id: "projects", label: "Projects", icon: "Code", path: "/projects", tooltip: "Projects & Portfolio" },
-  { id: "resume", label: "Resume", icon: "FileText", path: "/resume", tooltip: "Download Resume" },
+  { id: "home", label: "Home", icon: "User", path: "/", tooltip: "Home" },
+  { id: "work", label: "Work", icon: "Code", path: "/work", tooltip: "Work — 3 practice areas" },
+  { id: "about", label: "About", icon: "GraduationCap", path: "/about", tooltip: "About" },
   { id: "contact", label: "Contact", icon: "Mail", path: "/contact", tooltip: "Get In Touch" },
-  { id: "blog", label: "Blog", icon: "BookOpen", path: "/blog", tooltip: "Articles & Insights" },
+];
+
+export const workSubNav: NavItem[] = [
+  { id: "software-dev", label: "Software Dev", icon: "Code", path: "/work/software-dev", tooltip: "Web, mobile, tools" },
+  { id: "game-dev", label: "Game Dev", icon: "Gamepad", path: "/work/game-dev", tooltip: "Godot projects" },
+  { id: "graphic-design", label: "Design", icon: "Palette", path: "/work/graphic-design", tooltip: "Graphic + UI work" },
 ];

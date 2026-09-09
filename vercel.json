@@ -1,5 +1,11 @@
 {
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
+  "redirects": [
+    { "source": "/works", "destination": "/work", "permanent": true },
+    { "source": "/works/:slug", "destination": "/work/:slug", "permanent": true },
+    { "source": "/software-dev", "destination": "/work/software-dev", "permanent": true },
+    { "source": "/game-dev", "destination": "/work/game-dev", "permanent": true },
+    { "source": "/graphic-design", "destination": "/work/graphic-design", "permanent": true },
+    { "source": "/projects", "destination": "/work", "permanent": true }
+  ],
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
