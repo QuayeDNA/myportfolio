@@ -1,186 +1,81 @@
+import { Link } from "react-router-dom";
 import { usePageMeta } from "../lib/usePageMeta";
 import { PageReveal } from "../components/ui/PageReveal";
-import {
-  profile,
-  experience,
-  education,
-  skills,
-  resumeData,
-} from "../data";
+import { profile, experience, education, skills } from "../data";
 import type { RichTextBlock } from "../types";
-import {
-  IdentityMark,
-  WaveArt,
-  CodeMark,
-  DesignMark,
-  GameMark,
-  TimelineLine,
-  FoundationArt,
-  ToolkitArt,
-  ConnectArt,
-} from "../components/svgs";
 
-function renderRichText(blocks: RichTextBlock[]) {
-  return blocks.map((block, i) => {
-    if (block._type !== "block") return null;
-    return (
-      <p
-        key={i}
-        className="font-display text-[clamp(1rem,2vw,1.15rem)] leading-[1.6] text-text opacity-[var(--muted-opacity)]"
-      >
-        {block.children.map((child, j) => (
-          <span key={j}>{child.text}</span>
-        ))}
-      </p>
-    );
-  });
+function getFirstSentence(blocks: RichTextBlock[]): string {
+  const full = blocks
+    .filter((b) => b._type === "block")
+    .map((b) => b.children.map((c) => c.text).join(""))
+    .join(" ");
+  const match = full.match(/[^.!?]+[.!?]+/);
+  if (match) return match[0].trim();
+  return full;
 }
+
+type TimelineEntry = {
+  id: string;
+  title: string;
+  meta: string;
+  highlights: string[];
+  startDate: string;
+};
 
 export function AboutPage() {
   usePageMeta("About");
 
-  const sortedExperience = [...experience].sort((a, b) => a.order - b.order);
-  const sortedEducation = [...education].sort((a, b) => a.order - b.order);
+  const bioFirstSentence = getFirstSentence(profile.bio);
 
   const softwareSkills = skills.filter((s) => s.mode === "software-dev");
   const designSkills = skills.filter((s) => s.mode === "graphic-design");
   const gameSkills = skills.filter((s) => s.mode === "game-dev");
 
+  const processSteps = [
+    { index: "01", title: "Discover", detail: "brief, constraints, references" },
+    { index: "02", title: "Build", detail: "prototype, iterate, test" },
+    { index: "03", title: "Ship", detail: "document, deploy, hand off" },
+  ];
+
+  const timelineEntries: TimelineEntry[] = [
+    ...experience.map((exp) => ({
+      id: exp._id,
+      title: exp.role,
+      meta: `${exp.company}${exp.location ? ` — ${exp.location}` : ""} · ${exp.startDate.slice(0, 4)}–${exp.endDate ? exp.endDate.slice(0, 4) : "Present"}`,
+      highlights: exp.highlights,
+      startDate: exp.startDate,
+    })),
+    ...education.map((edu) => ({
+      id: edu._id,
+      title: edu.field ? `${edu.degree}, ${edu.field}` : edu.degree,
+      meta: `${edu.institution} · ${edu.startDate.slice(0, 4)}–${edu.endDate ? edu.endDate.slice(0, 4) : "Present"}`,
+      highlights: edu.highlights,
+      startDate: edu.startDate,
+    })),
+  ].sort((a, b) => (a.startDate < b.startDate ? 1 : -1));
+
   return (
     <PageReveal title="ABOUT">
-      {/* ───────── 01 — Identity ───────── */}
-      <section className="mt-[var(--space-xl)] section-mark" data-mark="01">
-        <div className="absolute -top-10 right-0 w-[200px] h-[200px] opacity-[0.06] pointer-events-none select-none">
-          <IdentityMark className="w-full h-full" />
-        </div>
-        <p className="section-label">Identity</p>
+      {/* ───────── 01 — Intro: Who I am, in one line ───────── */}
+      <section>
+        <p className="section-label">Who I am, in one line</p>
         <h1 className="font-display font-light leading-[0.9] tracking-[-0.02em] text-[clamp(2.5rem,8vw,5.5rem)] text-text transition-[font-weight] duration-[250ms] ease-[ease] hover:font-extrabold">
           {profile.name}
         </h1>
         <p className="font-display text-[clamp(1.1rem,2vw,1.5rem)] text-text mt-[var(--space-sm)] leading-snug">
           {profile.headline}
         </p>
-        <p className="font-mono text-[0.85rem] text-text opacity-[var(--muted-opacity)] mt-[var(--space-xs)]">
+        <p className="font-display text-[clamp(1rem,2vw,1.15rem)] leading-[1.7] text-text opacity-[var(--muted-opacity)] mt-[var(--space-md)] max-w-[65ch]">
+          {bioFirstSentence}
+        </p>
+        <p className="font-mono text-[0.75rem] uppercase tracking-[0.08em] opacity-[var(--muted-opacity)] mt-[var(--space-xs)]">
           {profile.businessName} — {profile.location}
         </p>
       </section>
 
-      {/* ───────── 02 — Story ───────── */}
-      <section className="mt-[var(--space-xl)] pt-[var(--space-lg)] border-t-[var(--rule-width)] border-text section-mark relative" data-mark="02">
-        <div className="absolute -top-6 left-0 w-full h-[120px] opacity-[0.05] pointer-events-none select-none overflow-hidden">
-          <WaveArt className="w-full h-full" />
-        </div>
-        <p className="section-label">Story</p>
-        <p className="font-display text-[clamp(1rem,2vw,1.15rem)] leading-[1.7] text-text">
-          {resumeData.summary}
-        </p>
-        <div className="mt-[var(--space-md)]">
-          {renderRichText(profile.bio)}
-        </div>
-      </section>
-
-      {/* ───────── 03 — Disciplines ───────── */}
-      <section className="mt-[var(--space-xl)] pt-[var(--space-lg)] border-t-[var(--rule-width)] border-text section-mark" data-mark="03">
-        <p className="section-label">Disciplines</p>
-        <div className="discipline-grid">
-          {profile.modePortals.map((portal, i) => {
-            const Symbol =
-              portal.mode === "software-dev"
-                ? CodeMark
-                : portal.mode === "graphic-design"
-                  ? DesignMark
-                  : GameMark;
-            return (
-              <div key={portal.mode} data-mode={portal.mode}>
-                <article className="discipline-cell">
-                  <div className="discipline-index">
-                    <span className="inline-block w-[60px] h-[60px] opacity-[0.2] align-middle mr-[var(--space-sm)]">
-                      <Symbol className="w-full h-full" />
-                    </span>
-                    {String(i + 1).padStart(2, "0")}
-                  </div>
-                  <h3 className="discipline-title">{portal.portalTitle}</h3>
-                  <div className="discipline-tagline">{portal.portalTagline}</div>
-                </article>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* ───────── 04 — Journey ───────── */}
-      <section className="mt-[var(--space-xl)] pt-[var(--space-lg)] border-t-[var(--rule-width)] border-text section-mark relative" data-mark="04">
-        <div className="absolute left-0 top-0 bottom-0 w-[40px] opacity-[0.05] pointer-events-none select-none hidden md:block">
-          <TimelineLine className="w-full h-full" />
-        </div>
-        <p className="section-label">Journey</p>
-        <div>
-          {sortedExperience.map((exp, i) => (
-            <article key={exp._id} className="ledger-row">
-              <div className="ledger-index">{String(i + 1).padStart(2, "0")}</div>
-              <div>
-                <h3 className="ledger-title">{exp.role}</h3>
-                <div className="ledger-meta">
-                  {exp.company}
-                  {exp.location ? ` — ${exp.location}` : ""} ·{" "}
-                  {exp.startDate.slice(0, 4)}–
-                  {exp.endDate ? exp.endDate.slice(0, 4) : "Present"}
-                </div>
-                {exp.highlights.length > 0 && (
-                  <div className="flex flex-wrap gap-x-[var(--space-xs)] gap-y-[2px] mt-[var(--space-xs)]">
-                    {exp.highlights.slice(0, 2).map((h) => (
-                      <span key={h} className="tag">
-                        {h}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* ───────── 05 — Foundation ───────── */}
-      <section className="mt-[var(--space-xl)] pt-[var(--space-lg)] border-t-[var(--rule-width)] border-text section-mark relative" data-mark="05">
-        <div className="absolute -top-6 left-0 w-full h-[100px] opacity-[0.04] pointer-events-none select-none overflow-hidden">
-          <FoundationArt className="w-full h-full" />
-        </div>
-        <p className="section-label">Foundation</p>
-        <div>
-          {sortedEducation.map((edu, i) => (
-            <article key={edu._id} className="ledger-row">
-              <div className="ledger-index">{String(i + 1).padStart(2, "0")}</div>
-              <div>
-                <h3 className="ledger-title">
-                  {edu.degree}
-                  {edu.field ? `, ${edu.field}` : ""}
-                </h3>
-                <div className="ledger-meta">
-                  {edu.institution} · {edu.startDate.slice(0, 4)}–
-                  {edu.endDate ? edu.endDate.slice(0, 4) : "Present"}
-                </div>
-                {edu.highlights.length > 0 && (
-                  <div className="flex flex-wrap gap-x-[var(--space-xs)] gap-y-[2px] mt-[var(--space-xs)]">
-                    {edu.highlights.map((h) => (
-                      <span key={h} className="tag">
-                        {h}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* ───────── 06 — Toolkit ───────── */}
-      <section className="mt-[var(--space-xl)] pt-[var(--space-lg)] border-t-[var(--rule-width)] border-text section-mark relative" data-mark="06">
-        <div className="absolute -bottom-6 left-0 w-full h-[120px] opacity-[0.04] pointer-events-none select-none overflow-hidden">
-          <ToolkitArt className="w-full h-full" />
-        </div>
-        <p className="section-label">Toolkit</p>
+      {/* ───────── 02 — Skills & stack ───────── */}
+      <section className="mt-[var(--space-xl)] pt-[var(--space-lg)] border-t-[var(--rule-width)] border-text">
+        <p className="section-label">Skills &amp; stack</p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-[var(--space-md)] mt-[var(--space-sm)]">
           <div>
             <p className="font-mono text-[0.7rem] uppercase tracking-[0.1em] opacity-[var(--muted-opacity)] mb-[var(--space-xs)]">
@@ -221,39 +116,65 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* ───────── 07 — Connect ───────── */}
-      <section className="mt-[var(--space-xl)] pt-[var(--space-lg)] border-t-[var(--rule-width)] border-text section-mark" data-mark="07">
-        <div className="absolute -top-10 right-0 w-[120px] h-[120px] opacity-[0.05] pointer-events-none select-none">
-          <ConnectArt className="w-full h-full" />
+      {/* ───────── 03 — Process: How I approach work ───────── */}
+      <section className="mt-[var(--space-xl)] pt-[var(--space-lg)] border-t-[var(--rule-width)] border-text">
+        <p className="section-label">Process</p>
+        <h2 className="font-display text-[clamp(1.4rem,3vw,2rem)] font-light tracking-[-0.01em] leading-none mb-[var(--space-sm)]">
+          How I approach work
+        </h2>
+        <div>
+          {processSteps.map((step) => (
+            <article key={step.index} className="ledger-row">
+              <div className="ledger-index">{step.index}</div>
+              <div>
+                <h3 className="ledger-title text-[clamp(1.2rem,3vw,1.8rem)]">{step.title}</h3>
+                <div className="ledger-meta">{step.detail}</div>
+              </div>
+            </article>
+          ))}
         </div>
-        <p className="section-label">Connect</p>
-        <div className="font-mono text-[0.85rem] text-text space-y-[var(--space-xs)] mt-[var(--space-sm)]">
-          <p>
-            <span className="opacity-[var(--muted-opacity)]">Email: </span>
-            <a
-              href={`mailto:${profile.email}`}
-              className="text-text no-underline transition-colors duration-200 ease-in-out hover:text-[var(--accent)]"
-            >
-              {profile.email}
-            </a>
+      </section>
+
+      {/* ───────── 04 — Timeline Since 2014 ───────── */}
+      <section className="mt-[var(--space-xl)] pt-[var(--space-lg)] border-t-[var(--rule-width)] border-text">
+        <p className="section-label">Since 2014 — Timeline</p>
+        <h2 className="font-display text-[clamp(1.4rem,3vw,2rem)] font-light tracking-[-0.01em] leading-none mb-[var(--space-sm)]">
+          Timeline
+        </h2>
+        <div>
+          {timelineEntries.map((entry, i) => (
+            <article key={entry.id} className="ledger-row">
+              <div className="ledger-index font-mono text-[0.75rem]">{entry.startDate.slice(0, 4)}</div>
+              <div>
+                <h3 className="ledger-title text-[clamp(1.1rem,2.5vw,1.6rem)]">{entry.title}</h3>
+                <div className="ledger-meta">{entry.meta}</div>
+                {entry.highlights.length > 0 && (
+                  <div className="flex flex-wrap gap-x-[var(--space-xs)] gap-y-[2px] mt-[var(--space-xs)]">
+                    {entry.highlights.slice(0, 2).map((h) => (
+                      <span key={h} className="tag">
+                        {h}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                {/* Hidden index for ledger pattern compliance on mobile stack */}
+                <span className="sr-only">{String(i + 1).padStart(2, "0")}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* ───────── 05 — CTA ───────── */}
+      <section className="mt-[var(--space-xl)] pt-[var(--space-lg)] border-t-[var(--rule-width)] border-text">
+        <p className="section-label">Next</p>
+        <div className="flex flex-col gap-[var(--space-sm)] items-start">
+          <Link to="/work" className="btn-primary no-underline inline-flex min-h-[44px] items-center">
+            See the work
+          </Link>
+          <p className="font-mono text-[0.7rem] uppercase tracking-[0.08em] opacity-[var(--muted-opacity)]">
+            Three practices — one ledger. Software, games, design.
           </p>
-          <p>
-            <span className="opacity-[var(--muted-opacity)]">Location: </span>
-            {profile.location}
-          </p>
-          <div className="flex flex-wrap gap-x-[var(--space-md)] gap-y-[var(--space-xs)] mt-[var(--space-sm)] pt-[var(--space-sm)] border-t-[var(--rule-width-hairline)] border-text">
-            {profile.socialLinks.map((link) => (
-              <a
-                key={link.platform}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono text-[0.75rem] text-text no-underline transition-colors duration-200 ease-in-out hover:text-[var(--accent)] uppercase tracking-[0.08em]"
-              >
-                {link.platform}
-              </a>
-            ))}
-          </div>
         </div>
       </section>
     </PageReveal>
