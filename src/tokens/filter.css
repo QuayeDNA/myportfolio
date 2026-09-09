@@ -43,7 +43,8 @@
   outline-offset: var(--focus-offset);
 }
 
-.filter-tag[aria-pressed="true"] {
+.filter-tag[aria-pressed="true"],
+.filter-tag[aria-current="page"] {
   color: var(--accent);
   opacity: 1;
   font-weight: 700;
