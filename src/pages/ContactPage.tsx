@@ -1,248 +1,201 @@
 import { useState } from "react";
-
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { usePageMeta } from "../lib/usePageMeta";
 import { profile, contactInfo } from "../data";
 import { PageReveal } from "../components/ui/PageReveal";
-
-type FormStatus = "idle" | "loading" | "success" | "error";
-
-function GithubIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-      <path d="M9 18c-4.51 2-5-2-7-2" />
-    </svg>
-  );
-}
-
-function LinkedinIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-      <rect width="4" height="12" x="2" y="9" />
-      <circle cx="4" cy="4" r="2" />
-    </svg>
-  );
-}
-
-function InstagramIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-    </svg>
-  );
-}
-
-const socialIcons: Record<string, React.ReactNode> = {
-  GitHub: <GithubIcon />,
-  LinkedIn: <LinkedinIcon />,
-  Instagram: <InstagramIcon />,
-};
-
-function validateEmail(v: string) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-}
+import { contactSchema, type ContactFormData } from "../lib/validateContact";
 
 export function ContactPage() {
   usePageMeta("Contact");
+  const [serverError, setServerError] = useState<string | null>(null);
+  const [success, setSuccess] = useState(false);
 
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [subject, setSubject] = useState("");
-  const [message, setMessage] = useState("");
-  const [status, setStatus] = useState<FormStatus>("idle");
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm<ContactFormData>({
+    resolver: zodResolver(contactSchema),
+    defaultValues: { name: "", email: "", message: "", subject: "" },
+  });
 
-  function validate(): boolean {
-    const e: Record<string, string> = {};
-    if (!name || name.length < 2) e.name = "Name is required (min. 2 characters)";
-    if (!email || !validateEmail(email)) e.email = "A valid email is required";
-    if (!message || message.length < 10) e.message = "Message is required (min. 10 characters)";
-    setErrors(e);
-    return Object.keys(e).length === 0;
+  async function onSubmit(data: ContactFormData) {
+    setServerError(null);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        const msg = body?.error ? JSON.stringify(body.error) : "Something went wrong. Please try again.";
+        throw new Error(msg);
+      }
+      setSuccess(true);
+      reset();
+    } catch (err) {
+      setServerError(err instanceof Error ? err.message : "Failed to send message.");
+    }
   }
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!validate()) return;
-    setStatus("loading");
-    // Simulated send — wire to Resend later
-    await new Promise((r) => setTimeout(r, 1500));
-    setStatus("success");
+  function handleReset() {
+    setSuccess(false);
+    setServerError(null);
+    reset();
   }
-
-  function resetForm() {
-    setName("");
-    setEmail("");
-    setSubject("");
-    setMessage("");
-    setErrors({});
-    setStatus("idle");
-  }
-
-  const contactRows = [
-    { index: "01", label: "EMAIL", value: profile.email, href: `mailto:${profile.email}` },
-    { index: "02", label: "PHONE", value: contactInfo.phone, href: `tel:${contactInfo.phone.replace(/\s/g, "")}` },
-    { index: "03", label: "LOCATION", value: profile.location, href: null },
-  ];
-
-  const socialRows = profile.socialLinks.map((link, i) => ({
-    index: String(i + 4).padStart(2, "0"),
-    platform: link.platform,
-    url: link.url,
-    icon: socialIcons[link.platform],
-  }));
 
   return (
     <PageReveal title="CONTACT">
-      {/* Hero */}
-      <section className="min-h-[clamp(16rem,40vh,24rem)] flex flex-col justify-end">
-        <h1 className="font-display font-light leading-[0.9] tracking-[-0.02em] text-[clamp(2.5rem,8vw,5.5rem)] text-text transition-[font-weight] duration-[250ms] ease-[ease] hover:font-extrabold">
-          GET IN TOUCH
-        </h1>
-        <p className="font-mono text-[0.85rem] text-text opacity-[var(--muted-opacity)] mt-2">
-          Have a project, question, or just want to say hi?
-        </p>
-      </section>
-
-      {/* Contact details ledger */}
-      <section className="mt-[var(--space-xl)]">
+      {/* 1 — Intro line */}
+      <section>
         <p className="section-label">Contact</p>
-        {contactRows.map((row) =>
-          row.href ? (
-            <a key={row.index} href={row.href} className="no-underline">
-              <article className="ledger-row">
-                <div className="ledger-index">{row.index}</div>
-                <div>
-                  <h3 className="ledger-title">{row.label}</h3>
-                  <div className="ledger-meta">{row.value}</div>
-                </div>
-              </article>
-            </a>
-          ) : (
-            <article key={row.index} className="ledger-row">
-              <div className="ledger-index">{row.index}</div>
-              <div>
-                <h3 className="ledger-title">{row.label}</h3>
-                <div className="ledger-meta">{row.value}</div>
-              </div>
-            </article>
-          )
-        )}
+        <p className="font-display text-[clamp(1.4rem,4vw,2.4rem)] font-light leading-[1.1] tracking-[-0.02em] max-w-[28ch] text-text">
+          Have something to build? Let&apos;s talk — I reply within 24 hours.
+        </p>
+        <div className="mt-[var(--space-md)] h-px bg-[var(--text)] opacity-10" aria-hidden="true" />
       </section>
 
-      {/* Social links ledger */}
-      <section className="mt-[var(--space-xl)]">
-        <p className="section-label">Social</p>
-        {socialRows.map((row) => (
-          <a key={row.index} href={row.url} target="_blank" rel="noopener noreferrer" className="no-underline">
-            <article className="ledger-row">
-              <div className="ledger-index">{row.index}</div>
-              <div>
-                <h3 className="ledger-title flex items-center gap-2">
-                  {row.icon}
-                  {row.platform}
-                </h3>
-              </div>
-            </article>
-          </a>
-        ))}
-      </section>
-
-      {/* Contact form */}
+      {/* 2 — Contact form */}
       <section className="mt-[var(--space-xl)]">
         <p className="section-label">Message</p>
 
-        {status === "success" ? (
-          <div className="py-[var(--space-lg)]">
-            <p className="font-display text-[clamp(1.6rem,5vw,3.2rem)] font-light leading-[1] text-text">
-              MESSAGE SENT
-            </p>
-            <button
-              className="btn mt-[var(--space-md)]"
-              onClick={resetForm}
-            >
-              Send another
-            </button>
+        {success ? (
+          <div className="alert" role="status">
+            <span className="alert-label">Sent</span>
+            <span className="alert-message">Thanks — your message is on its way. I&apos;ll reply within 24 hours.</span>
           </div>
+        ) : null}
+        {success ? (
+          <button type="button" className="btn mt-[var(--space-md)]" onClick={handleReset}>
+            Send another
+          </button>
         ) : (
-          <form onSubmit={handleSubmit} noValidate>
-            {status === "error" && (
-              <p className="field-error mb-[var(--space-md)]">
-                Something went wrong. Please try again.
-              </p>
+          <form onSubmit={handleSubmit(onSubmit)} noValidate>
+            {serverError && (
+              <div className="alert mb-[var(--space-md)]" role="alert">
+                <span className="alert-label">Error</span>
+                <span className="alert-message">{serverError}</span>
+              </div>
             )}
+
+            {/* honeypot — hidden from users */}
+            <input
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+              placeholder="Subject"
+              {...register("subject")}
+            />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-[var(--space-md)]">
               <div className="field">
-                <label className="field-label" htmlFor="contact-name">Name</label>
+                <label className="field-label" htmlFor="contact-name">
+                  Name
+                </label>
                 <input
                   id="contact-name"
                   className="field-input"
                   type="text"
                   placeholder="Your name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  disabled={status === "loading"}
-                  required
+                  autoComplete="name"
+                  disabled={isSubmitting}
+                  {...register("name")}
                 />
-                {errors.name && <span className="field-error">{errors.name}</span>}
+                {errors.name && <span className="field-error">{errors.name.message}</span>}
               </div>
               <div className="field">
-                <label className="field-label" htmlFor="contact-email">Email</label>
+                <label className="field-label" htmlFor="contact-email">
+                  Email
+                </label>
                 <input
                   id="contact-email"
                   className="field-input"
                   type="email"
                   placeholder="you@example.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  disabled={status === "loading"}
-                  required
+                  autoComplete="email"
+                  disabled={isSubmitting}
+                  {...register("email")}
                 />
-                {errors.email && <span className="field-error">{errors.email}</span>}
+                {errors.email && <span className="field-error">{errors.email.message}</span>}
               </div>
             </div>
 
             <div className="field">
-              <label className="field-label" htmlFor="contact-subject">Subject</label>
-              <input
-                id="contact-subject"
-                className="field-input"
-                type="text"
-                placeholder="What's this about?"
-                value={subject}
-                onChange={(e) => setSubject(e.target.value)}
-                disabled={status === "loading"}
-              />
-            </div>
-
-            <div className="field">
-              <label className="field-label" htmlFor="contact-message">Message</label>
+              <label className="field-label" htmlFor="contact-message">
+                Message
+              </label>
               <textarea
                 id="contact-message"
-                className="field-textarea resize-y min-h-[100px]"
+                className="field-textarea resize-y min-h-[140px]"
                 rows={5}
                 placeholder="Tell me about your project..."
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                disabled={status === "loading"}
-                required
+                disabled={isSubmitting}
+                {...register("message")}
               />
-              {errors.message && <span className="field-error">{errors.message}</span>}
+              {errors.message && <span className="field-error">{errors.message.message}</span>}
             </div>
 
-            <button
-              type="submit"
-              className="btn-primary"
-              disabled={status === "loading"}
-            >
-              {status === "loading" ? "SENDING..." : "SEND MESSAGE"}
+            {isSubmitting && (
+              <p className="loading mb-[var(--space-sm)]" aria-live="polite">
+                Sending…
+              </p>
+            )}
+
+            <button type="submit" className="btn-primary" disabled={isSubmitting}>
+              {isSubmitting ? "Sending…" : "Send message"}
             </button>
           </form>
         )}
+      </section>
+
+      {/* 3 — Direct info */}
+      <section className="mt-[var(--space-xl)]">
+        <p className="section-label">Direct info</p>
+        <div className="border-t border-[var(--text)]">
+          <a href={`mailto:${contactInfo.email}`} className="ledger-row no-underline">
+            <div className="ledger-index">01</div>
+            <div>
+              <h3 className="ledger-title">Email</h3>
+              <div className="ledger-meta font-mono">{contactInfo.email}</div>
+            </div>
+          </a>
+          {contactInfo.phone && (
+            <a href={`tel:${contactInfo.phone.replace(/\s/g, "")}`} className="ledger-row no-underline">
+              <div className="ledger-index">02</div>
+              <div>
+                <h3 className="ledger-title">Phone</h3>
+                <div className="ledger-meta font-mono">{contactInfo.phone}</div>
+              </div>
+            </a>
+          )}
+        </div>
+      </section>
+
+      {/* 4 — Social links */}
+      <section className="mt-[var(--space-xl)]">
+        <p className="section-label">Social links</p>
+        <div className="border-t border-[var(--text)]">
+          {profile.socialLinks.map((link, i) => (
+            <a
+              key={link.platform}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ledger-row no-underline hover:text-[var(--accent)] transition-colors duration-[200ms]"
+            >
+              <div className="ledger-index">{String(i + 1).padStart(2, "0")}</div>
+              <div>
+                <h3 className="ledger-title">{link.platform}</h3>
+                <div className="ledger-meta font-mono">{link.url.replace(/^https?:\/\//, "")}</div>
+              </div>
+            </a>
+          ))}
+        </div>
       </section>
     </PageReveal>
   );
