@@ -17,6 +17,11 @@ export function getFeaturedProjects(): Project[] {
   return projects.filter((p) => p.featured).sort((a, b) => a.order - b.order);
 }
 
+export function getFeaturedProject() {
+  const featured = projects.filter((p) => p.featured).sort((a, b) => a.order - b.order);
+  return featured[0] ?? null;
+}
+
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((p) => p.slug.current === slug);
 }

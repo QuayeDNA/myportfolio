@@ -13,5 +13,6 @@ export {
   getProjects,
   getAllProjects,
   getFeaturedProjects,
+  getFeaturedProject,
   getProjectBySlug,
 } from "./projects";

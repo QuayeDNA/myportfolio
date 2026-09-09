@@ -6,6 +6,7 @@ interface HeroSnakeProps {
   name: string;
   headline: string;
   portraitUrl?: string;
+  reelUrl?: string;
 }
 
 type ExcludeRect = { left: number; top: number; right: number; bottom: number };
@@ -20,7 +21,7 @@ type ExcludeRect = { left: number; top: number; right: number; bottom: number };
  * element (not guessed/hardcoded), so it stays correct if the name
  * is longer, the font hasn't loaded yet, or the viewport resizes.
  */
-export function HeroSnake({ name, headline, portraitUrl }: HeroSnakeProps) {
+export function HeroSnake({ name, headline, portraitUrl, reelUrl }: HeroSnakeProps) {
   const gridSlotRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const [excludeRect, setExcludeRect] = useState<ExcludeRect | null>(null);
@@ -84,14 +85,19 @@ export function HeroSnake({ name, headline, portraitUrl }: HeroSnakeProps) {
         <h1 className="hero-snake-name">{name}</h1>
         <p className="hero-snake-headline">{headline}</p>
 
-        {/* Optional — omit entirely if there's no portrait image. Stays
-            duotone via the same mix-blend-mode technique used elsewhere,
-            so it never adds a third color to the page. */}
-        {portraitUrl && (
+        {/* Optional reel or portrait — if reelUrl exists show placeholder,
+            else portrait. Both stay duotone via mix-blend-mode, no new tokens. */}
+        {reelUrl ? (
+          <div className="hero-portrait mt-[var(--space-md)]" aria-label="Showreel placeholder">
+            <div className="hero-portrait-img flex items-center justify-center font-mono text-[0.7rem] opacity-[var(--muted-opacity)] border border-text">
+              Showreel — {reelUrl}
+            </div>
+          </div>
+        ) : portraitUrl ? (
           <div className="hero-portrait mt-[var(--space-md)]" aria-hidden="true">
             <img src={portraitUrl} alt="" className="hero-portrait-img" />
           </div>
-        )}
+        ) : null}
       </div>
     </div>
   );
