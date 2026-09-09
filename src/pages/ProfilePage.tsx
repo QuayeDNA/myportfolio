@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { usePageMeta } from "../lib/usePageMeta";
 import { PageReveal } from "../components/ui/PageReveal";
 import { HeroSnake } from "../components/HeroGrid/HeroSnake";
+import { WorkPreviewFrame } from "../components/WorkPreviewFrame";
 import { profile, getFeaturedProject, getProjects } from "../data";
 import type { RichTextBlock } from "../types";
 
@@ -61,47 +62,47 @@ export const ProfilePage = () => {
         </div>
       </section>
 
-      {/* 3. Featured single — Featured project flagship */}
+      {/* 3. Featured single — Featured project flagship (MomoBridge) */}
       <section className="mt-[var(--space-xl)] section-mark" data-mark="02">
         <p className="section-label">Featured project</p>
         {featured ? (
           <div className="flex flex-col md:flex-row gap-[var(--space-lg)] items-start border-t-[var(--rule-width)] border-text pt-[var(--space-md)]">
-            {/* previewImage left */}
+            {/* Same WorkPreviewFrame as WorkDetailPage —live url preview, responsive, no cards */}
             <div className="w-full md:w-[55%] shrink-0">
-              {featured.previewImage ? (
-                <img
-                  src={featured.previewImage}
-                  alt=""
-                  className="w-full h-auto object-cover border border-text"
-                />
-              ) : featured.images[0] ? (
-                <img
-                  src={featured.images[0]}
-                  alt=""
-                  className="w-full h-auto object-cover border border-text"
-                />
-              ) : (
-                <div className="w-full aspect-[16/10] border border-text flex items-center justify-center font-mono text-[0.7rem] opacity-[var(--muted-opacity)]">
-                  No preview
-                </div>
-              )}
+              <WorkPreviewFrame
+                title={featured.title}
+                previewImage={featured.previewImage}
+                liveUrl={featured.liveUrl}
+              />
             </div>
             {/* title/tagline right */}
             <div className="flex-1 min-w-0">
               <div className="ledger-meta">{modeLabel[featured.mode] ?? featured.mode} — {featured.year}</div>
               <h3 className="ledger-title mt-[var(--space-xs)]">{featured.title}</h3>
               {featured.tagline && (
-                <p className="font-display text-[1rem] leading-[1.6] opacity-[var(--muted-opacity)] mt-[var(--space-xs)]">
+                <p className="font-display text-[1rem] leading-[1.6] opacity-[var(--muted-opacity)] mt-[var(--space-xs)] max-w-[60ch]">
                   {featured.tagline}
                 </p>
               )}
               {featured.technologies.length > 0 && (
-                <div className="mt-[var(--space-sm)]">
-                  {featured.technologies.slice(0, 3).map((tech) => (
+                <div className="mt-[var(--space-sm)] flex flex-wrap gap-x-[var(--space-xs)] gap-y-[4px]">
+                  {featured.technologies.slice(0, 4).map((tech) => (
                     <span key={tech} className="tag">
                       {tech}
                     </span>
                   ))}
+                </div>
+              )}
+              {featured.liveUrl && (
+                <div className="mt-[var(--space-sm)]">
+                  <a
+                    href={featured.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-[0.7rem] uppercase tracking-[0.08em] underline underline-offset-4 opacity-[var(--muted-opacity)] hover:text-[var(--accent)] hover:opacity-100 transition-colors duration-[200ms] break-all"
+                  >
+                    {featured.liveUrl.replace(/^https?:\/\//, "")} ↗
+                  </a>
                 </div>
               )}
               <Link to={`/work/${featured.slug.current}`} className="btn-primary mt-[var(--space-md)] inline-flex no-underline">

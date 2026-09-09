@@ -18,6 +18,8 @@ export function getFeaturedProjects(): Project[] {
 }
 
 export function getFeaturedProject() {
+  const momobridge = projects.find((p) => p.slug.current === "momobridge");
+  if (momobridge) return momobridge;
   const featured = projects.filter((p) => p.featured).sort((a, b) => a.order - b.order);
   return featured[0] ?? null;
 }

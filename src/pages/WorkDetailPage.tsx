@@ -194,9 +194,6 @@ export function WorkDetailPage() {
         {hasContext ? (
           <section id="context" className="mt-[var(--space-xl)] pt-[var(--space-lg)] border-t-[var(--rule-width)] border-text">
             <p className="section-index">02 — Context</p>
-            <h2 id="context-heading" className="font-display font-normal text-[clamp(1.3rem,3vw,1.8rem)] text-text">
-              Context
-            </h2>
             {project.problem ? (
               <p className="font-display text-[1rem] leading-[1.7] text-text opacity-[var(--muted-opacity)] mt-[var(--space-sm)] max-w-[70ch]">
                 {project.problem}
@@ -221,9 +218,6 @@ export function WorkDetailPage() {
         {hasProcess ? (
           <section id="process" className="mt-[var(--space-xl)] pt-[var(--space-lg)] border-t-[var(--rule-width)] border-text">
             <p className="section-index">03 — Process</p>
-            <h2 id="process-heading" className="font-display font-normal text-[clamp(1.3rem,3vw,1.8rem)] text-text">
-              Process
-            </h2>
             {project.solution ? (
               <p className="font-display text-[1rem] leading-[1.7] text-text opacity-[var(--muted-opacity)] mt-[var(--space-sm)] max-w-[70ch]">
                 {project.solution}
@@ -323,9 +317,6 @@ export function WorkDetailPage() {
         {hasOutcome ? (
           <section id="outcome" className="mt-[var(--space-xl)] pt-[var(--space-lg)] border-t-[var(--rule-width)] border-text">
             <p className="section-index">04 — Outcome</p>
-            <h2 id="outcome-heading" className="font-display font-normal text-[clamp(1.3rem,3vw,1.8rem)] text-text">
-              Outcome
-            </h2>
 
             {/* Metrics — By the numbers */}
             {project.metrics && project.metrics.length > 0 && (
@@ -395,7 +386,6 @@ export function WorkDetailPage() {
         {/* ═══ 5. Next project ═══ */}
         <section id="next" className="mt-[var(--space-xl)] pt-[var(--space-lg)] border-t-[var(--rule-width)] border-text">
           <p className="section-index">05 — Next project</p>
-          <h2 className="font-display font-normal text-[clamp(1.3rem,3vw,1.8rem)] text-text">Next project</h2>
           {hasNext && nextProject ? (
             <Link to={`/work/${nextProject.slug.current}`} className="ledger-row block no-underline">
               <div className="ledger-index">{nextProject.year}</div>
