@@ -32,7 +32,7 @@ export const profile: Profile = {
   ],
   socialLinks: [
     { platform: "GitHub", url: "https://github.com/QuayeDNA" },
-    { platform: "LinkedIn", url: "https://linkedin.com/in/david-quaye-dna" },
+    { platform: "LinkedIn", url: "https://linkedin.com/in/quaye-dna" },
     { platform: "Instagram", url: "https://instagram.com/dna_nheat" },
   ],
   email: "quayedavid245@gmail.com",
