@@ -2,7 +2,7 @@ import type { NavItem } from "../types";
 
 export const navigationItems: NavItem[] = [
   { id: "home", label: "Home", icon: "User", path: "/", tooltip: "Home" },
-  { id: "work", label: "Work", icon: "Code", path: "/work", tooltip: "Work — 3 practice areas" },
+  { id: "work", label: "Work", icon: "Code", path: "/work", tooltip: "Work: 3 practice areas" },
   { id: "about", label: "About", icon: "GraduationCap", path: "/about", tooltip: "About" },
   { id: "contact", label: "Contact", icon: "Mail", path: "/contact", tooltip: "Get In Touch" },
 ];

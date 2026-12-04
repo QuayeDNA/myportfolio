@@ -2,7 +2,7 @@
    works.css
    Detail-page preview block: iframe frame, gallery, slots, and
    the typographic placeholder. All structure comes from the rule
-   and spacing tokens — the iframe and images are content, not
+   and spacing tokens. The iframe and images are content, not
    decoration, so no borders-as-decoration, no shadows, no cards.
    ============================================================ */
 
@@ -12,7 +12,7 @@
   padding: var(--space-md) 0;
 }
 
-/* Preview / Images toggle — two .btn-like mono buttons, active
+/* Preview / Images toggle: two .btn-like mono buttons, active
    state shown by accent color + weight (the two approved
    interactions; no new hover effect). */
 .work-preview-toggle {
@@ -96,7 +96,7 @@
   margin: 0;
 }
 
-/* Section spine — the recurring mono label heading every section, so
+/* Section spine: the recurring mono label heading every section, so
    the detail page reads as one continuous ledger. */
 .section-index {
   font-family: var(--font-mono);
@@ -107,7 +107,7 @@
   margin-bottom: var(--space-sm);
 }
 
-/* Spec strip — the compact facts under the hero. Mono label/value pairs
+/* Spec strip: the compact facts under the hero. Mono label/value pairs
    wrapping into a grid; no rule of its own, spacing does the work. */
 .work-spec {
   display: grid;
@@ -129,7 +129,7 @@
   margin-top: 2px;
 }
 
-/* Client-websites collection carousel — the same mono nav language as
+/* Client-websites collection carousel, the same mono nav language as
    the Preview/Images toggle, no new interactions beyond color shift. */
 .client-carousel-nav {
   display: flex;

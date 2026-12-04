@@ -1,8 +1,8 @@
 /* ============================================================
-   NavBar — full-width top nav with sticky scroll behavior.
+   NavBar: full-width top nav with sticky scroll behavior.
    Base .nav / .nav-mark / .nav-links / .nav-link live in
    tokens/nav.css. This file adds sticky positioning, the desktop
-   Skills popover, and — the actual redesign — a full-screen
+   Skills popover, and the actual redesign: a full-screen
    mobile menu built from the same index+title pattern as the
    project ledger, with Skills as an inline accordion instead of
    a floating popover.
@@ -13,10 +13,10 @@
    over a viewport that small has nowhere good to sit). This
    throws both out for mobile specifically:
    - the mobile menu is a full-screen "index" page, not a strip
-     under the header — reusing .ledger-row's own index-number +
+     under the header, reusing .ledger-row's own index-number +
      big-title language rather than inventing a new visual style
    - Skills expands in place (a real accordion) using the CSS
-     grid-template-rows trick (0fr -> 1fr), not a popover — no JS
+     grid-template-rows trick (0fr -> 1fr), not a popover, so no JS
      height measurement needed, and it can't float off-screen
      because it was never floating.
    ============================================================ */
@@ -132,7 +132,7 @@
   border-bottom: none;
 }
 
-/* index number + big title — this is .ledger-row's own language,
+/* index number + big title. This is .ledger-row's own language,
    reused deliberately so the nav reads as another page in the
    same ledger, not a separate "menu" component. */
 .nav-mobile-link,
@@ -185,7 +185,7 @@
 
 /* ---- Skills accordion ----
    grid-template-rows: 0fr -> 1fr is what makes this animate to a
-   natural content height with zero JS measurement — the inner
+   natural content height with zero JS measurement, so the inner
    wrapper just needs overflow:hidden so the fractional row can
    actually clip it while collapsed. */
 .nav-mobile-subgrid {

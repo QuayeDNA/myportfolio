@@ -4,18 +4,18 @@
 
 **Goal:** Refactor portfolio IA from fragmented `/works`+3 root mode routes to hub `/work` with 3 child domain routes under `/work/*` and restructure each page section-by-section per the 6 flow images, using local `src/data` and existing `src/tokens`.
 
-**Architecture:** Single `DomainWorkPage` parameterized by `Mode` handles all 3 domain listings (keeps 3 separate routes per sitemap). `WorkHubPage` is new parent. `App.tsx` routes migrated with 301 `Navigate` redirects. Pages reuse `ledger.css`, `filter.css`, `forms.css`, `buttons.css`, `states.css`, and `data-mode` riders — no new palettes.
+**Architecture:** Single `DomainWorkPage` parameterized by `Mode` handles all 3 domain listings (keeps 3 separate routes per sitemap). `WorkHubPage` is new parent. `App.tsx` routes migrated with 301 `Navigate` redirects. Pages reuse `ledger.css`, `filter.css`, `forms.css`, `buttons.css`, `states.css`, and `data-mode` riders, no new palettes.
 
 **Tech Stack:** React 19 + React Router 7 + Vite 7 + Tailwind v4 + `src/tokens` ledger system + Vercel Serverless + Resend
 
 ## Global Constraints
 
-- Colors: only `--ground` #0b0b0a/#f0efe9, `--text`, `--accent` per `src/tokens/modes.css:16-18` (#4f9c66 game-dev, #cf8a44 graphic-design, #5a8dbc software-dev) — no color-mix, no image pastels.
+- Colors: only `--ground` #0b0b0a/#f0efe9, `--text`, `--accent` per `src/tokens/modes.css:16-18` (#4f9c66 game-dev, #cf8a44 graphic-design, #5a8dbc software-dev), no color-mix, no image pastels.
 - Typography: `--font-display` Archivo variable 100-900 + `--font-mono` IBM Plex Mono only.
 - Spacing: `--space-xs` 0.5rem, `--space-sm` 1rem, `--space-md` 1.5rem, `--space-lg` clamp(1.5rem,4vw,3rem), `--space-xl` clamp(3rem,8vw,6rem).
 - Rule: `--rule-width` 1px (as implemented in `base.css:12`), no third weight.
 - Motion: `color 200ms ease` + `font-weight 250ms ease` only; `game-dev` `.playable` rider gated by `data-mode`.
-- Data: local `src/data` only — `types/index.ts:132` Project fields already contain role/year/client/problem/solution/metrics/caseStudy etc. — no Sanity.
+- Data: local `src/data` only, `types/index.ts:132` Project fields already contain role/year/client/problem/solution/metrics/caseStudy etc., no Sanity.
 - No cards, shadows, gradients, icons, border-radius>0, synthesized shades.
 - Each page sits in `max-width:1440px` centered column; nav is full-width with thick bottom rule.
 
@@ -52,7 +52,7 @@ Expected: FAIL with missing routes before implementation.
 - [ ] **Step 2: Run verification to confirm failure**
 
 Run: `node scripts/verify-routes.mjs`
-Expected: FAIL — lists missing new routes.
+Expected: FAIL, lists missing new routes.
 
 - [ ] **Step 3: Create WorkHubPage**
 
@@ -78,7 +78,7 @@ export function WorkHubPage() {
       <section>
         <p className="section-label">Three practices, one ledger</p>
         <p className="font-display text-[1rem] leading-[1.7] max-w-[65ch] opacity-[var(--muted-opacity)]">
-          Software that ships, games that play, design that holds — each with its own brief, tools, and case studies.
+          Software that ships, games that play, design that holds, each with its own brief, tools, and case studies.
         </p>
       </section>
       <section className="mt-[var(--space-xl)]">
@@ -90,7 +90,7 @@ export function WorkHubPage() {
                 <div className="ledger-index">{String(i + 1).padStart(2, "0")}</div>
                 <div>
                   <h3 className="ledger-title">{d.title}</h3>
-                  <div className="ledger-meta">{d.tagline} — {count} projects</div>
+                  <div className="ledger-meta">{d.tagline}, {count} projects</div>
                 </div>
               </article>
             </Link>
@@ -150,7 +150,7 @@ Modify `src/data/navigation.ts`:
 ```ts
 export const navigationItems: NavItem[] = [
   { id: "home", label: "Home", icon: "User", path: "/", tooltip: "Home" },
-  { id: "work", label: "Work", icon: "Code", path: "/work", tooltip: "Work — 3 practice areas" },
+  { id: "work", label: "Work", icon: "Code", path: "/work", tooltip: "Work, 3 practice areas" },
   { id: "about", label: "About", icon: "GraduationCap", path: "/about", tooltip: "About" },
   { id: "contact", label: "Contact", icon: "Mail", path: "/contact", tooltip: "Get In Touch" },
 ];
@@ -167,7 +167,7 @@ Run: `node scripts/verify-routes.mjs`
 Expected: PASS
 
 Run: `npm run build` (tsc && vite build)
-Expected: PASS — no type errors, no missing imports.
+Expected: PASS, no type errors, no missing imports.
 
 - [ ] **Step 7: Commit**
 
@@ -224,13 +224,13 @@ Keep `getFeaturedProjects` for backwards compat or remove.
 - [ ] **Step 4: Refactor ProfilePage to 5 sections**
 
 Structure per spec Task 3.1:
-1. Keep `<HeroSnake name headline portraitUrl reelUrl />` (extend HeroSnake props if needed to accept reelUrl optional — if reelUrl, show video placeholder else portrait).
+1. Keep `<HeroSnake name headline portraitUrl reelUrl />` (extend HeroSnake props if needed to accept reelUrl optional, if reelUrl, show video placeholder else portrait).
 2. Practice teasers: map `profile.modePortals` but link to `/work/${portal.mode}` (was `/${portal.mode}`), add count badge.
-3. Featured single: use `getFeaturedProject()` — large ledger-hero with `previewImage` left, title/tagline right, link to `/work/${slug}` with `.btn-primary`.
+3. Featured single: use `getFeaturedProject()`, large ledger-hero with `previewImage` left, title/tagline right, link to `/work/${slug}` with `.btn-primary`.
 4. About teaser NEW: 2-col, truncate bio to first 2 sentences, show portraitUrl small, link to `/about`.
 5. Footer CTA: expand to include `profile.socialLinks` + email + `Let's talk → /contact` as `.btn`.
 
-Follow token constraints — use `ledger-row/title/index/meta`, `tag`, `btn-primary`, `--space-*`.
+Follow token constraints, use `ledger-row/title/index/meta`, `tag`, `btn-primary`, `--space-*`.
 
 - [ ] **Step 5: Verify**
 
@@ -246,7 +246,7 @@ git commit -m "feat: refactor Home to 5 sections (hero, teasers, flagship, about
 
 ---
 
-### Task 3: Domain Work Pages (`/work/*` — mint flow)
+### Task 3: Domain Work Pages (`/work/*`: mint flow)
 
 **Files:**
 - Create: `src/pages/DomainWorkPage.tsx`
@@ -280,9 +280,9 @@ import { getProjects } from "../data";
 import type { Mode } from "../types";
 
 const modeMeta: Record<Mode, { title: string; intro: string; label: string }> = {
-  "software-dev": { title: "SOFTWARE", intro: "Web, mobile, tools — shipped with React, Node, and Postgres.", label: "Software Dev" },
-  "game-dev": { title: "GAME DEV", intro: "Godot projects — prototypes that play before they polish.", label: "Game Dev" },
-  "graphic-design": { title: "DESIGN", intro: "Graphic + UI work — identities, print, and screen.", label: "Design" },
+  "software-dev": { title: "SOFTWARE", intro: "Web, mobile, tools, shipped with React, Node, and Postgres.", label: "Software Dev" },
+  "game-dev": { title: "GAME DEV", intro: "Godot projects, prototypes that play before they polish.", label: "Game Dev" },
+  "graphic-design": { title: "DESIGN", intro: "Graphic + UI work, identities, print, and screen.", label: "Design" },
 };
 const order: Mode[] = ["software-dev","game-dev","graphic-design"];
 
@@ -314,7 +314,7 @@ export function DomainWorkPage({ mode }: { mode: Mode }) {
               <div className="ledger-index">{String(i+1).padStart(2,"0")}</div>
               <div>
                 <h3 className="ledger-title">{project.title}</h3>
-                <div className="ledger-meta">{project.role ?? modeMeta[mode].label} — {project.year} {project.technologies.slice(0,3).join(" — ")}</div>
+                <div className="ledger-meta">{project.role ?? modeMeta[mode].label}, {project.year} {project.technologies.slice(0,3).join(", ")}</div>
               </div>
             </article>
           </Link>
@@ -352,7 +352,7 @@ git commit -m "feat: add DomainWorkPage for /work/* mint flow, remove legacy wor
 
 ---
 
-### Task 4: Project Detail Restructure (peach — 5 sections)
+### Task 4: Project Detail Restructure (peach: 5 sections)
 
 **Files:**
 - Modify: `src/pages/WorkDetailPage.tsx:1-302`
@@ -379,9 +379,9 @@ Expected FAIL before refactor.
 - [ ] **Step 2: Restructure WorkDetailPage**
 
 Sections in order:
-1. **Header:** `Title, role, tools, year` — specRows meta (year, role, discipline, client, duration, status, platform) + title + tagline + description + technologies tags + links. Use `<dl className="work-spec">`.
+1. **Header:** `Title, role, tools, year`, specRows meta (year, role, discipline, client, duration, status, platform) + title + tagline + description + technologies tags + links. Use `<dl className="work-spec">`.
 2. **Context:** Block with `<h2>Context</h2>` + `project.problem` + `project.description`. Hide if no problem.
-3. **Process:** `<h2>Process</h2>` + `project.solution` + `highlights` + `caseStudy` filtered for process-like headings + images preview. Include `WorkPreviewFrame` / `ClientSitesCarousel` here or keep preview under header — pick header proximity but anchor Process still.
+3. **Process:** `<h2>Process</h2>` + `project.solution` + `highlights` + `caseStudy` filtered for process-like headings + images preview. Include `WorkPreviewFrame` / `ClientSitesCarousel` here or keep preview under header, pick header proximity but anchor Process still.
 4. **Outcome:** `<h2>Outcome</h2>` + `metrics` (By the numbers) + gallery of `images` (remaining) + `shortDescription`.
 5. **Next project:** Replace "More in {label}" with single Next: `getProjects(mode).find after current circular` + `<Link to={`/work/${next.slug.current}`}>Next project →</Link>` + `Back to /work/{mode}`.
 
@@ -407,7 +407,7 @@ git commit -m "feat: restructure WorkDetailPage to Header/Context/Process/Outcom
 
 ---
 
-### Task 5: About Page Rebuild (pink — 5 sections)
+### Task 5: About Page Rebuild (pink: 5 sections)
 
 **Files:**
 - Modify: `src/pages/AboutPage.tsx`
@@ -433,13 +433,13 @@ Expected FAIL.
 - [ ] **Step 2: Rebuild AboutPage**
 
 Order:
-1. **Intro:** `Who I am, in one line` — `profile.name` + `profile.headline` split to one liner + `profile.bio` first sentence.
-2. **Skills & stack:** 3-col grid from `getSkills` grouped by `mode` — each column lists `skill.name` as `[ tag ]` (states.css). Pull categories from `skills.ts`.
-3. **Process:** NEW — 3 steps from `services.ts` or hardcode: `01 Discover — brief, constraints, references` `02 Build — prototype, iterate, test` `03 Ship — document, deploy, hand off`. Use `ledger-row` minimal variant.
-4. **Timeline:** Merge `[...experience, ...education].sort by startDate` — vertical line: left year mono, right title/meta/highlights. Label "Since 2014" (earliest startDate). Use `section-label` + rule dividers.
+1. **Intro:** `Who I am, in one line`, `profile.name` + `profile.headline` split to one liner + `profile.bio` first sentence.
+2. **Skills & stack:** 3-col grid from `getSkills` grouped by `mode`, each column lists `skill.name` as `[ tag ]` (states.css). Pull categories from `skills.ts`.
+3. **Process:** NEW, 3 steps from `services.ts` or hardcode: `01 Discover, brief, constraints, references` `02 Build, prototype, iterate, test` `03 Ship, document, deploy, hand off`. Use `ledger-row` minimal variant.
+4. **Timeline:** Merge `[...experience...education].sort by startDate`, vertical line: left year mono, right title/meta/highlights. Label "Since 2014" (earliest startDate). Use `section-label` + rule dividers.
 5. **CTA:** `<Link to="/work" className="btn-primary">See the work</Link>` + mono sublabel.
 
-Remove old 7 sections with artefacts and heavy art overlays — keep minimal art if desired but no new tokens.
+Remove old 7 sections with artefacts and heavy art overlays, keep minimal art if desired but no new tokens.
 
 - [ ] **Step 3: Verify**
 
@@ -455,7 +455,7 @@ git commit -m "feat: rebuild About to 5 sections (intro, skills, process, timeli
 
 ---
 
-### Task 6: Contact Page + Vercel API (beige — 4 sections)
+### Task 6: Contact Page + Vercel API (beige: 4 sections)
 
 **Files:**
 - Modify: `src/pages/ContactPage.tsx`
@@ -526,12 +526,12 @@ Set env example: `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` in `
 - [ ] **Step 3: Rebuild ContactPage to 4 sections**
 
 Structure:
-1. **Intro line:** "Have something to build? Let's talk — I reply within 24 hours." as `font-display` + mono label.
+1. **Intro line:** "Have something to build? Let's talk, I reply within 24 hours." as `font-display` + mono label.
 2. **Contact form:** Use `react-hook-form` + `zodResolver(schema)` with fields name/email/message + hidden subject honeypot. On submit, `fetch('/api/contact', {method:'POST', body: JSON.stringify(data)})`. Show `.loading` while pending, `.alert` on success/error (states.css). Use `forms.css` primitives.
 3. **Direct info:** `contactInfo.email` (mailto) + `contactInfo.phone` (tel) as mono rows.
 4. **Social links:** `profile.socialLinks` mapped to `<a>` with `hover:text-[var(--accent)]` + `target="_blank"`.
 
-No new tokens — reuse `field`, `field-label`, `field-input`, `btn-primary`, `alert`.
+No new tokens, reuse `field`, `field-label`, `field-input`, `btn-primary`, `alert`.
 
 - [ ] **Step 4: Verify**
 
@@ -548,7 +548,7 @@ git commit -m "feat: rebuild Contact to 4 sections + Vercel contact API with Res
 
 ---
 
-### Task 7: Polish — Sitemap, Metadata, Build Verification
+### Task 7: Polish: Sitemap, Metadata, Build Verification
 
 **Files:**
 - Modify: `generate-sitemap.js` (if exists)
@@ -582,7 +582,7 @@ Ensure sitemap lists: `/`, `/about`, `/work`, `/work/software-dev`, `/work/game-
 
 Run: `npm run lint` → PASS (max 0 warnings)
 Run: `npm run build` → PASS
-Manually check contrast: accents `#4f9c66,#cf8a44,#5a8dbc` against `#0b0b0a` and `#f0efe9` via browser or tool — log results.
+Manually check contrast: accents `#4f9c66,#cf8a44,#5a8dbc` against `#0b0b0a` and `#f0efe9` via browser or tool, log results.
 
 - [ ] **Step 4: Commit**
 
@@ -608,7 +608,7 @@ git commit -m "chore: update sitemap and vercel redirects, verify build"
 - Q4 Resend API → Task 6 step 2. ✓
 - Q5 No image pastels → Global Constraints. ✓
 
-**Placeholder scan:** No TBD/TODO — all steps have explicit code, paths, commands.
+**Placeholder scan:** No TBD/TODO, all steps have explicit code, paths, commands.
 
 **Type consistency:** `Mode` union `game-dev|graphic-design|software-dev` used consistently; `Project` fields match `types/index.ts:132`; `NavItem` shape unchanged; `getProjects(mode)` vs `getFeaturedProject()` signatures aligned.
 

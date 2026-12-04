@@ -2,20 +2,20 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Make every project clickable and viewable on a dedicated `/works/:slug` detail page with a live iframe preview, image gallery, and typographic fallbacks — with `/works` rebuilt as the showcase index.
+**Goal:** Make every project clickable and viewable on a dedicated `/works/:slug` detail page with a live iframe preview, image gallery, and typographic fallbacks, with `/works` rebuilt as the showcase index.
 
 **Architecture:** Rebuild the existing `/works` ledger list so each row links to `/works/{slug}`. Add a `WorkDetailPage` that looks up the project with the existing `getProjectBySlug`, sets `data-mode` to the project's discipline (picking up that accent from the existing cascade), and renders a preview block (iframe ↔ image gallery toggled), title, description, tags, metadata, and external links. Broken images are handled by a new `ImageWithFallback` component; unknown slugs render the existing `NotFoundPage`.
 
-**Tech Stack:** React 19, TypeScript, Vite, react-router-dom, Tailwind CSS v4 (utilities) + hand-written token CSS. No new dependencies. No test framework exists in this project — verification is `npm run build` (tsc typecheck) and `npm run lint` plus manual browser checks.
+**Tech Stack:** React 19, TypeScript, Vite, react-router-dom, Tailwind CSS v4 (utilities) + hand-written token CSS. No new dependencies. No test framework exists in this project, verification is `npm run build` (tsc typecheck) and `npm run lint` plus manual browser checks.
 
 ## Global Constraints
 
-- **DESIGN.md rules (verbatim intent):** No cards, no icons, no gradients, no synthesized shades, no background washes. Exactly two interactions: a color shift and a font-weight shift. The thick rule (`--rule-width`) is the only structural device. Content images (screenshots/artwork) are allowed as content — never as decoration.
+- **DESIGN.md rules (verbatim intent):** No cards, no icons, no gradients, no synthesized shades, no background washes. Exactly two interactions: a color shift and a font-weight shift. The thick rule (`--rule-width`) is the only structural device. Content images (screenshots/artwork) are allowed as content, never as decoration.
 - **Reuse existing primitives:** `.btn`, `.ledger-row`, `.tag`, `.loading`, `.empty-state-title`, `.section-label`. Do not invent a third button variant or a third rule weight.
 - **Mono marks data:** labels, index numbers, metadata, toggles use `--font-mono`; headings use `--font-display` (Archivo variable font).
 - **Accent via cascade only:** set `data-mode` on the detail wrapper; never hardcode a hex.
 - **All transitions are the two approved ones** (`color 200ms ease`, `font-weight 250ms ease`), gated by `prefers-reduced-motion`. No transforms, no hover lifts, no opacity fades on hover.
-- **No `styled-components` removal** — it is a required peer dependency of Sanity Studio v6 (`npm run sanity:dev` breaks if deleted). This plan touches no `package.json` files.
+- **No `styled-components` removal**: it is a required peer dependency of Sanity Studio v6 (`npm run sanity:dev` breaks if deleted). This plan touches no `package.json` files.
 - **Verification commands (run from repo root):** `npm run build` (runs `tsc && vite build`) and `npm run lint` (`eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0`).
 - **Path alias:** `@/` maps to `src/` (used by App.tsx imports).
 
@@ -128,7 +128,7 @@ Create `src/tokens/works.css` with exactly:
    works.css
    Detail-page preview block: iframe frame, gallery, slots, and
    the typographic placeholder. All structure comes from the rule
-   and spacing tokens — the iframe and images are content, not
+   and spacing tokens, the iframe and images are content, not
    decoration, so no borders-as-decoration, no shadows, no cards.
    ============================================================ */
 
@@ -138,7 +138,7 @@ Create `src/tokens/works.css` with exactly:
   padding: var(--space-md) 0;
 }
 
-/* Preview / Images toggle — two .btn-like mono buttons, active
+/* Preview / Images toggle, two .btn-like mono buttons, active
    state shown by accent color + weight (the two approved
    interactions; no new hover effect). */
 .work-preview-toggle {
@@ -255,7 +255,7 @@ git commit -m "feat: add works.css preview-block styles"
 
 **Interfaces:**
 - Consumes: `getProjectBySlug(slug)` from `../data` (returns `Project | undefined`); `NotFoundPage` from `./NotFoundPage`; `PageReveal` from `../components/ui/PageReveal`; `ImageWithFallback` from `../components/ImageWithFallback` (Task 1); the `.work-preview*` classes from Task 2; `.btn`, `.tag`, `.loading` classes; `useParams` from `react-router-dom`.
-- Produces: `export function WorkDetailPage(): JSX.Element` — the route element for `/works/:slug`.
+- Produces: `export function WorkDetailPage(): JSX.Element`, the route element for `/works/:slug`.
 
 - [ ] **Step 1: Create the page**
 
@@ -545,4 +545,4 @@ Expected: exit 0, 0 warnings.
 
 - [ ] **Step 3: Re-run manual smoke test**
 
-Repeat Task 4 Step 5 against the production build to confirm routing works when deployed (deep-link `/works/:slug` directly — this is why the `*` catch-all ordering matters: `/works/:slug` must match before `*`, which it does since it is declared earlier in `App.tsx`).
+Repeat Task 4 Step 5 against the production build to confirm routing works when deployed (deep-link `/works/:slug` directly, this is why the `*` catch-all ordering matters: `/works/:slug` must match before `*`, which it does since it is declared earlier in `App.tsx`).

@@ -7,8 +7,8 @@ Strip all old design tokens and visual decorations from `BentoGrid.tsx` and `Ben
 ## Scope
 
 Files:
-- `src/components/landing/BentoGrid.tsx` — content/JSX rewrite
-- `src/components/landing/BentoGrid.css` — complete CSS rewrite
+- `src/components/landing/BentoGrid.tsx`, content/JSX rewrite
+- `src/components/landing/BentoGrid.css`, complete CSS rewrite
 
 No new files. No layout restructuring (grid areas stay the same).
 
@@ -43,7 +43,7 @@ No new files. No layout restructuring (grid areas stay the same).
 ## Visual Rules
 
 - Cells have no background color (inherit `--ground` from body)
-- Cells have no border decoration — the grid gap provides visual separation
+- Cells have no border decoration, the grid gap provides visual separation
 - No SVG, no icons, no bordered boxes, no screen/monitor frames
 - No `translateY` hover lift; cell hover uses the two approved interactions only (color shift + weight shift)
 - The hairline rule (`--rule-width-hairline`) can divide metrics

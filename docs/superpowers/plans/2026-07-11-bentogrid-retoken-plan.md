@@ -1,23 +1,23 @@
-# BentoGrid Retoken — Implementation Plan
+# BentoGrid Retoken: Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Replace BentoGrid content with typographic placeholders and rewrite CSS to use DESIGN.md tokens.
 
-**Architecture:** Two files — `.tsx` (content/JSX) and `.css` (grid layout, tokens, responsive). No new files, no grid restructuring.
+**Architecture:** Two files, `.tsx` (content/JSX) and `.css` (grid layout, tokens, responsive). No new files, no grid restructuring.
 
 **Tech Stack:** React + vanilla CSS, using the tokens from `src/tokens/` (--ground, --text, --accent, --rule-width, --font-display, --font-mono).
 
 ---
 
-### Task 1: BentoGrid.tsx — content swap to typographic placeholders
+### Task 1: BentoGrid.tsx: content swap to typographic placeholders
 
 **Files:**
 - Modify: `src/components/landing/BentoGrid.tsx`
 
 - [ ] **Step 1: Rewrite BentoGrid.tsx**
 
-Replace the old JSX content in each cell with typographic placeholders (no icons, no SVG, no bordered boxes, no colored backgrounds). Maintain existing grid class names (.bento, .cell, .cell-hero, .cell-logo, etc.).
+Replace the old JSX content in each cell with typographic placeholders (no icons, no SVG, no bordered boxes, no colored backgrounds). Maintain existing grid class names (.bento.cell.cell-hero.cell-logo, etc.).
 
 ```tsx
 import "./BentoGrid.css";
@@ -86,11 +86,11 @@ export default function BentoGrid() {
 
 - [ ] **Step 2: Verify no import errors**
 
-Run: `npx tsc --noEmit` (will fail until CSS is rewritten — expected)
+Run: `npx tsc --noEmit` (will fail until CSS is rewritten, expected)
 
 ---
 
-### Task 2: BentoGrid.css — complete token rewrite
+### Task 2: BentoGrid.css: complete token rewrite
 
 **Files:**
 - Modify: `src/components/landing/BentoGrid.css`

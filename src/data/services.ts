@@ -4,7 +4,7 @@ export const services = [
   {
     id: "ui-ux-design",
     title: "UI/UX Design",
-    description: "Interfaces that feel obvious. Figma, Adobe XD, and modern design principles — design that doesn't get in the way of getting things done.",
+    description: "Interfaces that feel obvious. I use Figma, Adobe XD, and modern design principles to keep design out of the way of getting things done.",
     icon: "Palette",
     color: "from-purple-500 to-pink-500",
   },
@@ -18,14 +18,14 @@ export const services = [
   {
     id: "graphic-design",
     title: "Graphic Design",
-    description: "Visual content for branding, marketing, and digital media — done with the tools the industry actually uses.",
+    description: "Visual content for branding, marketing, and digital media, made with the tools the industry actually uses.",
     icon: "Image",
     color: "from-orange-500 to-red-500",
   },
   {
     id: "game-development",
     title: "Game Development",
-    description: "Engaging games and interactive experiences in Unity, Godot, and GDevelop — pixel art and animation included.",
+    description: "Engaging games and interactive experiences in Unity, Godot, and GDevelop, with pixel art and animation included.",
     icon: "Gamepad2",
     color: "from-green-500 to-emerald-500",
   },

@@ -83,7 +83,7 @@ export interface Metric {
 }
 
 /**
- * One longer-form section of a project's write-up — used for the
+ * One longer-form section of a project's write-up, used for the
  * "case study" part of a detail page when a project has more to say
  * than the short description covers. Optional: most projects won't
  * need this, a handful of flagship ones will.
@@ -135,7 +135,7 @@ export interface Project {
   title: string;
   slug: { current: string };
 
-  /** One-line hook, distinct from shortDescription — used on cards/ledger rows. */
+  /** One-line hook, distinct from shortDescription, used on cards/ledger rows. */
   tagline?: string;
   description: string;
   shortDescription?: string;
@@ -143,13 +143,13 @@ export interface Project {
   mode: Mode;
   category: string;
 
-  /** What you actually did on it — "Solo developer", "Lead designer", "Frontend + design". */
+  /** What you actually did on it: "Solo developer", "Lead designer", "Frontend + design". */
   role?: string;
-  /** Who it was for — "Self-initiated", "Shebre Ensemble", "Client (NDA)". */
+  /** Who it was for: "Self-initiated", "Shebre Ensemble", "Client (NDA)". */
   client?: string;
 
   year: string;
-  /** How long it took — "3 weeks", "Jan–Mar 2025", "Ongoing". */
+  /** How long it took: "3 weeks", "Jan–Mar 2025", "Ongoing". */
   duration?: string;
   status: ProjectStatus;
   featured?: boolean;
@@ -169,7 +169,7 @@ export interface Project {
 
   // ── Tech / tools ──
   technologies: string[];
-  /** High-level platform tags, distinct from specific tech — ["Web"], ["Android"], ["Godot 4", "Windows"]. */
+  /** High-level platform tags, distinct from specific tech: ["Web"], ["Android"], ["Godot 4", "Windows"]. */
   platform?: string[];
 
   // ── Links ──
@@ -216,7 +216,7 @@ export interface Skill {
   category: string;
   mode: Mode;
   proficiency: number;
-  /** Optional — "Since 2022", "3+ years". Lets the skills list say more than a bar chart can. */
+  /** Optional: "Since 2022", "3+ years". Lets the skills list say more than a bar chart can. */
   experienceLabel?: string;
 }
 

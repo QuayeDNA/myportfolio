@@ -4,17 +4,17 @@
 
 **Goal:** Rewrite the Contact page with real profile data, ledger-style layout, social links with icons, and a form with proper state management (idle/loading/success/error).
 
-**Architecture:** Single-page rewrite of `ContactPage.tsx` using existing design tokens (ledger.css, forms.css, buttons.css), lucide-react for social icons, and `useState` for form state. Contact data comes from `content.ts` profile object plus a new Instagram entry. No new CSS files needed — all styling uses existing primitives + Tailwind utilities.
+**Architecture:** Single-page rewrite of `ContactPage.tsx` using existing design tokens (ledger.css, forms.css, buttons.css), lucide-react for social icons, and `useState` for form state. Contact data comes from `content.ts` profile object plus a new Instagram entry. No new CSS files needed, all styling uses existing primitives + Tailwind utilities.
 
 **Tech Stack:** React, Tailwind CSS, lucide-react, React Router, Vite
 
-**Design Authority:** `DESIGN.md` — no cards, no gradients, no synthesized shades. Two interactions: color shift (200ms) and font-weight shift (250ms). Forms use `field` / `field-input` / `field-textarea` / `field-label` / `field-error` classes from `tokens/forms.css`. Buttons use `btn` and `btn-primary` from `tokens/buttons.css`. Ledger rows use `ledger-row` / `ledger-index` / `ledger-title` / `ledger-meta` from `tokens/ledger.css`.
+**Design Authority:** `DESIGN.md`, no cards, no gradients, no synthesized shades. Two interactions: color shift (200ms) and font-weight shift (250ms). Forms use `field` / `field-input` / `field-textarea` / `field-label` / `field-error` classes from `tokens/forms.css`. Buttons use `btn` and `btn-primary` from `tokens/buttons.css`. Ledger rows use `ledger-row` / `ledger-index` / `ledger-title` / `ledger-meta` from `tokens/ledger.css`.
 
 ## Global Constraints
 
-- All styling uses `--space-*` tokens, `--muted-opacity`, `--rule-width`, `--rule-width-hairline`, `--font-display`, `--font-mono` — never raw Tailwind spacing/color utilities where a token exists.
+- All styling uses `--space-*` tokens, `--muted-opacity`, `--rule-width`, `--rule-width-hairline`, `--font-display`, `--font-mono`, never raw Tailwind spacing/color utilities where a token exists.
 - Icons from `lucide-react` are allowed for social platform logos (user override of DESIGN.md's no-icons rule).
-- All contact data from `profile` object in `content.ts` — no hardcoded dummy values.
+- All contact data from `profile` object in `content.ts`, no hardcoded dummy values.
 - Form submission is a simulated placeholder (1.5s delay → success). No Resend API call yet.
 - Every `<a>` with external URL must have `target="_blank" rel="noopener noreferrer"`.
 - Respect `prefers-reduced-motion: reduce` on all transitions.
@@ -110,7 +110,7 @@ export function ContactPage() {
     e.preventDefault();
     if (!validate()) return;
     setStatus("loading");
-    // Simulated send — wire to Resend later
+    // Simulated send, wire to Resend later
     await new Promise((r) => setTimeout(r, 1500));
     setStatus("success");
   }

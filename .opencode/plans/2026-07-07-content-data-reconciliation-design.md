@@ -5,7 +5,7 @@
 
 ## Objective
 
-Rewrite `src/data/content.ts` — replace all dummy/abstract portfolio content with real data reconciled from `src/data/resume-data.ts` and `src/data/project-data.ts`. Keep the existing TypeScript types and filter helper functions so all consumers (DisciplinePortfolio, landing components, etc.) continue working unchanged. Redesign language and tone for consistency across all three modes (`software-dev`, `graphic-design`, `game-dev`).
+Rewrite `src/data/content.ts`, replace all dummy/abstract portfolio content with real data reconciled from `src/data/resume-data.ts` and `src/data/project-data.ts`. Keep the existing TypeScript types and filter helper functions so all consumers (DisciplinePortfolio, landing components, etc.) continue working unchanged. Redesign language and tone for consistency across all three modes (`software-dev`, `graphic-design`, `game-dev`).
 
 ## Files Affected
 
@@ -92,7 +92,7 @@ Proficiency (1–5) assigned based on usage frequency across projects and real e
 
 ## Spec Self-Review
 
-- [x] No placeholders — all data sourced from real files
-- [x] Internal consistency — no conflicting info across sections
-- [x] Scope focused — single file rewrite, no consumer changes needed
-- [x] No ambiguity — each field has explicit source of truth
+- [x] No placeholders, all data sourced from real files
+- [x] Internal consistency, no conflicting info across sections
+- [x] Scope focused, single file rewrite, no consumer changes needed
+- [x] No ambiguity, each field has explicit source of truth

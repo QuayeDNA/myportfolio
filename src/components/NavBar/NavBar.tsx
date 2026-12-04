@@ -17,7 +17,7 @@ const skillItems = [
   { to: "/software-dev", label: "Software Dev" },
 ] as const;
 
-// Sharp and quick, no bounce — matches the guillotine-style reveal
+// Sharp and quick, no bounce, matching the guillotine-style reveal
 // used elsewhere in the system rather than a soft app-menu slide.
 const OVERLAY_TRANSITION = { duration: 0.3, ease: [0.4, 0, 0.2, 1] as const };
 
@@ -126,7 +126,7 @@ export function NavBar() {
     <nav className="nav" ref={navRef} data-scrolled={scrolled || undefined}>
       <div className="nav-header">
         <NavLink to="/" className="nav-mark" onClick={closeMobileMenu}>
-          DNA-Studios —
+          DNA-Studios
         </NavLink>
 
         {/* Desktop links */}
@@ -176,7 +176,7 @@ export function NavBar() {
                       aria-current={isActive(item.to) ? "page" : undefined}
                       onClick={closeDesktopDropdown}
                     >
-                      {String(navItems.length + 1).padStart(2, "0")}.{i + 1} — {item.label}
+                            {String(navItems.length + 1).padStart(2, "0")}.{i + 1} · {item.label}
                     </NavLink>
                   ))}
                 </motion.div>
@@ -216,7 +216,7 @@ export function NavBar() {
         </button>
       </div>
 
-      {/* Full-screen mobile menu — an "index page" built from the same
+      {/* Full-screen mobile menu: an "index page" built from the same
           index-number + big-title pattern as the project ledger, not a
           shrunk-down copy of the desktop list. */}
       <AnimatePresence>
@@ -234,7 +234,7 @@ export function NavBar() {
             aria-label="Site navigation"
           >
             <div className="nav-mobile-header">
-              <span className="nav-mark">DNA-Studios —</span>
+              <span className="nav-mark">DNA-Studios</span>
               <button
                 className="nav-mobile-toggle nav-link"
                 style={{ display: "block" }}
@@ -285,7 +285,7 @@ export function NavBar() {
                   </motion.span>
                 </button>
 
-                {/* Real inline accordion — grid-template-rows 0fr -> 1fr,
+                {/* Real inline accordion: grid-template-rows 0fr -> 1fr,
                     no floating popover and no JS height measurement. */}
                 <div
                   id="mobile-skills-panel"
@@ -303,7 +303,7 @@ export function NavBar() {
                             aria-current={isActive(item.to) ? "page" : undefined}
                             onClick={closeMobileMenu}
                           >
-                            {String(navItems.length + 1).padStart(2, "0")}.{i + 1} — {item.label}
+                      {String(navItems.length + 1).padStart(2, "0")}.{i + 1} · {item.label}
                           </NavLink>
                         </li>
                       ))}

@@ -7,8 +7,8 @@ export const softwareDevProjects: Project[] = [
     slug: { current: "personal-portfolio-website" },
     tagline: "The site you're looking at",
     description:
-      "A brutalist portfolio built with React 19, TypeScript, and Tailwind CSS v4 — type and space only, no cards, no gradients. Responses that respect reduced motion.",
-    shortDescription: "This site — a brutalist portfolio in React 19 and TypeScript",
+      "A brutalist portfolio built with React 19, TypeScript, and Tailwind CSS v4, using type and space only, with no cards or gradients. Motion respects the visitor's reduced-motion preference.",
+    shortDescription: "This site, a brutalist portfolio in React 19 and TypeScript",
     mode: "software-dev",
     category: "software",
     role: "Solo developer & designer",
@@ -30,13 +30,13 @@ export const softwareDevProjects: Project[] = [
     technologies: ["React 19", "TypeScript", "Tailwind CSS v4", "Vite", "Motion"],
     platform: ["Web"],
 
-    liveUrl: "https://quayedna-portfolio.vercel.app",
+    liveUrl: "https://dna-studios.space",
     githubUrl: "https://github.com/QuayeDNA/myportfolio",
 
     problem:
-      "A single aesthetic can't honestly represent three practices — software, graphic design, and game dev — without flattening two of them into decoration.",
+      "A single aesthetic can't honestly represent three practices (software, graphic design, and game dev) without flattening two of them into decoration.",
     solution:
-      "A section-scoped mode system: one shared typographic shell (the Typographic Ledger), with a single governed \"rider\" per discipline — a motion primitive for game-dev, an image treatment for graphic-design — instead of three unrelated skins.",
+      "A section-scoped mode system: one shared typographic shell (the Typographic Ledger), with a single governed \"rider\" per discipline, such as a motion primitive for game-dev and an image treatment for graphic-design, instead of three unrelated skins.",
     highlights: [
       "Built a token-driven brutalist design system: three colors, two typefaces, one rule device",
       "Designed section-scoped mode riders so each discipline gets one signature move, not a full re-skin",
@@ -55,12 +55,12 @@ export const softwareDevProjects: Project[] = [
     slug: { current: "edunexus" },
     tagline: "One platform. Every learner. Every school.",
     description:
-      "A production-ready, multi-tenant K-12 school management system built for Ghana and West Africa, configurable for British and American curricula. Next.js on a Turborepo monorepo with a PostgreSQL data layer — attendance, grades, timetables, and parent communication in one tenant-aware codebase.",
+      "A production-ready, multi-tenant K-12 school management system built for Ghana and West Africa, configurable for British and American curricula. Next.js on a Turborepo monorepo with a PostgreSQL data layer that keeps attendance, grades, timetables, and parent communication in one tenant-aware codebase.",
     shortDescription: "Multi-tenant K-12 school management for West Africa",
     mode: "software-dev",
     category: "software",
     role: "Founding developer",
-    client: "Commercial — multi-tenant SaaS",
+    client: "Commercial, multi-tenant SaaS",
     year: "2026",
     duration: "Ongoing",
     status: "in-progress",
@@ -74,9 +74,9 @@ export const softwareDevProjects: Project[] = [
     platform: ["Web"],
 
     problem:
-      "West African schools run on a patchwork of paper registers and disconnected spreadsheets, and the single-tenant software that exists forces every school to stand up its own copy — so a district going digital starts from zero per school.",
+      "West African schools run on a patchwork of paper registers and disconnected spreadsheets, and the single-tenant software that exists forces every school to stand up its own copy, so a district going digital starts from zero per school.",
     solution:
-      "A multi-tenant platform where every school shares one managed codebase with tenant-scoped data, curriculum configuration per system (British or American), and role-based access for staff, students, and parents — one deployment, many schools.",
+      "A multi-tenant platform where every school shares one managed codebase with tenant-scoped data, curriculum configuration per system (British or American), and role-based access for staff, students, and parents, all from one deployment serving many schools.",
     highlights: [
       "Designed a tenant-scoped data model so schools share infrastructure without sharing records",
       "Curriculum config toggles between British and American systems rather than forking the app",
@@ -92,7 +92,7 @@ export const softwareDevProjects: Project[] = [
 
   {
     _id: "proj-elms",
-    title: "ELMS — Exams Logistic Management System",
+    title: "ELMS: Exams Logistic Management System",
     slug: { current: "elms-exams-logistic-management-system" },
     tagline: "Exam season, without the spreadsheet chaos",
     description:
@@ -119,7 +119,7 @@ export const softwareDevProjects: Project[] = [
     platform: ["Web", "Mobile"],
 
     problem:
-      "Exam periods at institutions are still run on paper — schedules, venue changes, and incident reports chased through corridors and spreadsheets, with no single source of truth for who invigilates where and when.",
+      "Exam periods at institutions are still run on paper. Schedules, venue changes, and incident reports are chased through corridors and spreadsheets, with no single source of truth for who invigilates where and when.",
     solution:
       "A cross-platform system where schedules are real-time, notifications and incidents update over a live connection instead of email chains, and resource allocation is visible to everyone who needs it at once.",
     highlights: [
@@ -135,7 +135,7 @@ export const softwareDevProjects: Project[] = [
     slug: { current: "telecom-storefront-system" },
     tagline: "Three telecom brands, one backend",
     description:
-      "A storefront and management dashboard system shipped for three telecom brands — BryteLinks, Directdata, and Caskmaf Datahub. One Express and MongoDB API serves all three storefronts, each a React 19 storefront with its own identity, splash entry flow, and dark-first theming.",
+      "A storefront and management dashboard system shipped for three telecom brands: BryteLinks, Directdata, and Caskmaf Datahub. One Express and MongoDB API serves all three storefronts, each a React 19 storefront with its own identity, splash entry flow, and dark-first theming.",
     shortDescription: "Multi-brand telecom storefronts on a shared API",
     mode: "software-dev",
     category: "software",
@@ -158,7 +158,7 @@ export const softwareDevProjects: Project[] = [
     problem:
       "Three telecom brands needed storefronts and management dashboards, but running three independent stacks would have tripled the maintenance and drifted their data models apart.",
     solution:
-      "One Express and MongoDB API shared by all three storefronts, with each brand as a thin React 19 client — its own visual identity and splash flow, but the same contracts, auth, and data layer underneath.",
+      "One Express and MongoDB API shared by all three storefronts, with each brand as a thin React 19 client that has its own visual identity and splash flow but shares the same contracts, auth, and data layer underneath.",
     highlights: [
       "Designed a single API contract that three brand storefronts consume unchanged",
       "Per-brand theming and splash entry flows without forking the codebase",
@@ -172,7 +172,7 @@ export const softwareDevProjects: Project[] = [
     slug: { current: "momobridge" },
     tagline: "On-device mobile money verification",
     description:
-      "An Android app that verifies mobile money payments without a backend. It intercepts MoMo SMS, parses the transaction locally on the device, and relays verification over a WebSocket — no server, no cloud, no stored messages.",
+      "An Android app that verifies mobile money payments without a backend. It intercepts MoMo SMS, parses the transaction locally on the device, and relays verification over a WebSocket. No server, no cloud, no stored messages.",
     shortDescription: "Android mobile money verification, all on-device",
     mode: "software-dev",
     category: "software",
@@ -190,9 +190,9 @@ export const softwareDevProjects: Project[] = [
     platform: ["Android"],
 
     problem:
-      "Verifying a mobile money payment usually means standing up a backend that intercepts and stores people's transaction SMS — a privacy liability, and a whole server to run and secure.",
+      "Verifying a mobile money payment usually means standing up a backend that intercepts and stores people's transaction SMS. That is a privacy liability and a whole server to run and secure.",
     solution:
-      "Keep the parsing on the device: intercept the MoMo SMS, extract the transaction locally, and only relay a verification signal over a WebSocket — no backend, no stored message bodies.",
+      "Keep the parsing on the device: intercept the MoMo SMS, extract the transaction locally, and only relay a verification signal over a WebSocket. No backend and no stored message bodies.",
     highlights: [
       "Parsed transaction SMS entirely on-device so message content never leaves the phone",
       "WebSocket relay for verification signals without a persistent backend",
@@ -206,7 +206,7 @@ export const softwareDevProjects: Project[] = [
     slug: { current: "cyber-guidance-app" },
     tagline: "Connecting students with counselors",
     description:
-      "A counseling platform for Takoradi Technical University that connects students with qualified counselors. Session booking, real-time chat, and video and audio calls — built so academic and personal support is one tap away.",
+      "A counseling platform for Takoradi Technical University that connects students with qualified counselors. Session booking, real-time chat, and video and audio calls are built so academic and personal support is one tap away.",
     shortDescription: "Student counseling with booking and live sessions",
     mode: "software-dev",
     category: "software",
@@ -227,7 +227,7 @@ export const softwareDevProjects: Project[] = [
     problem:
       "Students needing support had to find a counselor through word of mouth and offices, with no way to see availability or talk outside fixed hours.",
     solution:
-      "A platform where students book sessions with qualified counselors and talk in real time over chat, video, or audio — making the support line a product, not a queue.",
+      "A platform where students book sessions with qualified counselors and talk in real time over chat, video, or audio, making the support line a product instead of a queue.",
     highlights: [
       "Session booking flow lets students pick a counselor and a time",
       "Real-time chat, video, and audio calls keep support accessible beyond office hours",
@@ -241,7 +241,7 @@ export const softwareDevProjects: Project[] = [
     slug: { current: "skaflo" },
     tagline: "Scaffold folder structures, not boilerplate",
     description:
-      "A CLI tool that generates clean, organized folder structures for modern development projects. No files, no boilerplate — just professional directory hierarchies in seconds.",
+      "A CLI tool that generates clean, organized folder structures for modern development projects. No files, no boilerplate, just professional directory hierarchies in seconds.",
     shortDescription: "CLI that scaffolds professional directory hierarchies",
     mode: "software-dev",
     category: "software",
@@ -291,7 +291,7 @@ export const softwareDevProjects: Project[] = [
     slug: { current: "financial-literacy-mobile-app" },
     tagline: "Money skills, in your pocket",
     description:
-      "A Kotlin mobile app for improving financial literacy — interactive lessons, budget tracking, investment guidance, and financial goal setting, built with Material Design.",
+      "A Kotlin mobile app for improving financial literacy, with interactive lessons, budget tracking, investment guidance, and financial goal setting, built with Material Design.",
     shortDescription: "Kotlin app for financial education and budgeting",
     mode: "software-dev",
     category: "software",
@@ -319,7 +319,7 @@ export const softwareDevProjects: Project[] = [
     slug: { current: "markdown-editor" },
     tagline: "Write markdown, preview instantly",
     description:
-      "An in-browser markdown editor with live preview — no setup, no dependencies beyond the browser.",
+      "An in-browser markdown editor with live preview, with no setup and no dependencies beyond the browser.",
     shortDescription: "In-browser markdown editor with live preview",
     mode: "software-dev",
     category: "software",
@@ -344,7 +344,7 @@ export const softwareDevProjects: Project[] = [
     slug: { current: "client-websites" },
     tagline: "Three brands, three stacks, one practice",
     description:
-      "A collection of client websites built end to end — Shebre (music & dance ensemble), Osuele Ventures (telecom, construction, sports), and GG-Prosperity Ventures (sustainable energy & agriculture). Each is a live product with its own content model, design system, and stack, rendered here as a single body of client work.",
+      "A collection of client websites built end to end: Shebre (music & dance ensemble), Osuele Ventures (telecom, construction, sports), and GG-Prosperity Ventures (sustainable energy & agriculture). Each is a live product with its own content model, design system, and stack, rendered here as a single body of client work.",
     shortDescription: "Three live client sites, one practice",
     mode: "software-dev",
     category: "client-websites",
@@ -366,7 +366,7 @@ export const softwareDevProjects: Project[] = [
         title: "Shebre",
         tagline: "Music & Dance Ensemble, Accra",
         description:
-          "Live drum & dance ensemble carrying rhythm, voice, and movement from Ghana's coastlines and market squares to any stage, hall, or courtyard. Design language drawn from Ghanaian print ephemera — concert flyers, kente cloth, rubber stamps — not template defaults.",
+          "Live drum & dance ensemble carrying rhythm, voice, and movement from Ghana's coastlines and market squares to any stage, hall, or courtyard. Design language drawn from Ghanaian print ephemera such as concert flyers, kente cloth, and rubber stamps, not template defaults.",
         role: "Frontend developer",
         client: "Shebre",
         year: "2026",
@@ -417,14 +417,14 @@ export const softwareDevProjects: Project[] = [
     ],
 
     problem:
-      "Client sites are one-off engagements — each a full brand, content model, and deployment. Listed as separate projects they read as disconnected one-offs, and a detail page built around a single preview can't represent a body of client work.",
+      "Client sites are one-off engagements, each with a full brand, content model, and deployment. Listed as separate projects they read as disconnected one-offs, and a detail page built around a single preview can't represent a body of client work.",
     solution:
-      "One collection entry where every site keeps its own live link, preview frame, and stack, navigable as a carousel. The practice reads as a collection — three brands, three stacks, one way of working — without flattening each site into a thumbnail.",
+      "One collection entry where every site keeps its own live link, preview frame, and stack, navigable as a carousel. The practice reads as a collection of three brands and three stacks with one way of working, without flattening each site into a thumbnail.",
     highlights: [
-      "Shebre — a print-ephemera design language (kente, stamps, torn paper) over Next.js and Sanity",
-      "Osuele Ventures — a six-page corporate site spanning telecom, construction, and a sports club",
-      "GG-Prosperity — sustainable energy & agriculture site with a full Sanity content model and analytics",
-      "Ritafos Craft — a comprehensive website showcasing the arts and crafts of rich ghanaian culture and heritage."
+      "Shebre: a print-ephemera design language (kente, stamps, torn paper) over Next.js and Sanity",
+      "Osuele Ventures: a six-page corporate site spanning telecom, construction, and a sports club",
+      "GG-Prosperity: sustainable energy & agriculture site with a full Sanity content model and analytics",
+      "Ritafos Craft: a comprehensive website showcasing the arts and crafts of rich Ghanaian culture and heritage."
     ],
   },
 ];

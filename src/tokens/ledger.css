@@ -3,7 +3,7 @@
    No cards. No borders-as-decoration, no icons, no gradients.
    The rule between rows and the type itself are the entire
    structure. The only interaction is a font-weight shift on
-   hover — animatable because Archivo is loaded as a variable
+   hover, animatable because Archivo is loaded as a variable
    font across its full 100–900 axis, so the browser can
    interpolate weight the same way it interpolates color.
    ============================================================ */

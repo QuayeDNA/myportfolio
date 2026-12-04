@@ -1,8 +1,8 @@
 /* ============================================================
    buttons.css
    Two variants only, on purpose:
-   - .btn        ghost/text button — the default everywhere
-   - .btn-primary inverted block — reserved for ONE primary
+   - .btn        ghost/text button, the default everywhere
+   - .btn-primary inverted block, reserved for ONE primary
                   action per screen. Having a second variant at
                   all is already a concession; a third would
                   start eroding the "one interaction language"
@@ -41,7 +41,7 @@
   outline-offset: var(--focus-offset);
 }
 
-/* Reserved for the single most important action on a screen —
+/* Reserved for the single most important action on a screen:
    "Submit," "Send message," a form's one commit action. Inverted
    fill is the only place background color is used as a signal
    anywhere in this system; that scarcity is what makes it read

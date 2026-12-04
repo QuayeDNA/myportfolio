@@ -5,7 +5,7 @@ import { useIsMobileViewport } from "../hooks/useIsMobileViewport";
 /**
  * The "viewport" a live-site snapshot is rendered at, before being
  * scaled down to fit the container. Two sizes: a desktop fold and a
- * real phone frame — small screens get the phone snapshot instead of a
+ * real phone frame. Small screens get the phone snapshot instead of a
  * desktop page shrunk past legibility.
  */
 const SNAPSHOTS = {
@@ -25,12 +25,12 @@ interface WorkPreviewFrameProps {
   title: string;
   previewImage?: string;
   liveUrl?: string;
-  /** Applied to the outer frame — pass "playable" for game-dev sections per the mode rider. */
+  /** Applied to the outer frame. Pass "playable" for game-dev sections per the mode rider. */
   className?: string;
 }
 
 /**
- * A static, non-scrollable "fold" view of a project's landing page —
+ * A static, non-scrollable "fold" view of a project's landing page,
  * not a fully interactive website-within-a-website. When a live site
  * exists, an overlay link covering the whole frame is the one click
  * target that opens it; the iframe underneath is made non-interactive
@@ -38,13 +38,13 @@ interface WorkPreviewFrameProps {
  * for older engines), so it can't be scrolled, clicked into, or focused.
  *
  * Preference order:
- *   1. project.previewImage — a real screenshot, if one exists. This is
+ *   1. project.previewImage: a real screenshot, if one exists. This is
  *      the reliable path: no iframe embedding issues, loads instantly.
- *   2. project.liveUrl — rendered as a scaled-down iframe that is inert
+ *   2. project.liveUrl: rendered as a scaled-down iframe that is inert
  *      to input. Some sites block framing via X-Frame-Options/CSP, in
- *      which case this renders blank — the main reason to prefer
+ *      which case this renders blank, the main reason to prefer
  *      previewImage when you have it.
- *   3. Neither — falls back to a plain "no preview available" state.
+ *   3. Neither: falls back to a plain "no preview available" state.
  */
 export function WorkPreviewFrame({ title, previewImage, liveUrl, className }: WorkPreviewFrameProps) {
   const { ref, width } = useElementWidth<HTMLDivElement>();

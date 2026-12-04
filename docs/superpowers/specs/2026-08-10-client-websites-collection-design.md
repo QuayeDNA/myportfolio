@@ -1,4 +1,4 @@
-# Client Websites Collection — Design
+# Client Websites Collection: Design
 
 Date: 2026-08-10
 Status: Approved
@@ -6,7 +6,7 @@ Status: Approved
 ## Problem
 
 Client website work (Shebre, OsuEle Ventures, GG-Prosperity) is currently
-scattered — OsuEle exists as a standalone project entry, and the others don't
+scattered, OsuEle exists as a standalone project entry, and the others don't
 appear at all. Each site is a thin, comparable deliverable: a content-driven
 corporate or portfolio site. Listing them as three separate case studies
 dilutes the "client work as a practice" story, and forces the detail page's
@@ -48,7 +48,7 @@ export interface ClientSite {
 
 `Project` gains one optional field: `clientSites?: ClientSite[]`.
 
-No change to `ProjectLink` or the `links` array — multiple links already work.
+No change to `ProjectLink` or the `links` array, multiple links already work.
 
 ### Collection entry
 
@@ -58,13 +58,13 @@ One new project in `src/data/projects/software-dev.ts`:
 - mode `software-dev`, category `client-websites`
 - description / problem / solution frame client work as a practice
 - `clientSites` holds three sites:
-  - **Shebre** — photography site; Next.js + Sanity; portfolio / showcase /
+  - **Shebre**: photography site; Next.js + Sanity; portfolio / showcase /
     journey / credentials pages
-  - **OsuEle Ventures** — Vite + Tailwind; six-page corporate site (telecom,
+  - **OsuEle Ventures**: Vite + Tailwind; six-page corporate site (telecom,
     construction, civil engineering, sports club)
-  - **GG-Prosperity** — Next.js + Sanity; sustainable energy & agriculture
+  - **GG-Prosperity**: Next.js + Sanity; sustainable energy & agriculture
 
-The standalone `proj-osuele-ventures` entry is removed — it moves into the
+The standalone `proj-osuele-ventures` entry is removed, it moves into the
 collection.
 
 ### Details page branch (`src/pages/WorkDetailPage.tsx`)
@@ -74,14 +74,14 @@ When `project.clientSites?.length`:
 - **Actions row**: synthesized links = one button per site (`Visit Shebre`,
   `Visit OsuEle Ventures`, …) built from each site's `liveUrl`, plus any
   collection-level `links`. Uses the existing links render path.
-- **Preview**: carousel — one `WorkPreviewFrame` at a time, prev/next arrows,
+- **Preview**: carousel, one `WorkPreviewFrame` at a time, prev/next arrows,
   mono index (`01 / 03`), keyboard arrow support.
 - **Images toggle**: falls back to the existing gallery grid, rendering every
   site's `previewImage`.
 
 ### Preview frame contract (`src/components/WorkPreviewFrame.tsx`)
 
-Narrow `WorkPreviewFrameProps` to `{ title, previewImage, liveUrl }` — the
+Narrow `WorkPreviewFrameProps` to `{ title, previewImage, liveUrl }`, the
 component already only reads those three fields from `Project`. No logic
 change; a `ClientSite` can then feed the frame directly.
 

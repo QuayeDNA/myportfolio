@@ -65,7 +65,7 @@ export const education: Education[] = [
     startDate: "2023-01-01",
     endDate: "2023-06-01",
     current: false,
-    description: block("Advanced React concepts, hooks, and state management — the framework parts nobody teaches you the fun way."),
+    description: block("Advanced React concepts, hooks, and state management, including the framework parts nobody teaches you the fun way."),
     highlights: [],
     mode: "software-dev",
     order: 5,

@@ -53,7 +53,7 @@ export function PageReveal({ title, children }: PageRevealProps) {
               />
             </div>
 
-            {/* Emergence sheet — sits below the title so text emerges cleanly */}
+            {/* Emergence sheet: sits below the title so text emerges cleanly */}
             <div className="absolute inset-0 bg-[var(--color-ground)]" style={{ clipPath: "inset(60% 0 0 0)" }} />
           </motion.div>
         )}

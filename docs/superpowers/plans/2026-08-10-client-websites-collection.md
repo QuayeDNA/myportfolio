@@ -4,9 +4,9 @@
 
 **Goal:** Add a single "Client Websites" collection project whose details page renders each client site (Shebre, OsuEle Ventures, GG-Prosperity) as its own preview frame with its own live link, navigable as a carousel.
 
-**Architecture:** Add an optional `clientSites?: ClientSite[]` field to the `Project` type (no breaking change — existing projects omit it). When present, `WorkDetailPage` renders a carousel branch instead of the single preview frame, and synthesizes one action button per site. `WorkPreviewFrame` props narrow to `{ title, previewImage, liveUrl }` so a `ClientSite` can feed it directly.
+**Architecture:** Add an optional `clientSites?: ClientSite[]` field to the `Project` type (no breaking change, existing projects omit it). When present, `WorkDetailPage` renders a carousel branch instead of the single preview frame, and synthesizes one action button per site. `WorkPreviewFrame` props narrow to `{ title, previewImage, liveUrl }` so a `ClientSite` can feed it directly.
 
-**Tech Stack:** React 19, TypeScript, Vite, Tailwind CSS v4, CSS custom tokens (`src/tokens/`). No test framework — verification is `npm run build` (runs `tsc && vite build`) and `npm run lint`.
+**Tech Stack:** React 19, TypeScript, Vite, Tailwind CSS v4, CSS custom tokens (`src/tokens/`). No test framework, verification is `npm run build` (runs `tsc && vite build`) and `npm run lint`.
 
 ## Global Constraints
 
@@ -95,7 +95,7 @@ interface WorkPreviewFrameProps {
   title: string;
   previewImage?: string;
   liveUrl?: string;
-  /** Applied to the outer frame — pass "playable" for game-dev sections per the mode rider. */
+  /** Applied to the outer frame, pass "playable" for game-dev sections per the mode rider. */
   className?: string;
 }
 ```
@@ -139,7 +139,7 @@ to:
 - [ ] **Step 4: Verify**
 
 Run: `npm run build` and `npm run lint`
-Expected: both pass clean (no unused-import errors — `Project` import removed; no TS errors).
+Expected: both pass clean (no unused-import errors, `Project` import removed; no TS errors).
 
 - [ ] **Step 5: Commit**
 
@@ -157,7 +157,7 @@ git commit -m "refactor: narrow WorkPreviewFrame props to title, previewImage, l
 
 **Interfaces:**
 - Consumes: `Project`, `ClientSite` types from `src/types/index.ts`.
-- Produces: `proj-client-websites` entry at `order: 12` with `clientSites` — the data Task 5 renders.
+- Produces: `proj-client-websites` entry at `order: 12` with `clientSites`, the data Task 5 renders.
 
 - [ ] **Step 1: Remove the standalone OsuEle entry**
 
@@ -174,7 +174,7 @@ Append to the array:
     slug: { current: "client-websites" },
     tagline: "Three brands, three stacks, one practice",
     description:
-      "A collection of client websites built end to end — Shebre (music & dance ensemble), Osuele Ventures (telecom, construction, sports), and GG-Prosperity Ventures (sustainable energy & agriculture). Each is a live product with its own content model, design system, and stack, rendered here as a single body of client work.",
+      "A collection of client websites built end to end, Shebre (music & dance ensemble), Osuele Ventures (telecom, construction, sports), and GG-Prosperity Ventures (sustainable energy & agriculture). Each is a live product with its own content model, design system, and stack, rendered here as a single body of client work.",
     shortDescription: "Three live client sites, one practice",
     mode: "software-dev",
     category: "client-websites",
@@ -196,7 +196,7 @@ Append to the array:
         title: "Shebre",
         tagline: "Music & Dance Ensemble, Accra",
         description:
-          "Live drum & dance ensemble carrying rhythm, voice, and movement from Ghana's coastlines and market squares to any stage, hall, or courtyard. Design language drawn from Ghanaian print ephemera — concert flyers, kente cloth, rubber stamps — not template defaults.",
+          "Live drum & dance ensemble carrying rhythm, voice, and movement from Ghana's coastlines and market squares to any stage, hall, or courtyard. Design language drawn from Ghanaian print ephemera, concert flyers, kente cloth, rubber stamps, not template defaults.",
         role: "Frontend developer",
         client: "Shebre",
         year: "2026",
@@ -234,13 +234,13 @@ Append to the array:
     ],
 
     problem:
-      "Client sites are one-off engagements — each a full brand, content model, and deployment. Listed as separate projects they read as disconnected one-offs, and a detail page built around a single preview can't represent a body of client work.",
+      "Client sites are one-off engagements, each a full brand, content model, and deployment. Listed as separate projects they read as disconnected one-offs, and a detail page built around a single preview can't represent a body of client work.",
     solution:
-      "One collection entry where every site keeps its own live link, preview frame, and stack, navigable as a carousel. The practice reads as a collection — three brands, three stacks, one way of working — without flattening each site into a thumbnail.",
+      "One collection entry where every site keeps its own live link, preview frame, and stack, navigable as a carousel. The practice reads as a collection, three brands, three stacks, one way of working, without flattening each site into a thumbnail.",
     highlights: [
-      "Shebre — a print-ephemera design language (kente, stamps, torn paper) over Next.js and Sanity",
-      "Osuele Ventures — a six-page corporate site spanning telecom, construction, and a sports club",
-      "GG-Prosperity — sustainable energy & agriculture site with a full Sanity content model and analytics",
+      "Shebre, a print-ephemera design language (kente, stamps, torn paper) over Next.js and Sanity",
+      "Osuele Ventures, a six-page corporate site spanning telecom, construction, and a sports club",
+      "GG-Prosperity, sustainable energy & agriculture site with a full Sanity content model and analytics",
     ],
   },
 ```
@@ -336,7 +336,7 @@ export function ClientSitesCarousel({ sites }: ClientSitesCarouselProps) {
 Append at the end of the file:
 
 ```css
-/* Client-websites collection carousel — the same mono nav language as
+/* Client-websites collection carousel, the same mono nav language as
    the Preview/Images toggle, no new interactions beyond color shift. */
 .client-carousel-nav {
   display: flex;
@@ -397,7 +397,7 @@ Append at the end of the file:
 - [ ] **Step 3: Verify**
 
 Run: `npm run build` and `npm run lint`
-Expected: both pass. (The component is not yet rendered anywhere — TS still typechecks the file.)
+Expected: both pass. (The component is not yet rendered anywhere, TS still typechecks the file.)
 
 - [ ] **Step 4: Commit**
 
@@ -415,7 +415,7 @@ git commit -m "feat: add ClientSitesCarousel component and styles"
 
 **Interfaces:**
 - Consumes: `ClientSitesCarousel` from Task 4; `project.clientSites` from Task 3.
-- Produces: collection rendering — nothing new exported.
+- Produces: collection rendering, nothing new exported.
 
 - [ ] **Step 1: Add the import**
 
@@ -507,7 +507,7 @@ Replace the preview section body (currently `{view === "preview" || !hasImages ?
                     <div key={img} className={isGraphicDesign ? "plate" : "work-preview-slot"}>
                       <ImageWithFallback
                         images={[img]}
-                        alt={`${project.title} — image ${i + 1}`}
+                        alt={`${project.title}, image ${i + 1}`}
                         className="work-preview-img"
                         fallback={<span className="tag">image unavailable</span>}
                       />
@@ -519,14 +519,14 @@ Replace the preview section body (currently `{view === "preview" || !hasImages ?
 
 - [ ] **Step 6: Remove the now-unused `hasImages` declaration**
 
-If a duplicate `const hasImages = project.images.length > 0;` still exists further down the file (from the original code), delete it — Step 2 already declares `hasImages`. Confirm only one declaration remains.
+If a duplicate `const hasImages = project.images.length > 0;` still exists further down the file (from the original code), delete it, Step 2 already declares `hasImages`. Confirm only one declaration remains.
 
 - [ ] **Step 7: Verify**
 
 Run: `npm run build` and `npm run lint`
 Expected: both pass.
 
-Manual check (optional, dev server): visit `/works/client-websites` — three "Visit …" buttons in the actions row; a carousel frame with `01 / 03` and ← / →; arrow keys navigate; images toggle (if a site gains a `previewImage`) shows the grid. Non-collection projects (e.g. `/works/elms-exams-logistic-management-system`) render exactly as before.
+Manual check (optional, dev server): visit `/works/client-websites`, three "Visit …" buttons in the actions row; a carousel frame with `01 / 03` and ← / →; arrow keys navigate; images toggle (if a site gains a `previewImage`) shows the grid. Non-collection projects (e.g. `/works/elms-exams-logistic-management-system`) render exactly as before.
 
 - [ ] **Step 8: Commit**
 

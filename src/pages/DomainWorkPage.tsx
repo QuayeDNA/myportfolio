@@ -7,17 +7,17 @@ import type { Mode } from "../types";
 const modeMeta: Record<Mode, { title: string; intro: string; label: string }> = {
   "software-dev": {
     title: "SOFTWARE",
-    intro: "Web, mobile, tools — shipped with React, Node, and Postgres.",
+    intro: "Web, mobile, and tools shipped with React, Node, and Postgres.",
     label: "Software Dev",
   },
   "game-dev": {
     title: "GAME DEV",
-    intro: "Godot projects — prototypes that play before they polish.",
+    intro: "Godot projects: prototypes that play before they polish.",
     label: "Game Dev",
   },
   "graphic-design": {
     title: "DESIGN",
-    intro: "Graphic + UI work — identities, print, and screen.",
+    intro: "Graphic and UI work across identities, print, and screen.",
     label: "Design",
   },
 };
@@ -61,8 +61,8 @@ export function DomainWorkPage({ mode }: { mode: Mode }) {
                   <div>
                     <h3 className="ledger-title">{project.title}</h3>
                     <div className="ledger-meta">
-                      {project.role ?? modeMeta[mode].label} — {project.year}{" "}
-                      {project.technologies.slice(0, 3).join(" — ")}
+                      {project.role ?? modeMeta[mode].label} · {project.year}{" "}
+                      {project.technologies.slice(0, 3).join(" · ")}
                     </div>
                   </div>
                 </article>

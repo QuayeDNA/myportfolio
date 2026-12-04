@@ -1,7 +1,7 @@
 /* ============================================================
    themes.css
-   Two flat values. No color-mix, no derived muted/border tones —
-   there's nothing soft in this direction; every rule is either
+   Two flat values. No color-mix, no derived muted/border tones.
+   There's nothing soft in this direction; every rule is either
    var(--text) at full strength or nothing.
    ============================================================ */
 

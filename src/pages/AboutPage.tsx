@@ -41,7 +41,7 @@ export function AboutPage() {
     ...experience.map((exp) => ({
       id: exp._id,
       title: exp.role,
-      meta: `${exp.company}${exp.location ? ` — ${exp.location}` : ""} · ${exp.startDate.slice(0, 4)}–${exp.endDate ? exp.endDate.slice(0, 4) : "Present"}`,
+      meta: `${exp.company}${exp.location ? `, ${exp.location}` : ""} · ${exp.startDate.slice(0, 4)}–${exp.endDate ? exp.endDate.slice(0, 4) : "Present"}`,
       highlights: exp.highlights,
       startDate: exp.startDate,
     })),
@@ -56,7 +56,7 @@ export function AboutPage() {
 
   return (
     <PageReveal title="ABOUT">
-      {/* ───────── 01 — Intro: Who I am, in one line ───────── */}
+      {/* 01: Intro. Who I am, in one line */}
       <section>
         <p className="section-label">Who I am, in one line</p>
         <h1 className="font-display font-light leading-[0.9] tracking-[-0.02em] text-[clamp(2.5rem,8vw,5.5rem)] text-text transition-[font-weight] duration-[250ms] ease-[ease] hover:font-extrabold">
@@ -69,11 +69,11 @@ export function AboutPage() {
           {bioFirstSentence}
         </p>
         <p className="font-mono text-[0.75rem] uppercase tracking-[0.08em] opacity-[var(--muted-opacity)] mt-[var(--space-xs)]">
-          {profile.businessName} — {profile.location}
+          {profile.businessName} · {profile.location}
         </p>
       </section>
 
-      {/* ───────── 02 — Skills & stack ───────── */}
+      {/* 02: Skills and stack */}
       <section className="mt-[var(--space-xl)] pt-[var(--space-lg)] border-t-[var(--rule-width)] border-text">
         <p className="section-label">Skills &amp; stack</p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-[var(--space-md)] mt-[var(--space-sm)]">
@@ -116,7 +116,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* ───────── 03 — Process: How I approach work ───────── */}
+      {/* 03: Process. How I approach work */}
       <section className="mt-[var(--space-xl)] pt-[var(--space-lg)] border-t-[var(--rule-width)] border-text">
         <p className="section-label">Process</p>
         <h2 className="font-display text-[clamp(1.4rem,3vw,2rem)] font-light tracking-[-0.01em] leading-none mb-[var(--space-sm)]">
@@ -135,9 +135,9 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* ───────── 04 — Timeline Since 2014 ───────── */}
+      {/* 04: Timeline since 2014 */}
       <section className="mt-[var(--space-xl)] pt-[var(--space-lg)] border-t-[var(--rule-width)] border-text">
-        <p className="section-label">Since 2014 — Timeline</p>
+        <p className="section-label">Since 2014</p>
         <h2 className="font-display text-[clamp(1.4rem,3vw,2rem)] font-light tracking-[-0.01em] leading-none mb-[var(--space-sm)]">
           Timeline
         </h2>
@@ -165,7 +165,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* ───────── 05 — CTA ───────── */}
+      {/* 05: Call to action */}
       <section className="mt-[var(--space-xl)] pt-[var(--space-lg)] border-t-[var(--rule-width)] border-text">
         <p className="section-label">Next</p>
         <div className="flex flex-col gap-[var(--space-sm)] items-start">
@@ -173,7 +173,7 @@ export function AboutPage() {
             See the work
           </Link>
           <p className="font-mono text-[0.7rem] uppercase tracking-[0.08em] opacity-[var(--muted-opacity)]">
-            Three practices — one ledger. Software, games, design.
+            Three practices, one ledger: software, games, and design.
           </p>
         </div>
       </section>

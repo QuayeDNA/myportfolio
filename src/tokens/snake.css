@@ -1,13 +1,13 @@
 /* ============================================================
    snake.css
    The self-playing snake hero widget. Grid lines stay neutral
-   (var(--text) at low opacity) — the snake is the only thing
+   (var(--text) at low opacity). The snake is the only thing
    carrying color, and it cycles through all three mode accents by
    having the container's data-mode attribute advance each "life."
    Same nested-mode-accent trick used for the homepage Disciplines
    grid, just driven by JS instead of markup.
 
-   Grid-line opacity uses plain `opacity`, not color-mix — keeping
+   Grid-line opacity uses plain `opacity`, not color-mix, keeping
    to the system's "no synthesized shades" rule; --text stays a
    flat value, only its opacity changes.
    ============================================================ */
@@ -24,7 +24,7 @@
 }
 
 /* Overlaid on top of the grid, bottom-left. The grid never
-   renders behind this box's real footprint — HeroSnake measures
+   renders behind this box's real footprint. HeroSnake measures
    it and feeds that rectangle to SnakeGrid as a wall/clip region,
    so this can stay a plain transparent box; there's no card, no
    background needed to hide anything behind it. */

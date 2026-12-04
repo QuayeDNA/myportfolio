@@ -1,7 +1,7 @@
 /* ============================================================
    filter.css
    One new interaction on the ledger: a row of bracket tags that
-   filter a list by skill. No new visual language — each tag is a
+   filter a list by skill. No new visual language. Each tag is a
    .tag wearing button semantics, and selection uses the same two
    approved interactions (a color shift and a font-weight shift),
    never a new active style.

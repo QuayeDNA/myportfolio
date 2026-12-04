@@ -88,14 +88,14 @@ export function WorkDetailPage() {
   return (
     <PageReveal title={project.title.toUpperCase()}>
       <div data-mode={project.mode}>
-        {/* ── Back — primary anchor to hub ── */}
+        {/* Back: primary anchor to hub */}
         <section className="pt-[var(--space-lg)]">
           <Link to="/work" className="btn">
             ← Work
           </Link>
         </section>
 
-        {/* ── Sticky ToC — anchors to the 5 sections ── */}
+        {/* Sticky ToC: anchors to the 5 sections */}
         <nav
           aria-label="Case study sections"
           className="sticky top-0 z-10 mt-[var(--space-md)] flex flex-wrap gap-x-[var(--space-sm)] gap-y-[4px] border-b-[var(--rule-width)] border-text bg-[var(--ground)] py-[var(--space-xs)] font-mono text-[0.7rem] uppercase tracking-[0.08em]"
@@ -131,7 +131,7 @@ export function WorkDetailPage() {
 
         {/* ═══ 1. Header ═══ */}
         <section id="header" className="mt-[var(--space-lg)]">
-          <p className="section-index">Header — {label} · {project.year}</p>
+          <p className="section-index">Header · {label} · {project.year}</p>
           {project.tagline && <p className="section-index">{project.tagline}</p>}
           <h1 className="font-display font-light leading-[0.9] tracking-[-0.02em] text-[clamp(2rem,6vw,4rem)] text-text transition-[font-weight] duration-[250ms] ease-[ease] hover:font-extrabold">
             {project.title}
@@ -193,7 +193,7 @@ export function WorkDetailPage() {
         {/* ═══ 2. Context ═══ */}
         {hasContext ? (
           <section id="context" className="mt-[var(--space-xl)] pt-[var(--space-lg)] border-t-[var(--rule-width)] border-text">
-            <p className="section-index">02 — Context</p>
+            <p className="section-index">02 · Context</p>
             {project.problem ? (
               <p className="font-display text-[1rem] leading-[1.7] text-text opacity-[var(--muted-opacity)] mt-[var(--space-sm)] max-w-[70ch]">
                 {project.problem}
@@ -217,7 +217,7 @@ export function WorkDetailPage() {
         {/* ═══ 3. Process ═══ */}
         {hasProcess ? (
           <section id="process" className="mt-[var(--space-xl)] pt-[var(--space-lg)] border-t-[var(--rule-width)] border-text">
-            <p className="section-index">03 — Process</p>
+            <p className="section-index">03 · Process</p>
             {project.solution ? (
               <p className="font-display text-[1rem] leading-[1.7] text-text opacity-[var(--muted-opacity)] mt-[var(--space-sm)] max-w-[70ch]">
                 {project.solution}
@@ -239,7 +239,7 @@ export function WorkDetailPage() {
               </div>
             )}
 
-            {/* Case study sections — process-like content */}
+            {/* Case study sections as process-like content */}
             {project.caseStudy && project.caseStudy.length > 0 && (
               <div className="mt-[var(--space-lg)] space-y-[var(--space-lg)]">
                 {project.caseStudy.map((section) => (
@@ -255,7 +255,7 @@ export function WorkDetailPage() {
               </div>
             )}
 
-            {/* Preview — kept within Process so the fold is process-adjacent */}
+            {/* Preview kept within Process so the fold is process-adjacent */}
             <div className="work-preview mt-[var(--space-lg)]">
               {hasImages && (
                 <div className="work-preview-toggle" role="group" aria-label="Preview mode">
@@ -301,7 +301,7 @@ export function WorkDetailPage() {
                         <div key={img} className={isGraphicDesign ? "plate" : "work-preview-slot"}>
                           <ImageWithFallback
                             images={[img]}
-                            alt={`${project.title} — image ${i + 1}`}
+                            alt={`${project.title}, image ${i + 1}`}
                             className="work-preview-img"
                             fallback={<span className="tag">image unavailable</span>}
                           />
@@ -316,9 +316,9 @@ export function WorkDetailPage() {
         {/* ═══ 4. Outcome ═══ */}
         {hasOutcome ? (
           <section id="outcome" className="mt-[var(--space-xl)] pt-[var(--space-lg)] border-t-[var(--rule-width)] border-text">
-            <p className="section-index">04 — Outcome</p>
+            <p className="section-index">04 · Outcome</p>
 
-            {/* Metrics — By the numbers */}
+            {/* Metrics: By the numbers */}
             {project.metrics && project.metrics.length > 0 && (
               <div className="mt-[var(--space-md)]">
                 <p className="section-index">By the numbers</p>
@@ -337,7 +337,7 @@ export function WorkDetailPage() {
               </div>
             )}
 
-            {/* Gallery — remaining images (when view is preview, show gallery here as Outcome evidence) */}
+            {/* Gallery: remaining images (when view is preview, show gallery here as Outcome evidence) */}
             {project.images.length > 0 && !isCollection && (
               <div className="mt-[var(--space-lg)]">
                 <p className="section-index">Gallery</p>
@@ -346,7 +346,7 @@ export function WorkDetailPage() {
                     <div key={img} className={isGraphicDesign ? "plate" : "work-preview-slot"}>
                       <ImageWithFallback
                         images={[img]}
-                        alt={`${project.title} — outcome image ${i + 1}`}
+                        alt={`${project.title}, outcome image ${i + 1}`}
                         className="work-preview-img"
                         fallback={<span className="tag">image unavailable</span>}
                       />
@@ -385,7 +385,7 @@ export function WorkDetailPage() {
 
         {/* ═══ 5. Next project ═══ */}
         <section id="next" className="mt-[var(--space-xl)] pt-[var(--space-lg)] border-t-[var(--rule-width)] border-text">
-          <p className="section-index">05 — Next project</p>
+          <p className="section-index">05 · Next project</p>
           {hasNext && nextProject ? (
             <Link to={`/work/${nextProject.slug.current}`} className="ledger-row block no-underline">
               <div className="ledger-index">{nextProject.year}</div>
@@ -399,7 +399,7 @@ export function WorkDetailPage() {
             </Link>
           ) : (
             <p className="font-mono text-[0.85rem] opacity-[var(--muted-opacity)] mt-[var(--space-sm)]">
-              No further projects in {label} — explore the full ledger.
+              No further projects in {label}. Explore the full ledger.
             </p>
           )}
           <div className="mt-[var(--space-md)] flex flex-wrap gap-x-[var(--space-md)] gap-y-[var(--space-xs)]">
@@ -415,3 +415,4 @@ export function WorkDetailPage() {
     </PageReveal>
   );
 }
+

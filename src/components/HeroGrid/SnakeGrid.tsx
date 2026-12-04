@@ -2,16 +2,16 @@ import { useEffect, useRef, useState } from "react";
 import "../../tokens/snake.css"; // adjust path to wherever tokens/ actually lives in your project
 
 /**
- * SnakeGrid — a self-playing, pathfinding snake that fills its
+ * SnakeGrid: a self-playing, pathfinding snake that fills its
  * container, with an optional rectangular "wall" (excludeRect)
- * cut out of the bottom-left corner — used to carve out space for
+ * cut out of the bottom-left corner, used to carve out space for
  * the hero's name/headline so the grid becomes an L-shape rather
  * than covering the text.
  *
  * excludeRect is in pixels, relative to this component's own
  * container box: { left, top, right, bottom }. The rectangle is
  * always treated as touching the left and bottom edges of the
- * grid (i.e. only `right` and `top` actually matter) — that
+ * grid (i.e. only `right` and `top` actually matter). That
  * matches "carve the text's corner out," not an arbitrary
  * floating rectangle. Pass `null` for a full rectangular grid.
  */
@@ -108,7 +108,7 @@ function freshGame(cols: number, rows: number, wall: Set<string>): GameState {
       snake.push(cand);
       cur = cand;
     } else {
-      snake.push(cur); // tight corner fallback — rare, harmless
+      snake.push(cur); // tight corner fallback, rare and harmless
     }
   }
   const blocked = new Set([...snake.map(key), ...wall]);
@@ -174,12 +174,12 @@ export function SnakeGrid({ excludeRect = null }: SnakeGridProps) {
       const blocked = new Set([...snake.slice(0, -1).map(key), ...wall]);
 
       // Every safe adjacent cell, computed up front rather than only as
-      // a BFS fallback — needed both for the fallback itself and for
+      // a BFS fallback, needed both for the fallback itself and for
       // the small chance below of deliberately NOT taking the optimal
       // route.
       const safeMoves = DIRS.map(({ dx, dy }) => ({ x: head.x + dx, y: head.y + dy })).filter(
         (c) => c.x >= 0 && c.y >= 0 && c.x < cols && c.y < rows && !blocked.has(key(c))
-        // Note: no `key(c) !== key(tail)` check — `blocked` already
+        // Note: no `key(c) !== key(tail)` check. `blocked` already
         // excludes the tail (it's `snake.slice(0, -1)`), since the tail
         // vacates that cell this tick unless the snake is growing.
         // Re-excluding it here was a real bug: it made the one cell
@@ -191,7 +191,7 @@ export function SnakeGrid({ excludeRect = null }: SnakeGridProps) {
 
       // A perfect shortest-path solver rarely traps itself, so on a
       // board that's large relative to the snake's length it can grow
-      // for a very long time without ever dying — which read as "death
+      // for a very long time without ever dying, which read as "death
       // never triggers." A small chance of taking a random safe move
       // instead of the optimal one both looks less robotic and
       // meaningfully raises the odds of a genuine self-trap happening.
@@ -227,7 +227,7 @@ export function SnakeGrid({ excludeRect = null }: SnakeGridProps) {
 
       // On a large open board, a real self-trap can take a long time
       // even with the imperfection above. Cap growth at roughly half
-      // the playable board and end the life there anyway — a clean
+      // the playable board and end the life there anyway. A clean
       // "it won," so a restart (and the next mode color) is always
       // guaranteed within a bounded, felt amount of time.
       const playableCells = cols * rows - wall.size;

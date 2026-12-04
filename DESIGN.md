@@ -1,4 +1,4 @@
-# Typographic Ledger — Design System
+# Typographic Ledger: Design System
 
 A brutalist system where type and negative space are the entire structure. There
 are no cards, no icons, no gradients, no synthesized shades, and exactly two
@@ -11,17 +11,17 @@ around it.
 ## 1. Principles
 
 1. **Type and space are the layout.** Hierarchy comes from size, weight, and the
-   rule between sections — never from a card, a shadow, or a background panel.
+   rule between sections, never from a card, a shadow, or a background panel.
 2. **One interaction language.** Interactive elements respond with a color
    change (toward the mode's accent) and/or a font-weight change. No new hover
-   effect gets invented per component — extend these two, don't add a third.
+   effect gets invented per component. Extend these two; don't add a third.
 3. **Every color is a deliberate flat value.** No `color-mix`-synthesized
    shades, no gradients, no opacity-stacked tints beyond the single
    `--muted-opacity` value used for de-emphasis. If a component needs a new
    color, that's a decision to make explicitly, not derive automatically.
 4. **The rule is the only structural device.** A single thick line
    (`--rule-width`) divides sections. It replaces borders-as-decoration,
-   card outlines, and dividers-as-afterthought — there is exactly one kind of
+   card outlines, and dividers-as-afterthought. There is exactly one kind of
    division in this system.
 5. **Content sits directly on the ground.** No surface/elevated-surface layer.
    If something needs to look "above" something else, that's z-index and
@@ -57,7 +57,7 @@ a signal to reconsider the component, not to add `--accent-soft`.
 **Before shipping:** run all three accents against both ground values through
 a contrast checker. They were brightened once already (see `modes.css`
 comments) specifically because small mono text was close to failing AA at the
-original hues — check again if hues change.
+original hues. Check again if hues change.
 
 ### 2.2 Typography
 
@@ -65,7 +65,7 @@ Two families only:
 
 - **`--font-display`: Archivo**, loaded as a variable font across `wght
   100–900`. This is what makes the weight-shift hover interaction animate
-  smoothly instead of snapping between static cuts — if Archivo is ever
+  smoothly instead of snapping between static cuts. If Archivo is ever
   self-hosted or swapped, confirm the replacement is also variable across
   that range, or the signature interaction breaks silently.
 - **`--font-mono`: IBM Plex Mono.** Every label, index number, tag, and piece
@@ -107,7 +107,7 @@ position. Page content below is constrained to the column width.
 `--rule-width` (3px) is the only divider in the entire system.
 `--rule-width-hairline` (1px) exists solely for form fields, where a full 3px
 line under every input would be too heavy for something that isn't a section
-boundary. Don't introduce a third weight — if 1px and 3px don't cover a case,
+boundary. Don't introduce a third weight. If 1px and 3px don't cover a case,
 that's worth a conversation, not a `--rule-width-md`.
 
 ### 2.5 Motion
@@ -123,28 +123,28 @@ The only other motion in the system is the `.loading` label's opacity pulse,
 which is disabled under `prefers-reduced-motion`. No transforms, no scale, no
 translate, no opacity fades on hover, anywhere. If a new component seems to
 need an entrance animation or a hover lift, that's the maximalism creeping
-back in — say no by default.
+back in. Say no by default.
 
 ---
 
 ## 3. UI Primitives
 
 All of the following live in `tokens/`, one file per primitive, each imported
-from `index.css`. Keep each file as short as `ledger.css` — if a primitive
+from `index.css`. Keep each file as short as `ledger.css`. If a primitive
 file starts approaching 100 lines, that's a sign it's doing too much.
 
 ### 3.1 Ledger row (`ledger.css`)
-The core pattern — an index number, a title, optional meta line, divided by
+The core pattern: an index number, a title, optional meta line, divided by
 the thick rule. Used for project lists, but also the default pattern for
 *any* list of things: blog posts, a changelog, search results. Don't build a
-separate "list item" component — reuse this.
+separate "list item" component. Reuse this.
 
 ```html
 <div class="ledger-row">
   <div class="ledger-index">01</div>
   <div>
     <h3 class="ledger-title">Street Scene Portfolio</h3>
-    <div class="ledger-meta">Godot 4 — Aseprite — Web export</div>
+    <div class="ledger-meta">Godot 4 · Aseprite · Web export</div>
   </div>
 </div>
 ```
@@ -153,7 +153,7 @@ separate "list item" component — reuse this.
 Two variants, deliberately. `.btn` (ghost/text, the default everywhere) and
 `.btn-primary` (inverted block, reserved for the single most important action
 on a screen). The inversion is the only place background color carries
-meaning anywhere in the system — its scarcity is what makes it legible as
+meaning anywhere in the system. Its scarcity is what makes it legible as
 "important." Don't add a third variant without a specific, named reason.
 
 ### 3.3 Forms (`forms.css`)
@@ -170,13 +170,13 @@ rather than a separate gray token.
 ```
 
 ### 3.4 Navigation (`nav.css`)
-Plain text links separated by a literal `/` in mono type — no pills, no
+Plain text links separated by a literal `/` in mono type, with no pills, no
 underline-draw animation, no icons. Current page is shown by weight
 (`font-weight: 700` via `aria-current="page"`), the same device as the ledger
 row hover, not a new one.
 
 ### 3.5 Tags (`states.css`)
-Bracket-style — `[ Godot 4 ]` — with no border or background of their own; the
+Bracket-style, like `[ Godot 4 ]`, with no border or background of their own; the
 brackets are the boundary. This replaces the chip/pill pattern entirely.
 
 ### 3.6 Alerts (`states.css`)
@@ -185,7 +185,7 @@ else, not a floating toast card. A mono label (`ERROR`, `SAVED`) plus a
 message, nothing else.
 
 ### 3.7 Loading state (`states.css`)
-Text with a slow opacity pulse, not a spinner icon — a spinner would be the
+Text with a slow opacity pulse, not a spinner icon. A spinner would be the
 first non-typographic decoration in the whole system. Respect
 `prefers-reduced-motion` and remove the pulse entirely for those users rather
 than slowing it down.
@@ -195,7 +195,7 @@ A direct, left-aligned statement in display type ("Nothing here yet."), not a
 centered illustration in a muted box. The empty state is copy doing a job, not
 a graphic filling space.
 
-### 3.9 Modals / overlays (not yet built — spec only)
+### 3.9 Modals / overlays (not yet built, spec only)
 When needed: a modal should feel like turning to a new page in the ledger, not
 opening a centered card with a shadow. Full-bleed or edge-anchored panel,
 `--ground` background, a single thick rule on the edge nearest the trigger,
@@ -206,19 +206,19 @@ is a plain mono "Close" or "×" using `.btn`, not a circular icon button.
 
 ## 4. Accessibility
 
-- **Focus is always visible and hard-edged** — `outline: 2px solid
+- **Focus is always visible and hard-edged:** `outline: 2px solid
   var(--accent)` (or `var(--text)` for `.btn-primary`, since accent-on-inverted
   can lose contrast) with a flat `outline-offset`, never a soft box-shadow
   glow. This is one place brutalism and accessibility point the same
-  direction — a hard outline is more legible than a blurred one.
+  direction. A hard outline is more legible than a blurred one.
 - **Contrast:** verify both ground/text pairs and all three accents against
   both grounds, especially at the small mono sizes tags/labels use. Re-check
   any time an accent hex changes.
 - **Motion:** every transition in the system is gated by
-  `prefers-reduced-motion` already — keep that discipline for anything new.
+  `prefers-reduced-motion` already. Keep that discipline for anything new.
 - **Touch targets:** `.btn`, `.nav-link`, and form inputs all need a minimum
   ~44px hit area on touch devices even though their visual footprint (a line
-  of text plus a thin rule) is much smaller — pad the clickable area with
+  of text plus a thin rule) is much smaller. Pad the clickable area with
   transparent padding rather than growing the visible type size.
 - **Semantics:** `.nav-link[aria-current="page"]` for current-page state
   (not just a class), real `<label for>` associations in forms, and
@@ -234,14 +234,14 @@ rejected to get here:
 
 - ❌ Box-shadow, border-radius above 0, or any softened corner
 - ❌ Gradients, background images, or noise/grain/scanline textures
-- ❌ Icons — reach for a mono word or bracket label instead
+- ❌ Icons. Reach for a mono word or bracket label instead
 - ❌ `color-mix`-synthesized shades, tints, or glows
 - ❌ Cards, elevated surfaces, or drop shadows to indicate hierarchy
 - ❌ A new hover/interaction effect that isn't a color shift or weight shift
 - ❌ A third typeface, a third rule weight, or a third button variant
 
 If a design problem seems to need one of the above to solve it, that's worth
-a real conversation before building it — not a quiet exception.
+a real conversation before building it, not a quiet exception.
 
 ---
 
@@ -250,7 +250,7 @@ a real conversation before building it — not a quiet exception.
 ```
 index.css              # imports + Tailwind @theme aliasing
 tokens/
-  base.css             # type/rule/spacing tokens — nothing themed
+  base.css             # type/rule/spacing tokens, nothing themed
   themes.css            # --ground / --text per theme, @layer theme
   modes.css             # --accent per mode, @layer mode
   ledger.css            # the core list/row pattern
@@ -262,18 +262,18 @@ tokens/
 
 Adding a new primitive later (a table, a code block) should mean one new file
 in `tokens/`, imported from `index.css`, reusing the existing color/type/
-spacing tokens rather than introducing new ones — the moment a new primitive
+spacing tokens rather than introducing new ones. The moment a new primitive
 needs a token that doesn't already exist, treat that as a deliberate,
 documented decision (like the accent-brightening note in `modes.css`), not a
 silent addition.
 
-# Typographic Ledger — Mode Riders (Section 7)
+# Typographic Ledger: Mode Riders (Section 7)
 
-*An extension to the base design system. Read this after Sections 1–6 — it
+*An extension to the base design system. Read this after Sections 1–6; it
 does not replace them. The base skin (type, color tokens, rule, spacing,
 motion) is the shell every page loads with. A rider only activates once the
 user has navigated into a section that declares a mode, and it only touches
-the page below the nav — the nav bar, ledger list pattern, and type scale
+the page below the nav. The nav bar, ledger list pattern, and type scale
 stay in the base skin everywhere, always.*
 
 ---
@@ -281,7 +281,7 @@ stay in the base skin everywhere, always.*
 ## 7.0 How activation works
 
 Mode is set once, at the section root, via the same mechanism EduNexus
-already uses for portal scoping — a `data-mode` attribute — so this is a
+already uses for portal scoping (a `data-mode` attribute), so this is a
 pattern you're extending, not inventing:
 
 ```html
@@ -293,33 +293,33 @@ pattern you're extending, not inventing:
 Rules:
 
 - `data-mode` is set **once**, at the section wrapper, never per-component.
-  A component doesn't know or care what mode it's in — it just reads
+  A component doesn't know or care what mode it's in. It just reads
   whatever token values cascade down.
 - Leaving the section (nav back to `/` or to a different mode) returns to
   base skin. No mode's rider leaks into another mode's section or into the
   shell.
-- The base skin has no `data-mode` — it's the implicit fourth state, not a
+- The base skin has no `data-mode`. It's the implicit fourth state, not a
   named mode. If `data-mode` is absent, every rider is inert and every
   component renders exactly as specced in Sections 1–6.
 - Each rider is additive only. It can add a token or a rule; it cannot
   override or unset a base rule (a game-dev section still uses the same
-  `--ground`/`--text` pair, the same rule width, the same ledger row markup —
+  `--ground`/`--text` pair, the same rule width, the same ledger row markup; 
   it just gets one extra thing layered on top).
 
 ---
 
-## 7.1 `software-dev` — no rider
+## 7.1 `software-dev`: no rider
 
-This mode *is* the base skin's native tongue — the weight/color shift, the
+This mode *is* the base skin's native tongue. The weight/color shift, the
 mono metadata, the ledger-as-list-of-everything pattern all read as
 "engineering" already. No additional token, no additional rule. If a future
 software-dev component ever seems to need one, treat that as a base-skin
-proposal (Section 6 process), not a rider — the base skin should keep
+proposal (Section 6 process), not a rider. The base skin should keep
 getting refined toward this mode, not diverge from it.
 
 ---
 
-## 7.2 `game-dev` rider — one motion primitive
+## 7.2 `game-dev` rider: one motion primitive
 
 **What it is.** A single additional transition, scoped to one named
 component class, authorized nowhere else:
@@ -335,32 +335,32 @@ component class, authorized nowhere else:
 }
 ```
 
-- One duration (180ms), one easing curve (the overshoot — it's the one place
+- One duration (180ms), one easing curve (the overshoot; it's the one place
   in the whole system allowed to feel springy instead of mechanical), one
-  transform value (`translateY(-4px)`, nothing else — no scale, no rotate).
+  transform value (`translateY(-4px)`, nothing else, no scale, no rotate).
 - `.playable` is applied deliberately, by you, to the specific things that
   are *interactive in a game sense*: a project card for IRREGULAR/Abɔde/Gold
   & Iron, a sprite preview, the snake hero if it ever lives inside a
-  game-dev section. It is not a blanket replacement for `.ledger-row` hover
-  — a game-dev section still uses plain ledger rows for changelog entries,
+  game-dev section. It is not a blanket replacement for `.ledger-row` hover.
+  A game-dev section still uses plain ledger rows for changelog entries,
   devlogs, credits. `.playable` marks the handful of elements that are
   meant to feel like they have physical weight.
 - Respects `prefers-reduced-motion` exactly like every other transition in
-  the system — the translate is removed, not slowed, for those users.
+  the system. The translate is removed, not slowed, for those users.
 
 **What it does not authorize.** No new easing curves beyond this one, no
 scale/opacity combos, no per-component bespoke motion. If a game-dev
 component wants to animate and `.playable` doesn't fit it, that's a
 Section 6 conversation, not a quiet second class.
 
-**Why it exists.** Weight/color shift reads as *state change* — correct for
+**Why it exists.** Weight/color shift reads as *state change*, correct for
 software, wrong for play. One spring-y lift gives game-dev sections a single
 moment of physicality without opening the door to a maximalist motion
 library.
 
 ---
 
-## 7.3 `graphic-design` rider — one image treatment
+## 7.3 `graphic-design` rider: one image treatment
 
 **What it is.** A governed full-bleed or edge-anchored image slot, for case
 studies and poster-style work, plus the token it needs:
@@ -371,9 +371,9 @@ studies and poster-style work, plus the token it needs:
 }
 
 [data-mode="graphic-design"] .plate {
-  aspect-ratio: 3 / 4;  /* or 16 / 9 — pick one per plate, not per breakpoint */
+  aspect-ratio: 3 / 4;  /* or 16 / 9; pick one per plate, not per breakpoint */
   filter: grayscale(1) sepia(0.15)
-          drop-shadow(0 0 0 transparent); /* placeholder — see note */
+          drop-shadow(0 0 0 transparent); /* placeholder; see note */
   background-blend-mode: multiply;
 }
 ```
@@ -382,29 +382,29 @@ studies and poster-style work, plus the token it needs:
   image as a compositional device rather than an inline illustration of
   copy. It gets one crop ratio, chosen once per plate, not responsively
   reflowed per breakpoint (crop-in-CSS at different ratios per screen size
-  fights the "content sits directly on the ground" principle — pick the
+  fights the "content sits directly on the ground" principle. Pick the
   ratio the image was composed for and letterbox rather than reflow).
 - Color treatment is capped at a single duotone-in-accent overlay
-  (`background-blend-mode: multiply` against the mode's `--accent`) — no
+  (`background-blend-mode: multiply` against the mode's `--accent`), with no
   arbitrary filters, no gradient overlays, no vignette. This is the
   equivalent of the accent-brightening footnote in `modes.css`: a single,
   documented color operation, not an open-ended toolkit.
 - A `.plate` is always paired with the existing mono label
   (`--font-mono`, uppercase, tracked) underneath it, exactly like a ledger
-  row's meta line — so an image never floats as an unlabeled object; it's
+  row's meta line, so an image never floats as an unlabeled object; it's
   still "data" the way everything else in the system is.
 - Rule discipline still applies: a `.plate` sits between the same
-  `--rule-width` dividers as any other section, it does not get its own
+  `--rule-width` dividers as any other section. It does not get its own
   border, shadow, or rounded corner.
 
 **What it does not authorize.** No card treatment around the image, no
 gradient scrims, no more than one duotone accent per plate, no
 grid-of-thumbnails gallery component (that's a Section 6 conversation if you
-ever need it — this rider covers one image at a time, composed
+ever need it; this rider covers one image at a time, composed
 deliberately, not a masonry grid).
 
-**Why it exists.** Graphic design's other language — composition, image,
-texture — currently has no system-native way to appear; it can only sit on
+**Why it exists.** Graphic design's other language (composition, image, and
+texture) currently has no system-native way to appear; it can only sit on
 top of the system as an embedded picture. This gives it exactly one
 governed slot instead of leaving the boundary undefined.
 
@@ -413,7 +413,7 @@ governed slot instead of leaving the boundary undefined.
 ## 7.4 What stays true in every mode, no exceptions
 
 - `--ground` / `--text` per theme, unchanged.
-- The ledger row is still the default list pattern in every mode — riders
+- The ledger row is still the default list pattern in every mode. Riders
   add a component *alongside* it (`.playable`, `.plate`), they never
   replace it.
 - Rule width stays 3px / 1px, no third weight, in every mode.
@@ -431,11 +431,11 @@ governed slot instead of leaving the boundary undefined.
 tokens/
   ...(unchanged)
   riders/
-    game-dev.css          # .playable — one transition, gated by data-mode
-    graphic-design.css    # .plate — one image treatment, gated by data-mode
+    game-dev.css          # .playable: one transition, gated by data-mode
+    graphic-design.css    # .plate: one image treatment, gated by data-mode
 ```
 
-Each rider file is intentionally tiny — if `game-dev.css` or
+Each rider file is intentionally tiny. If `game-dev.css` or
 `graphic-design.css` ever approaches the size of `ledger.css`, that's a
 signal the rider has grown into a second design system, not a scoped
 exception, and it's worth a real conversation before it grows further.

@@ -1,7 +1,7 @@
 /* ============================================================
    profile.css
    Homepage-specific additions. Nothing here breaks the system's
-   rules — no icons, no gradients, no cards, no new colors beyond
+   rules: no icons, no gradients, no cards, no new colors beyond
    the mode accent that already exists. Two techniques do all the
    work: type at a much bigger scale used as a structural/graphic
    element, and nesting a data-mode attribute per element to pull
@@ -34,12 +34,12 @@
 }
 
 /* ---- Disciplines grid ----
-   Three columns instead of stacked full-width rows — the one
+   Three columns instead of stacked full-width rows, the one
    place the site's three mode colors can sit next to each other.
    Each .discipline-cell should be wrapped with its own
    data-mode="game-dev" / "graphic-design" / "software-dev"
    attribute in the markup; --accent for that cell then comes
-   from modes.css's existing cascade layer automatically — no new
+   from modes.css's existing cascade layer automatically, with no new
    token, no JS color lookup. */
 .discipline-grid {
   display: grid;
@@ -102,7 +102,7 @@
 
 /* ---- Hero portrait (optional) ----
    Duotone via mix-blend-mode: color, so a photo or the Godot
-   self-portrait sprite stays strictly ground+accent — it never
+   self-portrait sprite stays strictly ground+accent. It never
    introduces a third color into the page. Omit the element
    entirely if there's no image; don't render a broken/empty box. */
 .hero-portrait {

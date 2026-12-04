@@ -1,13 +1,13 @@
 /* ============================================================
    states.css
    Tags, alerts, loading, and empty states. None of these get a
-   new visual language — they reuse the rule + mono-label
+   new visual language. They reuse the rule + mono-label
    vocabulary already established rather than introducing a
    spinner, a floating toast card, or a pill/chip shape.
    ============================================================ */
 
 /* ---- Tags ----
-   Bracket-style, not a chip/pill. No border, no background —
+   Bracket-style, not a chip/pill. No border, no background;
    the brackets themselves are the boundary. */
 .tag {
   font-family: var(--font-mono);
@@ -22,8 +22,8 @@
 .tag::after { content: " ]"; }
 
 /* ---- Inline alert / banner ----
-   A ledger row wearing a message instead of a project — same
-   thick-rule device, not a floating toast with a shadow. */
+   A ledger row wearing a message instead of a project, using the
+   same thick-rule device, not a floating toast with a shadow. */
 .alert {
   border-top: var(--rule-width) solid var(--text);
   border-bottom: var(--rule-width) solid var(--text);
@@ -49,7 +49,7 @@
 }
 
 /* ---- Loading state ----
-   Text, not a spinner icon — an icon would be the first piece of
+   Text, not a spinner icon, because an icon would be the first piece of
    non-typographic decoration in the whole system. A slow opacity
    pulse on the label itself is enough motion to read as "in
    progress" without it. */
@@ -76,7 +76,7 @@
 
 /* ---- Empty state ----
    Large display type making a direct statement, left-aligned
-   like everything else — not centered in a padded box with a
+   like everything else, not centered in a padded box with a
    muted illustration. The empty state is copy, not a graphic. */
 .empty-state {
   padding: var(--space-xl) 0;

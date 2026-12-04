@@ -5,7 +5,7 @@ import { fileURLToPath } from "url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const baseUrl = "https://quayedna-portfolio.vercel.app";
+const baseUrl = "https://dna-studios.space";
 const pages = [
   { url: "/", priority: "1.0", changefreq: "weekly" },
   { url: "/profile", priority: "0.9", changefreq: "monthly" },

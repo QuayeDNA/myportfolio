@@ -1,4 +1,4 @@
-# Works Showcase + Detail Pages — Design
+# Works Showcase + Detail Pages: Design
 
 **Date:** 2026-08-10
 **Status:** Approved
@@ -6,7 +6,7 @@
 
 ## 1. Goal
 
-When a work is clicked anywhere on the site, it opens a dedicated detail page for proper viewing — with a web preview (live iframe where possible), the project's images, metadata, and links. The `/works` page becomes a real showcase index instead of a list of dead `#` links.
+When a work is clicked anywhere on the site, it opens a dedicated detail page for proper viewing, with a web preview (live iframe where possible), the project's images, metadata, and links. The `/works` page becomes a real showcase index instead of a list of dead `#` links.
 
 ## 2. Constraints (from DESIGN.md)
 
@@ -20,7 +20,7 @@ When a work is clicked anywhere on the site, it opens a dedicated detail page fo
 
 | Route | Element | Notes |
 |---|---|---|
-| `/works` | `WorksPage` (rebuilt) | Showcase index — ledger rows only |
+| `/works` | `WorksPage` (rebuilt) | Showcase index, ledger rows only |
 | `/works/:slug` | `WorkDetailPage` (new) | Looks up via existing `getProjectBySlug` |
 | unknown `/works/:slug` | `NotFoundPage` | Existing page re-rendered |
 
@@ -39,21 +39,21 @@ Rendered inside `PageReveal`, with `data-mode` set to the project's mode so acce
 
 Layout, top to bottom:
 
-1. **Back link** — `.btn` `← Back to works`.
+1. **Back link**, `.btn` `← Back to works`.
 2. **Preview block** (framed by the thick rule):
    - `liveUrl` present → live `<iframe>` with a mono `Loading preview…` label, plus a mono `Preview / Images` toggle.
    - Toggle switched to Images, or no `liveUrl` → gallery of `ImageWithFallback` (each image stacked full-width, separated by the hairline rule).
    - No images → typographic placeholder: project title + `No preview available.` + live/source link if present.
-3. **Title** — display type, `font-light`, hover → `font-extrabold` (the approved weight-shift interaction).
-4. **Description** — body copy.
-5. **Tech tags** — existing bracket `[ React ]` tags.
-6. **Metadata row** — mono line: `year · status · mode label`.
-7. **Links** — `.btn` `Visit live site` (if liveUrl) + `.btn` `Source` (if githubUrl), both `target="_blank"` `rel="noopener noreferrer"`.
-8. **Bottom** — `.btn` `Back to works`.
+3. **Title**, display type, `font-light`, hover → `font-extrabold` (the approved weight-shift interaction).
+4. **Description**, body copy.
+5. **Tech tags**, existing bracket `[ React ]` tags.
+6. **Metadata row**, mono line: `year · status · mode label`.
+7. **Links**, `.btn` `Visit live site` (if liveUrl) + `.btn` `Source` (if githubUrl), both `target="_blank"` `rel="noopener noreferrer"`.
+8. **Bottom**, `.btn` `Back to works`.
 
 ## 6. Fallbacks
 
-### 6.1 Images — `ImageWithFallback`
+### 6.1 Images: `ImageWithFallback`
 
 New component: given `src` + `onError`, on load failure advance to the next image in the project's `images[]`; when the list is exhausted, render the typographic placeholder. Handles both broken local paths (e.g. `/assets/projects/nature-1.jpg` does not exist on disk) and remote failures (unsplash). Uses a native `<img>` with `alt={project.title}`.
 
@@ -86,6 +86,6 @@ No data edits. `getProjectBySlug(slug)` already exists in `src/data/index.ts` an
 
 ## 9. Testing / verification
 
-- `npm run build` (runs `tsc && vite build` — so it is also the typecheck) passes.
+- `npm run build` (runs `tsc && vite build`, so it is also the typecheck) passes.
 - `npm run lint` (`eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0`) passes.
 - Manual: click a project on `/works` → detail opens; visit `/works/personal-portfolio-website` (has liveUrl) → iframe preview; toggle to Images; visit a broken-image project (e.g. nature vector art) → gallery falls through to placeholder; visit `/works/does-not-exist` → NotFound.

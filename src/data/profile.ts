@@ -11,7 +11,7 @@ export const profile: Profile = {
   businessName: "DNA-Studios",
   portraitUrl: "",
   bio: block(
-    "I make things for the web, on paper, and inside engines — out of Accra, Ghana. Three years of full-stack work across React, Angular, and Node.js, with design and game prototyping on the side. I'd rather ship a little that works than a lot that doesn't."
+    "I make things for the web, on paper, and inside game engines, working out of Accra, Ghana. Three years of full-stack work across React, Angular, and Node.js, with design and game prototyping on the side. I'd rather ship a little that works than a lot that doesn't."
   ),
   modePortals: [
     {

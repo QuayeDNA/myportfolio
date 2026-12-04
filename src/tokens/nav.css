@@ -1,7 +1,7 @@
 /* ============================================================
    nav.css
    No pills, no active-tab underline animation, no icons. Current
-   page is shown by weight — same device as the ledger row hover —
+   page is shown by weight, the same device as the ledger row hover,
    and nothing else. Links are separated by a literal "/" in mono,
    which doubles as wayfinding (breadcrumb-like) without adding a
    visual component for it.
@@ -58,7 +58,7 @@
   color: var(--accent);
 }
 
-/* Current page — weight only, no pill/underline/background. */
+/* Current page: weight only, no pill/underline/background. */
 .nav-link[aria-current="page"] {
   font-weight: 700;
 }

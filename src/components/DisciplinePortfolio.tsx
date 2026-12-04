@@ -65,7 +65,7 @@ export function DisciplinePortfolio({ mode }: DisciplinePortfolioProps) {
             {education.map((item) => (
               <div key={item._id} className="border-t-[3px] border-text pt-4 pb-4">
                 <Heading level={3} className="font-display text-xl">
-                  {item.degree} &mdash; {item.institution}
+                  {item.degree} · {item.institution}
                 </Heading>
                 <Text size="sm" muted>
                   {item.field} &middot; {item.startDate} &ndash; {item.endDate || "Present"}

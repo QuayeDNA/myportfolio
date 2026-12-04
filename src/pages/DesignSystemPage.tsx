@@ -78,13 +78,13 @@ export function DesignSystemPage() {
           <div>
             <Text size="sm" mono muted>Body copy</Text>
             <p className="text-text text-base">
-              Archivo at 1rem, weight 400. No hover interaction — this is readable content, not a control.
+              Archivo at 1rem, weight 400. No hover interaction, because this is readable content, not a control.
             </p>
           </div>
           <div>
             <Text size="sm" mono muted>Mono label / Index</Text>
             <p className="font-mono text-[0.85rem] uppercase tracking-[0.1em] text-text">
-              IBM Plex Mono — 0.7&ndash;0.85rem, uppercase, wide tracking
+              IBM Plex Mono, 0.7&ndash;0.85rem, uppercase, wide tracking
             </p>
           </div>
         </div>
@@ -115,7 +115,7 @@ export function DesignSystemPage() {
         <Heading level={2}>Primitives</Heading>
         <div className="border-t-[3px] border-text pt-6 space-y-8">
           <div>
-            <Text size="sm" mono muted className="mb-3">Button &mdash; default (`.btn`) and primary (`.btn-primary`)</Text>
+            <Text size="sm" mono muted className="mb-3">Button: default (`.btn`) and primary (`.btn-primary`)</Text>
             <div className="flex gap-3 items-center">
               <Button variant="default">Default</Button>
               <Button variant="primary">Primary</Button>

@@ -4,7 +4,7 @@
 
 **Goal:** Replace all dummy data in `src/data/content.ts` with reconciled real data from `resume-data.ts` and `project-data.ts`, keeping all types and filter functions intact.
 
-**Architecture:** Single-file rewrite — all 6 data sections (profile, education, experience, projects, skills, blog) replaced inline within `content.ts`. No consumer changes needed since types and export names stay identical.
+**Architecture:** Single-file rewrite, all 6 data sections (profile, education, experience, projects, skills, blog) replaced inline within `content.ts`. No consumer changes needed since types and export names stay identical.
 
 **Tech Stack:** TypeScript, React 19, Vite
 
@@ -31,7 +31,7 @@ export const profile: Profile = {
   _id: "profile-1",
   name: "David Quaye",
   headline: "Full-Stack Developer & UI/UX Designer",
-  bio: block("Building web applications, brand identities, and interactive experiences from Accra, Ghana. Three years of full-stack development across React, Angular, and Node.js — with a side practice in UI/UX design and game prototyping."),
+  bio: block("Building web applications, brand identities, and interactive experiences from Accra, Ghana. Three years of full-stack development across React, Angular, and Node.js, with a side practice in UI/UX design and game prototyping."),
   modePortals: [
     { mode: "software-dev", portalTitle: "Software Dev", portalTagline: "I build software that ships. Full-stack applications, clean APIs, and interfaces people actually enjoy using." },
     { mode: "graphic-design", portalTitle: "Graphic Design", portalTagline: "I design identities that communicate. Brand systems, typography, and visual language for digital and print." },
@@ -226,7 +226,7 @@ Expected: No type errors
 
 ---
 
-### Task 4: Projects Section (Part 1 — Software + Academic)
+### Task 4: Projects Section (Part 1: Software + Academic)
 
 **Files:** Modify `src/data/content.ts:208-247`
 
@@ -245,7 +245,7 @@ export const projects: Project[] = [
     mode: "software-dev",
     technologies: ["React 19", "TypeScript", "Tailwind CSS v4", "Vite", "Motion"],
     links: [
-      { label: "Live Site", url: "https://quayedna-portfolio.vercel.app" },
+      { label: "Live Site", url: "https://dna-studios.space" },
       { label: "Source", url: "https://github.com/QuayeDNA/myportfolio" },
     ],
     featured: true,
@@ -254,7 +254,7 @@ export const projects: Project[] = [
   },
   {
     _id: "proj-elms",
-    title: "ELMS — Exams Logistic Management System",
+    title: "ELMS, Exams Logistic Management System",
     slug: { current: "elms-exams-logistic-management-system" },
     description: block("A comprehensive platform for managing examination logistics. Features real-time scheduling, automated notifications, incident reporting, resource allocation, and detailed analytics for educational institutions."),
     mode: "software-dev",
@@ -330,7 +330,7 @@ Expected: No type errors
 
 ---
 
-### Task 5: Projects Section (Part 2 — Design + Game + Academic)
+### Task 5: Projects Section (Part 2: Design + Game + Academic)
 
 **Files:** Modify `src/data/content.ts` (append after software projects in projects array)
 

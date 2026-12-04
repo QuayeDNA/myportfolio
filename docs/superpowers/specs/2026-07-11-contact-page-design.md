@@ -1,11 +1,11 @@
-# Contact Page — Design
+# Contact Page: Design
 
 ## Overview
 
 Rewrite the contact page to use real profile data, a ledger-style layout matching
 the Works page, a contact form with proper state management (idle/loading/
 success/error), and social links with inline SVG icons. The form submission
-handler will be a no-op placeholder — ready to wire to Resend later.
+handler will be a no-op placeholder, ready to wire to Resend later.
 
 ## Data Sources
 
@@ -42,7 +42,7 @@ Uses the same inline Tailwind: `font-display font-light leading-[0.9] tracking-[
 
 Subtitle below: `font-mono text-[0.85rem] text-text opacity-[var(--muted-opacity)]`
 
-### 2. Contact details — ledger
+### 2. Contact details: ledger
 
 A `section-label` ("Contact") followed by three ledger rows, each a clickable
 link. Uses the existing `ledger-row` / `ledger-index` / `ledger-title` /
@@ -58,7 +58,7 @@ link. Uses the existing `ledger-row` / `ledger-index` / `ledger-title` /
 - EMAIL / PHONE rows wrapped in `<a>` with correct href and hover color shift
 - LOCATION row is plain text (no link, no hover color shift)
 
-### 3. Social links — ledger
+### 3. Social links: ledger
 
 A `section-label` ("Social") followed by three ledger rows, each linking to
 the external platform. Uses the same ledger-row classes with inline lucide icons.
@@ -81,10 +81,10 @@ Uses existing `field` / `field-label` / `field-input` / `field-textarea` /
 A `section-label` ("Message") precedes the form.
 
 Fields:
-- **Name** (required) — text input, min 2 chars
-- **Email** (required) — email input, valid format check
-- **Subject** (optional) — text input
-- **Message** (required) — textarea, 5 rows, min 10 chars
+- **Name** (required), text input, min 2 chars
+- **Email** (required), email input, valid format check
+- **Subject** (optional), text input
+- **Message** (required), textarea, 5 rows, min 10 chars
 
 Layout: Name + Email in a 2-column grid on desktop (`grid-cols-2`), stacked on
 mobile. Subject and Message full width.
@@ -132,10 +132,10 @@ Add Instagram to the `profile.socialLinks` array in `src/data/content.ts`:
 
 ## What stays the same
 
-- `App.tsx` route (`/contact`) — no change needed
-- `PageReveal` — no changes
-- `tokens/forms.css`, `tokens/buttons.css`, `tokens/ledger.css` — no changes
-- `MainLayout` — no changes
+- `App.tsx` route (`/contact`), no change needed
+- `PageReveal`, no changes
+- `tokens/forms.css`, `tokens/buttons.css`, `tokens/ledger.css`, no changes
+- `MainLayout`, no changes
 
 ## What gets removed
 

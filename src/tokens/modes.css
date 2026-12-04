@@ -1,10 +1,10 @@
 /* ============================================================
    modes.css
    One flat accent per mode. Brightened slightly from earlier
-   drafts of these same hues — at small mono text sizes (index
+   drafts of these same hues. At small mono text sizes (index
    numbers, nav current-state, tag brackets) the darker versions
    were close to failing AA contrast against the dark ground.
-   Still one flat hex each, no color-mix, no shade variants —
+   Still one flat hex each, no color-mix, no shade variants,
    just a better-chosen single value.
 
    Run these through a contrast checker against both --ground

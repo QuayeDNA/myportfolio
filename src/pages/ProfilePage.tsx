@@ -62,12 +62,12 @@ export const ProfilePage = () => {
         </div>
       </section>
 
-      {/* 3. Featured single — Featured project flagship (MomoBridge) */}
+      {/* 3. Featured single: featured project flagship (MomoBridge) */}
       <section className="mt-[var(--space-xl)] section-mark" data-mark="02">
         <p className="section-label">Featured project</p>
         {featured ? (
           <div className="flex flex-col md:flex-row gap-[var(--space-lg)] items-start border-t-[var(--rule-width)] border-text pt-[var(--space-md)]">
-            {/* Same WorkPreviewFrame as WorkDetailPage —live url preview, responsive, no cards */}
+            {/* Same WorkPreviewFrame as WorkDetailPage: live url preview, responsive, no cards */}
             <div className="w-full md:w-[55%] shrink-0">
               <WorkPreviewFrame
                 title={featured.title}
@@ -77,7 +77,7 @@ export const ProfilePage = () => {
             </div>
             {/* title/tagline right */}
             <div className="flex-1 min-w-0">
-              <div className="ledger-meta">{modeLabel[featured.mode] ?? featured.mode} — {featured.year}</div>
+              <div className="ledger-meta">{modeLabel[featured.mode] ?? featured.mode} · {featured.year}</div>
               <h3 className="ledger-title mt-[var(--space-xs)]">{featured.title}</h3>
               {featured.tagline && (
                 <p className="font-display text-[1rem] leading-[1.6] opacity-[var(--muted-opacity)] mt-[var(--space-xs)] max-w-[60ch]">

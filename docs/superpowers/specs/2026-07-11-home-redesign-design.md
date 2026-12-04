@@ -1,4 +1,4 @@
-# Home Redesign — NavBar, Home, Works, About Pages
+# Home Redesign: NavBar, Home, Works, About Pages
 
 ## Goal
 Replace the bento-grid home page with a ledger-based Home, add a dedicated Works page showing all projects, create an About page, and redesign the NavBar to a PREVIEW.html-style inline top nav. Keep existing discipline pages as-is.
@@ -6,17 +6,17 @@ Replace the bento-grid home page with a ledger-based Home, add a dedicated Works
 ## Scope
 
 ### Files to modify
-- `src/components/NavBar/NavBar.tsx` — complete rewrite: inline top nav, Skills dropdown
-- `src/components/NavBar/NavBar.css` — remove floating-rail styles, add dropdown styles
-- `src/layouts/MainLayout.tsx` — NavBar moves from bottom to top inside `.page` wrapper
-- `src/App.tsx` — add routes for `/works`, `/about`
-- `src/pages/ProfilePage.tsx` — replace BentoGrid with hero + featured works
-- `src/index.css` — update body to include `.page` wrapper properly
-- `src/tokens/base.css` — add `.page` and `.section-label` primitives
+- `src/components/NavBar/NavBar.tsx`, complete rewrite: inline top nav, Skills dropdown
+- `src/components/NavBar/NavBar.css`, remove floating-rail styles, add dropdown styles
+- `src/layouts/MainLayout.tsx`, NavBar moves from bottom to top inside `.page` wrapper
+- `src/App.tsx`, add routes for `/works`, `/about`
+- `src/pages/ProfilePage.tsx`, replace BentoGrid with hero + featured works
+- `src/index.css`, update body to include `.page` wrapper properly
+- `src/tokens/base.css`, add `.page` and `.section-label` primitives
 
 ### Files to create
-- `src/pages/WorksPage.tsx` — all-projects ledger
-- `src/pages/AboutPage.tsx` — bio page
+- `src/pages/WorksPage.tsx`, all-projects ledger
+- `src/pages/AboutPage.tsx`, bio page
 
 ### Files to delete
 - `src/components/landing/BentoGrid.tsx`
@@ -31,14 +31,14 @@ Replace the bento-grid home page with a ledger-based Home, add a dedicated Works
 Replace the floating bottom rail with a top-of-page inline nav matching PREVIEW.html:
 
 ```
-[DNA-Studios —]    Work  /  About  /  Skills ▼  /  Contact  [🌙]
+[DNA-Studios]    Work  /  About  /  Skills ▼  /  Contact  [🌙]
 ```
 
 - Uses existing `.nav`, `.nav-mark`, `.nav-links`, `.nav-link` CSS primitives from `tokens/nav.css`
-- Left: `.nav-mark` → "DNA-Studios —" links to `/`
+- Left: `.nav-mark` → "DNA-Studios" links to `/`
 - Right: `.nav-links` → Work (`/works`), About (`/about`), Skills (dropdown), Contact (`/contact`)
 - `aria-current="page"` marks the active link per existing convention
-- Theme toggle (sun/moon) lives at the far right of the nav links as before, but as a small mono text or iconless toggle that matches the design system — no SVG icons, use a mono label like "dark / light"
+- Theme toggle (sun/moon) lives at the far right of the nav links as before, but as a small mono text or iconless toggle that matches the design system, no SVG icons, use a mono label like "dark / light"
 
 ### Skills Dropdown
 - Click-triggered (works on touch + hover on desktop)
@@ -153,7 +153,7 @@ Need a function like `getAllProjects()` that calls `getProjects(mode)` for each 
 
 The current SVG sun/moon icons violate the design system's no-icons rule. Replace with:
 - A small `.btn` toggle showing mono text: `dark` / `light` (displays the current mode, toggles on click)
-- No icons, no SVGs — just a text label that changes
+- No icons, no SVGs, just a text label that changes
 - Keeps the existing `useTheme()` hook and `setTheme` logic
 
 ## Out of Scope
@@ -165,10 +165,10 @@ The current SVG sun/moon icons violate the design system's no-icons rule. Replac
 
 ## Edge Cases
 
-- **Skills dropdown on mobile/touch:** Click-toggle, same as desktop — no hover-only dependency
+- **Skills dropdown on mobile/touch:** Click-toggle, same as desktop, no hover-only dependency
 - **404 page:** Already handles unknown routes, no change needed
 - **Theme toggle without icons:** Small mono text link is the minimum viable; no visual regression
 - **`aria-current` on `/works`:** The "Work" nav link should have `aria-current="page"` when on `/works`
-- **Nav mark `aria-current`:** The nav-mark (DNA-Studios) should NOT have `aria-current` — it's a brand mark, not a page link in the nav sense. Only the Work/About/Contact links use `aria-current`.
+- **Nav mark `aria-current`:** The nav-mark (DNA-Studios) should NOT have `aria-current`, it's a brand mark, not a page link in the nav sense. Only the Work/About/Contact links use `aria-current`.
 - **Works page with no projects:** Use the `.empty-state` primitive from `tokens/states.css`
 - **Scroll behavior:** Current SmoothScroll wrapper stays; no changes to scroll mechanics

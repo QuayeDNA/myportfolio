@@ -1,4 +1,4 @@
-/* tokens/riders/game-dev.css — Section 7.2
+/* tokens/riders/game-dev.css, Section 7.2
    One motion primitive, scoped to [data-mode="game-dev"], applied only
    to elements explicitly marked .playable. Nowhere else in the system
    gets a transform transition. */

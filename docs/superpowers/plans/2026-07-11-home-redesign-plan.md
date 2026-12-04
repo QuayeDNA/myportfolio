@@ -10,7 +10,7 @@
 
 ## Global Constraints
 
-- All CSS classes must use DESIGN.md tokens (`--font-display`, `--font-mono`, `--ground`, `--text`, `--accent`, `--rule-width`, `--space-*`, `--muted-opacity`) — no `--color-*` or `--font-sans`
+- All CSS classes must use DESIGN.md tokens (`--font-display`, `--font-mono`, `--ground`, `--text`, `--accent`, `--rule-width`, `--space-*`, `--muted-opacity`), no `--color-*` or `--font-sans`
 - No SVG icons anywhere (theme toggle uses mono text, not sun/moon SVGs)
 - No `lucide-react` imports
 - `aria-current="page"` on active nav links only (not on the nav-mark brand link)
@@ -90,7 +90,7 @@ git commit -m "feat(data): add getAllProjects and getFeaturedProjects helpers"
 
 ---
 
-### Task 3: Refactor MainLayout — NavBar at top inside .page wrapper
+### Task 3: Refactor MainLayout: NavBar at top inside .page wrapper
 
 **Files:**
 - Modify: `src/layouts/MainLayout.tsx`
@@ -132,7 +132,7 @@ git commit -m "refactor(layout): move NavBar to top inside .page wrapper"
 
 ---
 
-### Task 4: Rewrite NavBar — inline top nav with Skills dropdown
+### Task 4: Rewrite NavBar: inline top nav with Skills dropdown
 
 **Files:**
 - Modify: `src/components/NavBar/NavBar.tsx` (full rewrite)
@@ -144,7 +144,7 @@ Replace the entire file with:
 
 ```css
 /* ============================================================
-   NavBar — inline top nav matching PREVIEW.html
+   NavBar, inline top nav matching PREVIEW.html
    .nav / .nav-mark / .nav-links / .nav-link live in tokens/nav.css
    This file only adds the Skills dropdown styles.
    ============================================================ */
@@ -261,7 +261,7 @@ export function NavBar() {
   return (
     <nav className="nav">
       <NavLink to="/" className="nav-mark">
-        DNA-Studios —
+        DNA-Studios
       </NavLink>
 
       <div className="flex items-center gap-4">
@@ -333,7 +333,7 @@ git commit -m "feat(nav): rewrite as inline top nav with Skills dropdown"
 
 ---
 
-### Task 5: Rewrite Home page — hero + featured works
+### Task 5: Rewrite Home page: hero + featured works
 
 **Files:**
 - Modify: `src/pages/ProfilePage.tsx` (full rewrite)
@@ -387,7 +387,7 @@ export const ProfilePage = () => {
                     <div className="ledger-meta">
                       {label}
                       {project.technologies.length > 0 && (
-                        <> — {project.technologies.slice(0, 3).join(" — ")}</>
+                        <>, {project.technologies.slice(0, 3).join(", ")}</>
                       )}
                     </div>
                   </div>
@@ -416,7 +416,7 @@ git commit -m "feat(home): replace BentoGrid with hero + featured works ledger"
 
 ---
 
-### Task 6: Create WorksPage — all projects
+### Task 6: Create WorksPage: all projects
 
 **Files:**
 - Create: `src/pages/WorksPage.tsx`
@@ -457,7 +457,7 @@ export function WorksPage() {
                     <div className="ledger-meta">
                       {label}
                       {project.technologies.length > 0 && (
-                        <> — {project.technologies.slice(0, 3).join(" — ")}</>
+                        <>, {project.technologies.slice(0, 3).join(", ")}</>
                       )}
                     </div>
                   </div>
@@ -579,7 +579,7 @@ git commit -m "feat(routes): add /works and /about routes"
 **Files:**
 - Delete: `src/components/landing/BentoGrid.tsx`
 - Delete: `src/components/landing/BentoGrid.css`
-- Modify: `src/index.css` — remove `@source "../components/landing"` if it exists (it was `@source "../ComingSoonHero"` previously, check current file)
+- Modify: `src/index.css`, remove `@source "../components/landing"` if it exists (it was `@source "../ComingSoonHero"` previously, check current file)
 
 - [ ] **Step 1: Delete BentoGrid files**
 

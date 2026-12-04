@@ -7,7 +7,7 @@ export const graphicDesignProjects: Project[] = [
     slug: { current: "mobile-coffee-shop-ui-design" },
     tagline: "Warm, inviting, built for coffee people",
     description:
-      "A UI/UX design for a coffee shop discovery app. Location-based discovery, menu browsing, ordering, loyalty rewards, and social features — warm, inviting, and built for coffee people.",
+      "A UI/UX design for a coffee shop discovery app. Location-based discovery, menu browsing, ordering, loyalty rewards, and social features, all warm, inviting, and built for coffee people.",
     shortDescription: "A warm UI for finding the next great coffee shop",
     mode: "graphic-design",
     category: "design",
@@ -33,7 +33,7 @@ export const graphicDesignProjects: Project[] = [
     links: [{ label: "View on Figma", url: "https://figma.com", kind: "design-file" }],
 
     problem:
-      "Coffee-shop discovery apps default to generic food-delivery chrome — grids of thumbnails, no atmosphere, nothing that feels like the thing it's selling.",
+      "Coffee-shop discovery apps default to generic food-delivery chrome: grids of thumbnails, no atmosphere, nothing that feels like the thing it's selling.",
     solution:
       "A warmer visual language built around close-up product photography, a terracotta accent, and typography with room to breathe, so the interface itself feels like a place you'd want to sit down in.",
     highlights: [
@@ -51,7 +51,7 @@ export const graphicDesignProjects: Project[] = [
     slug: { current: "nature-inspired-vector-art-collection" },
     tagline: "Clean lines from the natural world",
     description:
-      "A collection of vector art inspired by natural landscapes and wildlife — clean lines, vibrant colors, and scalable designs for web, print, and branding. Each piece tells a story of environmental beauty and conservation.",
+      "A collection of vector art inspired by natural landscapes and wildlife, with clean lines, vibrant colors, and scalable designs for web, print, and branding. Each piece tells a story of environmental beauty and conservation.",
     shortDescription: "Creative vector art collection inspired by nature",
     mode: "graphic-design",
     category: "design",
@@ -81,7 +81,7 @@ export const graphicDesignProjects: Project[] = [
     slug: { current: "food-restaurant-flyer-design" },
     tagline: "Appetite by typography",
     description:
-      "A vibrant and enticing flyer design for a food restaurant — menu highlights, special offers, and an inviting atmosphere, carried by mouth-watering imagery, bold typography, and the restaurant's color palette.",
+      "A vibrant and enticing flyer design for a food restaurant, with menu highlights, special offers, and an inviting atmosphere, carried by mouth-watering imagery, bold typography, and the restaurant's color palette.",
     shortDescription: "Vibrant flyer design for food restaurant promotion",
     mode: "graphic-design",
     category: "design",
@@ -108,7 +108,7 @@ export const graphicDesignProjects: Project[] = [
     slug: { current: "music-festival-poster-design" },
     tagline: "Bold type, big sound",
     description:
-      "An eye-catching poster for a major music festival — bold typography, vibrant color, and dynamic layouts that capture live-music energy while keeping readability and brand consistency across print and digital sizes.",
+      "An eye-catching poster for a major music festival, with bold typography, vibrant color, and dynamic layouts that capture live-music energy while keeping readability and brand consistency across print and digital sizes.",
     shortDescription: "Bold and vibrant music festival promotional poster",
     mode: "graphic-design",
     category: "design",
@@ -159,7 +159,7 @@ export const graphicDesignProjects: Project[] = [
     slug: { current: "restaurant-brand-identity" },
     tagline: "A cohesive identity, course by course",
     description:
-      "Complete brand identity for a modern restaurant chain — logo, brand guidelines, menu design, packaging, and marketing materials, all built as one cohesive visual system that reflects the restaurant's values and audience.",
+      "Complete brand identity for a modern restaurant chain: logo, brand guidelines, menu design, packaging, and marketing materials, all built as one cohesive visual system that reflects the restaurant's values and audience.",
     shortDescription: "Complete brand identity for a restaurant chain",
     mode: "graphic-design",
     category: "design",
@@ -185,7 +185,7 @@ export const graphicDesignProjects: Project[] = [
     slug: { current: "social-media-campaign" },
     tagline: "One voice, every platform",
     description:
-      "Design assets for a comprehensive social media campaign — Instagram posts, Stories, Facebook covers, and promotional materials — held together by one consistent visual language across every platform.",
+      "Design assets for a comprehensive social media campaign, including Instagram posts, Stories, Facebook covers, and promotional materials, held together by one consistent visual language across every platform.",
     shortDescription: "Social media campaign design assets",
     mode: "graphic-design",
     category: "design",
@@ -211,7 +211,7 @@ export const graphicDesignProjects: Project[] = [
     slug: { current: "analytics-dashboard-ui-design" },
     tagline: "Data, made legible",
     description:
-      "A modern dashboard interface for a business analytics platform — clean layouts, intuitive data visualization, responsive design, and user-friendly navigation that makes complex data understandable through clear visual hierarchy.",
+      "A modern dashboard interface for a business analytics platform, with clean layouts, intuitive data visualization, responsive design, and user-friendly navigation that makes complex data understandable through clear visual hierarchy.",
     shortDescription: "Clean and modern analytics dashboard interface",
     mode: "graphic-design",
     category: "design",
@@ -237,7 +237,7 @@ export const graphicDesignProjects: Project[] = [
     slug: { current: "mobile-app-icon-design-collection" },
     tagline: "Recognizable at a glance",
     description:
-      "A collection of mobile app icons for productivity, entertainment, lifestyle, and business categories — each following platform guidelines while keeping its own unique visual identity and brand recognition.",
+      "A collection of mobile app icons for productivity, entertainment, lifestyle, and business categories, each following platform guidelines while keeping its own unique visual identity and brand recognition.",
     shortDescription: "Professional mobile app icon design collection",
     mode: "graphic-design",
     category: "design",

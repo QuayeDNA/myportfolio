@@ -38,7 +38,7 @@ export function HeroSnake({ name, headline, portraitUrl, reelUrl }: HeroSnakePro
       // butt right up against the letters.
       const padding = 16;
       // Rounded to whole pixels, and only committed if it actually
-      // changed meaningfully — ResizeObserver can fire with sub-pixel
+      // changed meaningfully. ResizeObserver can fire with sub-pixel
       // jitter between calls even when nothing visually moved, and
       // every new excludeRect object retriggers SnakeGrid's wall
       // rebuild (i.e. a full game reset). Rounding + this comparison
@@ -85,12 +85,12 @@ export function HeroSnake({ name, headline, portraitUrl, reelUrl }: HeroSnakePro
         <h1 className="hero-snake-name">{name}</h1>
         <p className="hero-snake-headline">{headline}</p>
 
-        {/* Optional reel or portrait — if reelUrl exists show placeholder,
+        {/* Optional reel or portrait: if reelUrl exists show placeholder,
             else portrait. Both stay duotone via mix-blend-mode, no new tokens. */}
         {reelUrl ? (
           <div className="hero-portrait mt-[var(--space-md)]" aria-label="Showreel placeholder">
             <div className="hero-portrait-img flex items-center justify-center font-mono text-[0.7rem] opacity-[var(--muted-opacity)] border border-text">
-              Showreel — {reelUrl}
+              Showreel: {reelUrl}
             </div>
           </div>
         ) : portraitUrl ? (

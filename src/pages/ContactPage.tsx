@@ -49,23 +49,23 @@ export function ContactPage() {
 
   return (
     <PageReveal title="CONTACT">
-      {/* 1 — Intro line */}
+      {/* 1: Intro line */}
       <section>
         <p className="section-label">Contact</p>
         <p className="font-display text-[clamp(1.4rem,4vw,2.4rem)] font-light leading-[1.1] tracking-[-0.02em] max-w-[28ch] text-text">
-          Have something to build? Let&apos;s talk — I reply within 24 hours.
+          Have something to build? Let&apos;s talk. I reply within 24 hours.
         </p>
         <div className="mt-[var(--space-md)] h-px bg-[var(--text)] opacity-10" aria-hidden="true" />
       </section>
 
-      {/* 2 — Contact form */}
+      {/* 2: Contact form */}
       <section className="mt-[var(--space-xl)]">
         <p className="section-label">Message</p>
 
         {success ? (
           <div className="alert" role="status">
             <span className="alert-label">Sent</span>
-            <span className="alert-message">Thanks — your message is on its way. I&apos;ll reply within 24 hours.</span>
+            <span className="alert-message">Thanks, your message is on its way. I&apos;ll reply within 24 hours.</span>
           </div>
         ) : null}
         {success ? (
@@ -81,7 +81,7 @@ export function ContactPage() {
               </div>
             )}
 
-            {/* honeypot — hidden from users */}
+            {/* honeypot, hidden from users */}
             <input
               type="text"
               tabIndex={-1}
@@ -153,7 +153,7 @@ export function ContactPage() {
         )}
       </section>
 
-      {/* 3 — Direct info */}
+      {/* 3: Direct info */}
       <section className="mt-[var(--space-xl)]">
         <p className="section-label">Direct info</p>
         <div className="border-t border-[var(--text)]">
@@ -176,7 +176,7 @@ export function ContactPage() {
         </div>
       </section>
 
-      {/* 4 — Social links */}
+      {/* 4: Social links */}
       <section className="mt-[var(--space-xl)]">
         <p className="section-label">Social links</p>
         <div className="border-t border-[var(--text)]">

@@ -17,7 +17,7 @@ export function WorkHubPage() {
       <section>
         <p className="section-label">Three practices, one ledger</p>
         <p className="font-display text-[1rem] leading-[1.7] max-w-[65ch] opacity-[var(--muted-opacity)]">
-          Software that ships, games that play, design that holds — each with its own brief, tools, and case studies.
+          Software that ships, games that play, and design that holds, each with its own brief, tools, and case studies.
         </p>
       </section>
       <section className="mt-[var(--space-xl)]">
@@ -30,7 +30,7 @@ export function WorkHubPage() {
                 <div>
                   <h3 className="ledger-title">{d.title}</h3>
                   <div className="ledger-meta">
-                    {d.tagline} — {count} projects
+                    {d.tagline} · {count} projects
                   </div>
                 </div>
               </article>

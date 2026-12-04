@@ -1,4 +1,4 @@
-# Portfolio Sitemap & Section Refactor — Design Spec
+# Portfolio Sitemap & Section Refactor: Design Spec
 
 **Date:** 2026-09-09
 **Author:** OpenCode (Muse Spark)
@@ -6,20 +6,20 @@
 **Inputs:** 5 section-flow images + 1 sitemap image + `src/data` (local) + `src/tokens` + restored `DESIGN.md` (reference, not strict)
 **Decisions locked via grilling:**
 - Q1: Keep 3 separate domain routes under `/work/*` (not single filtered `/work`)
-- Q2: No Sanity — all data is `src/data` local (`types/index.ts:132`)
+- Q2: No Sanity, all data is `src/data` local (`types/index.ts:132`)
 - Q3: Home bio becomes teaser (full bio moves to About)
 - Q4: Contact → Vercel Serverless Function + Resend
-- Q5: Do NOT use image pastel colors — use established `src/tokens` system (ground/text/accent per `modes.css`)
+- Q5: Do NOT use image pastel colors, use established `src/tokens` system (ground/text/accent per `modes.css`)
 
 ---
 
 ## 1. Goal
 
-Refactor portfolio IA and each page section-by-section to match the flows in the provided images, while staying inside the existing token system (`tokens/*.css`) and local data model. The work is a **refactor, not redesign** — type, space, rule (`--rule-width`), and two interactions (color shift + weight shift) remain; sections are restructured.
+Refactor portfolio IA and each page section-by-section to match the flows in the provided images, while staying inside the existing token system (`tokens/*.css`) and local data model. The work is a **refactor, not redesign**, type, space, rule (`--rule-width`), and two interactions (color shift + weight shift) remain; sections are restructured.
 
 ---
 
-## 2. Sitemap — Before vs After
+## 2. Sitemap: Before vs After
 
 ### Before (`src/App.tsx:27-34`)
 ```
@@ -60,8 +60,8 @@ Refactor portfolio IA and each page section-by-section to match the flows in the
 
 ## 3. Page Section Specs (image-mapped)
 
-### 3.1 Home `/` — Image 3 (lavender)
-**Current:** `src/pages/ProfilePage.tsx:35-112` — HeroSnake + full Bio + Disciplines grid + Featured work ledger (multiple) + minimal footer.
+### 3.1 Home `/`: Image 3 (lavender)
+**Current:** `src/pages/ProfilePage.tsx:35-112`, HeroSnake + full Bio + Disciplines grid + Featured work ledger (multiple) + minimal footer.
 
 **Refactored (5 sections, in order):**
 
@@ -69,37 +69,37 @@ Refactor portfolio IA and each page section-by-section to match the flows in the
 |---|---------|------|-------------------|
 | 1 | **Hero: Name, tagline, reel** | Keep `HeroSnake` (`components/HeroGrid/HeroSnake`). Add `reel` prop (optional video embed, fallback to portraitUrl). Tagline = `profile.headline` (`Full-Stack Developer / Game Developer & Graphic Designer`). Full viewport height, L-shaped wall pattern stays. | `profile.css`, `snake.css`, `base.css` vars. `data-mode` not set (base skin). |
 | 2 | **Practice teasers: Software, game dev, design cards** | Refactor `discipline-grid` (`ProfilePage.tsx:59`). Each card: index 01-03, title, tagline, project count (`getProjects(mode).length`), arrow. Link to `/work/{mode}`. Use `ledger-row`-like weight shift on title, not card background. | `ledger.css` patterns, `modes.css` accent on hover per `data-mode` on cell. |
-| 3 | **Featured project: One flagship case study** | Change from `getFeaturedProjects()` list to `getFeaturedProject()` — single most recent `featured:true` (order 1). Layout: large `.plate` (graphic-design rider) or ledger-hero: previewImage left, title + tagline + 3 tags right, `View case study → /work/{slug}` as `.btn-primary`. | `ledger.css` + `riders/graphic-design.css` `.plate` if needed. |
+| 3 | **Featured project: One flagship case study** | Change from `getFeaturedProjects()` list to `getFeaturedProject()`, single most recent `featured:true` (order 1). Layout: large `.plate` (graphic-design rider) or ledger-hero: previewImage left, title + tagline + 3 tags right, `View case study → /work/{slug}` as `.btn-primary`. | `ledger.css` + `riders/graphic-design.css` `.plate` if needed. |
 | 4 | **About teaser: Short bio + photo** | **NEW.** Extract from current Bio section. 2-col: left 2-sentence excerpt from `profile.bio` (first block truncated), photo (`profile.portraitUrl`), right `More about me → /about` link. Removes duplication with About page. | `base.css` spacing, `profile.css`. |
 | 5 | **Footer CTA: Contact + socials** | Expand `footer` (`ProfilePage.tsx:107`) to include `socialLinks`, email, location, and `Let's talk → /contact` as `.btn`. Keep rule divider. | `themes.css` ground/text, `buttons.css`. |
 
 **Data:** No schema change. Add `profile.reelUrl?: string` optional to `types/index.ts:21` if reel needed.
 
-### 3.2 Work Hub `/work` — Sitemap parent
+### 3.2 Work Hub `/work`: Sitemap parent
 **NEW page.** Not in images as standalone but implied by sitemap as "3 practice areas".
 
-- **Intro copy:** "Framing the three practices" — 1-2 sentences (from `services.ts` or `profile.modePortals.*.portalTagline` combined).
-- **Domain cards:** 3 cards (Software dev — Web, mobile, tools / Game dev — Godot projects / Design — Graphic + UI work) linking to `/work/{mode}`. Each shows count badge via `getProjects(mode).length`.
+- **Intro copy:** "Framing the three practices", 1-2 sentences (from `services.ts` or `profile.modePortals.*.portalTagline` combined).
+- **Domain cards:** 3 cards (Software dev, Web, mobile, tools / Game dev, Godot projects / Design, Graphic + UI work) linking to `/work/{mode}`. Each shows count badge via `getProjects(mode).length`.
 - **Case study CTA:** Optional "Browse all → /work/software-dev" fallback.
 
 **Component:** `src/pages/WorkHubPage.tsx` (new).
 
-### 3.3 Work Domain Pages `/work/software-dev`, `/work/game-dev`, `/work/graphic-design` — Image 5 (mint)
+### 3.3 Work Domain Pages `/work/software-dev`, `/work/game-dev`, `/work/graphic-design`: Image 5 (mint)
 **Current:** `WorksPage.tsx` already has filter state (`useState mode`), plus 3 separate pages `GameDevPage.tsx`, `GraphicDesignPage.tsx`, `SoftwareDevPage.tsx` (duplicated). Consolidate.
 
 **Refactored (4 sections, in order):**
 
 | # | Section | Spec |
 |---|---------|------|
-| 1 | **Intro copy: Framing the three practices** | 1-line header per mode: e.g., Software — "Web, mobile, tools — shipped with React, Node, and Postgres." Pull from `services.ts` or `projectCategories`. |
-| 2 | **Domain filter: Software / game dev / design tabs** | Reuse `.filter-row` + `.filter-tag` (`tokens/filter.css`). Tabs are links to sibling routes (`/work/software-dev` etc.), not state toggles. Active tab via `aria-current="page"` + weight 700 (nav.css pattern). No query params — keeps 3-route decision. |
-| 3 | **Project grid: Filtered by domain** | `getProjects(mode)` sorted by `order`. Render as `ledger-row` list (keep existing pattern) — index, title, meta (role + year + top 3 technologies as `[ tags ]` from `states.css`). Empty state: `.empty-state-title` "Nothing here yet." |
-| 4 | **Case study CTA: Click into project detail** | Each row is `<Link to={`/work/${slug}`}>`. No extra button needed — ledger row hover (weight shift) is the CTA. |
+| 1 | **Intro copy: Framing the three practices** | 1-line header per mode: e.g., Software, "Web, mobile, tools, shipped with React, Node, and Postgres." Pull from `services.ts` or `projectCategories`. |
+| 2 | **Domain filter: Software / game dev / design tabs** | Reuse `.filter-row` + `.filter-tag` (`tokens/filter.css`). Tabs are links to sibling routes (`/work/software-dev` etc.), not state toggles. Active tab via `aria-current="page"` + weight 700 (nav.css pattern). No query params, keeps 3-route decision. |
+| 3 | **Project grid: Filtered by domain** | `getProjects(mode)` sorted by `order`. Render as `ledger-row` list (keep existing pattern), index, title, meta (role + year + top 3 technologies as `[ tags ]` from `states.css`). Empty state: `.empty-state-title` "Nothing here yet." |
+| 4 | **Case study CTA: Click into project detail** | Each row is `<Link to={`/work/${slug}`}>`. No extra button needed, ledger row hover (weight shift) is the CTA. |
 
 **Implementation:** Single `DomainWorkPage.tsx` component parameterized by `mode: Mode` (`types/index.ts:1`), routed 3x. Set `<main data-mode={mode}>` to activate riders. Delete old `GameDevPage`, `GraphicDesignPage`, `SoftwareDevPage` or make them re-export wrappers for redirect.
 
-### 3.4 Project Detail `/work/:slug` — Image 4 (peach)
-**Current:** `WorkDetailPage.tsx` — Header (title, meta, images), body (problem/solution/highlights/metrics/caseStudy), related projects.
+### 3.4 Project Detail `/work/:slug`: Image 4 (peach)
+**Current:** `WorkDetailPage.tsx`, Header (title, meta, images), body (problem/solution/highlights/metrics/caseStudy), related projects.
 
 **Refactored (5 sections, in order):**
 
@@ -113,10 +113,10 @@ Refactor portfolio IA and each page section-by-section to match the flows in the
 
 **Add sticky ToC:** Anchor links to Context/Process/Outcome (optional, mono + rule).
 
-**No schema change required** — all fields already exist in `types/index.ts:132-196`. Ensure optional fields degrade gracefully (hide section if empty).
+**No schema change required**: all fields already exist in `types/index.ts:132-196`. Ensure optional fields degrade gracefully (hide section if empty).
 
-### 3.5 About `/about` — Image 2 (pink)
-**Current:** `AboutPage.tsx` — 7 sections with artefacts (02-07): blurb, education, experience, skills etc. Not aligned to flow.
+### 3.5 About `/about`: Image 2 (pink)
+**Current:** `AboutPage.tsx`, 7 sections with artefacts (02-07): blurb, education, experience, skills etc. Not aligned to flow.
 
 **Refactored (5 sections, in order):**
 
@@ -128,10 +128,10 @@ Refactor portfolio IA and each page section-by-section to match the flows in the
 | 4 | **Timeline: Roles, milestones, since 2014** | Merge `experience` + `education` sorted by `startDate` ascending, vertical line with year markers. Use `experience.ts` + `education.ts`. Since 2014 is earliest `education.startDate` or `experience`. Keep `experience.highlights` as meta. | `experience.ts`, `education.ts` |
 | 5 | **CTA: See the work** | `.btn-primary` → `/work`. Mono sublabel "Selected projects across three practices". | `buttons.css` |
 
-Remove duplicate Bio Connect section — that moves to Contact.
+Remove duplicate Bio Connect section, that moves to Contact.
 
-### 3.6 Contact `/contact` — Image 1 (beige)
-**Current:** `ContactPage.tsx` — basic form (likely).
+### 3.6 Contact `/contact`: Image 1 (beige)
+**Current:** `ContactPage.tsx`, basic form (likely).
 
 **Refactored (4 sections, in order):**
 
@@ -142,7 +142,7 @@ Remove duplicate Bio Connect section — that moves to Contact.
 | 3 | **Direct info: Email + phone** | `contactInfo.email` + `contactInfo.phone` from `profile.ts:42`, each as `mailto:` / `tel:` with mono label. |
 | 4 | **Social links: GitHub, portfolio, etc.** | `profile.socialLinks` as mono uppercase links with `hover:text-[var(--accent)]`. No icons (per DESIGN.md anti-pattern). |
 
-**Backend:** `api/contact.ts` (Vercel Serverless) — validates with Zod, calls Resend API (key via `RESEND_API_KEY` env), rate limit via simple in-memory or Vercel KV if needed. Fallback: if env missing, log and show alert.
+**Backend:** `api/contact.ts` (Vercel Serverless), validates with Zod, calls Resend API (key via `RESEND_API_KEY` env), rate limit via simple in-memory or Vercel KV if needed. Fallback: if env missing, log and show alert.
 
 ---
 
@@ -176,7 +176,7 @@ Work children stored as `children?: NavItem[]` or separate export.
 
 ---
 
-## 5. Data Model — No Migration Needed
+## 5. Data Model: No Migration Needed
 
 All required fields already exist (`types/index.ts:132-196`):
 - `role, client, year, duration, status, technologies, platform, previewImage, images, problem, solution, highlights, metrics, caseStudy, clientSites`
@@ -196,27 +196,27 @@ If any `problem/solution/metrics` missing on older projects, detail page hides t
 - Color: `--ground`, `--text`, `--accent` per `themes.css` + `modes.css` (no new hex, no `color-mix`).
 - Typography: `--font-display` (Archivo variable 100-900) + `--font-mono` (IBM Plex Mono). Do not add third family.
 - Spacing: `--space-xs` through `--space-xl` (base.css:21).
-- Rule: `--rule-width` (1px per current base.css:12, DESIGN.md says 3px — keep 1px as implemented, do not add third weight).
+- Rule: `--rule-width` (1px per current base.css:12, DESIGN.md says 3px, keep 1px as implemented, do not add third weight).
 - Motion: `color 200ms ease` + `font-weight 250ms ease` only; `game-dev` rider `.playable` allowed via `data-mode` (riders/game-dev.css).
 - Primitives: `.ledger-row`, `.ledger-title`, `.ledger-index`, `.ledger-meta` (ledger.css), `.tag` (states.css), `.field` (forms.css), `.btn` / `.btn-primary` (buttons.css), `.nav-link` (nav.css), `.filter-row/tag` (filter.css), `.plate` (riders/graphic-design.css) where needed.
 - Anti-patterns remain blocked: no box-shadow, border-radius >0, gradients, icons, cards, color-mix shades, third button variant.
 
 **New files (tiny, per primitive rule):**
-- `tokens/work-hub.css` only if needed — prefer reuse of `ledger.css` + `base.css`.
+- `tokens/work-hub.css` only if needed, prefer reuse of `ledger.css` + `base.css`.
 
 ---
 
 ## 7. Implementation Order (section-by-section)
 
-1. **Routing + Nav** — create `/work` hub, migrate 3 domain routes under `/work/*`, add redirects, update `navigation.ts`.
-2. **Home `/`** — refactor `ProfilePage` to 5 sections (Hero keep, Practice teasers update, Featured single, About teaser new, Footer CTA expand).
-3. **Work Domain `/work/*`** — create `DomainWorkPage`, wire filter tabs as links, ledger grid, data filtering.
-4. **Project Detail `/work/:slug`** — restructure `WorkDetailPage` to 5 anchored sections, header meta, metrics, next project.
-5. **About `/about`** — rebuild to 5 sections, merge experience+education timeline, process new.
-6. **Contact `/contact`** — rebuild to 4 sections, add `api/contact.ts` + Resend, form states.
-7. **Polish** — `generate-sitemap.js` update, `vercel.json` redirects, `PageReveal` titles, contrast checks for accents.
+1. **Routing + Nav**, create `/work` hub, migrate 3 domain routes under `/work/*`, add redirects, update `navigation.ts`.
+2. **Home `/`**, refactor `ProfilePage` to 5 sections (Hero keep, Practice teasers update, Featured single, About teaser new, Footer CTA expand).
+3. **Work Domain `/work/*`**, create `DomainWorkPage`, wire filter tabs as links, ledger grid, data filtering.
+4. **Project Detail `/work/:slug`**, restructure `WorkDetailPage` to 5 anchored sections, header meta, metrics, next project.
+5. **About `/about`**, rebuild to 5 sections, merge experience+education timeline, process new.
+6. **Contact `/contact`**, rebuild to 4 sections, add `api/contact.ts` + Resend, form states.
+7. **Polish**, `generate-sitemap.js` update, `vercel.json` redirects, `PageReveal` titles, contrast checks for accents.
 
-Each step ships independently — no cross-page dependencies beyond routing.
+Each step ships independently, no cross-page dependencies beyond routing.
 
 ---
 
@@ -225,17 +225,17 @@ Each step ships independently — no cross-page dependencies beyond routing.
 - **Contrast:** Re-check 3 accents (`#4f9c66`, `#cf8a44`, `#5a8dbc` in `modes.css:16-18`) against both grounds at small mono sizes (0.7rem).
 - **Empty states:** Every project list and detail section must handle missing data via `.empty-state-title` or hidden section.
 - **Reduced motion:** All transitions gated by `prefers-reduced-motion` (`ledger.css:70` pattern).
-- **Data locality:** No Sanity — confirm `getProjects` + `getFeaturedProjects` cover all needed queries; no async fetch.
+- **Data locality:** No Sanity, confirm `getProjects` + `getFeaturedProjects` cover all needed queries; no async fetch.
 - **Form fallback:** If `RESEND_API_KEY` not set, form shows inline alert and `mailto:` fallback.
 
 ---
 
 ## 9. Spec Self-Review
 
-- Placeholders scanned: no TBD/TODO — all fields mapped to existing `types`.
+- Placeholders scanned: no TBD/TODO, all fields mapped to existing `types`.
 - Consistency: 3-route IA matches sitemap image and grilling Q1; mint flow adapted as domain tabs as **links** not state filter.
-- Scope: Single spec covers 6 pages but each is section-list refactor — fits one implementation plan with 7 ordered steps.
-- Ambiguity: Resolved — image colors not used, local data not Sanity, Home teaser vs full bio boundary explicit.
+- Scope: Single spec covers 6 pages but each is section-list refactor, fits one implementation plan with 7 ordered steps.
+- Ambiguity: Resolved, image colors not used, local data not Sanity, Home teaser vs full bio boundary explicit.
 
 ---
 

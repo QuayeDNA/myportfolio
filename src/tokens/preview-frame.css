@@ -1,6 +1,6 @@
 /* tokens/preview-frame.css
    The static "landing page fold" preview. Uses --rule-width as the
-   frame boundary — the same structural device the rest of the system
+   frame boundary, the same structural device the rest of the system
    uses for section dividers, just closed into a box. No new border
    weight, no shadow, no radius. */
 
@@ -102,7 +102,7 @@
 
 /* The overlay link is the frame's one interactive surface. It sits on
    top of bar and viewport in paint order, so a click anywhere opens the
-   live site — no relying on pointer-events inheritance or clicks
+   live site, with no relying on pointer-events inheritance or clicks
    falling through a wrapper to reach an iframe. */
 .preview-frame-overlay {
   position: absolute;
@@ -116,14 +116,14 @@
   outline-offset: 2px;
 }
 
-/* The frame's only feedback is the approved color shift — the bar
+/* The frame's only feedback is the approved color shift, so the bar
    status flips to accent while the overlay is hovered or focused. */
 .preview-frame-overlay:hover ~ .preview-frame-bar .preview-frame-bar-status,
 .preview-frame-overlay:focus-visible ~ .preview-frame-bar .preview-frame-bar-status {
   color: var(--accent);
 }
 
-/* Inert state — no liveUrl means no overlay and no interaction, so the
+/* Inert state: no liveUrl means no overlay and no interaction, so the
    cursor reads as unavailable, not clickable-but-broken. */
 .preview-frame[data-interactive="false"] {
   cursor: default;
@@ -131,7 +131,7 @@
 
 /* The game-dev spring lift (tokens/riders/game-dev.css) targets
    .playable directly and fires on hover since the frame fills its
-   parent — but keyboard focus lands on the overlay link, not the frame
+   parent, but keyboard focus lands on the overlay link, not the frame
    div, so this one line extends the same rule to that case. Nothing new
    is introduced; it's plumbing for the existing rider, not a new motion. */
 [data-mode="game-dev"] .playable:has(.preview-frame-overlay:focus-visible) {

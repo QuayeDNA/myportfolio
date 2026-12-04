@@ -1,8 +1,8 @@
 /* ============================================================
    forms.css
    No input boxes, no rounded fields, no focus glow. A field is a
-   label plus a rule — the same rule already used to divide
-   ledger rows — that changes color on focus instead of gaining
+   label plus a rule, the same rule already used to divide
+   ledger rows, and that changes color on focus instead of gaining
    a border or shadow it didn't have before.
    ============================================================ */
 

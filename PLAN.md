@@ -1,4 +1,4 @@
-# Portfolio — Build Plan
+# Portfolio: Build Plan
 
 Design authority: [DESIGN.md](./DESIGN.md)
 
@@ -9,45 +9,45 @@ Design authority: [DESIGN.md](./DESIGN.md)
 
 ---
 
-## Phase 1 — Foundation
+## Phase 1: Foundation
 
 ### 1.1 Tooling
 - ✅ Add `design:dev` script to package.json
 
 ### 1.2 Design Tokens
-- ✅ Create `src/tokens/base.css` — type, rule, spacing tokens
-- ✅ Create `src/tokens/themes.css` — `--ground`/`--text` per theme
-- ✅ Create `src/tokens/modes.css` — `--accent` per mode (game-dev, graphic-design, software-dev)
+- ✅ Create `src/tokens/base.css` for type, rule, and spacing tokens
+- ✅ Create `src/tokens/themes.css` for `--ground`/`--text` per theme
+- ✅ Create `src/tokens/modes.css` for `--accent` per mode (game-dev, graphic-design, software-dev)
 - ✅ Wire tokens into Tailwind v4 via `@theme` block in `index.css`
 - ✅ `index.css` imports all token files
 
 ### 1.3 Mode System
-- ✅ Create `src/contexts/ModeContext.tsx` — React context + provider + hook
-- ✅ Provider sets `data-mode` attribute on `<html>` — all tokens react dynamically
+- ✅ Create `src/contexts/ModeContext.tsx` with React context, provider, and hook
+- ✅ Provider sets `data-mode` attribute on `<html>`, so all tokens react dynamically
 
 ### 1.4 Theme System
-- ✅ Create `src/contexts/ThemeContext.tsx` — dark/light toggle
+- ✅ Create `src/contexts/ThemeContext.tsx` for the dark/light toggle
 - ✅ Provider sets `data-theme` attribute on `<html>`
 
 ---
 
-## Phase 2 — CSS Primitives
+## Phase 2: CSS Primitives
 
-All primitives live in `src/tokens/`, one file per primitive, imported from `index.css`. No JS components for structure — CSS class names applied directly in markup.
+All primitives live in `src/tokens/`, one file per primitive, imported from `index.css`. No JS components for structure. CSS class names are applied directly in markup.
 
 ### 2.1 Implemented
-- ✅ `ledger.css` — `.ledger`, `.ledger-row`, `.ledger-index`, `.ledger-title`, `.ledger-meta`
-- ✅ `buttons.css` — `.btn` (text/ghost), `.btn-primary` (inverted block)
-- ✅ `forms.css` — `.field`, `.field-label`, `.field-input`, `.field-textarea`, `.field-error`
-- ✅ `nav.css` — `.nav`, `.nav-mark`, `.nav-links`, `.nav-link`
-- ✅ `states.css` — `.tag`, `.alert`, `.alert-label`, `.alert-message`, `.loading`, `.empty-state`
+- ✅ `ledger.css` for `.ledger`, `.ledger-row`, `.ledger-index`, `.ledger-title`, `.ledger-meta`
+- ✅ `buttons.css` for `.btn` (text/ghost) and `.btn-primary` (inverted block)
+- ✅ `forms.css` for `.field`, `.field-label`, `.field-input`, `.field-textarea`, `.field-error`
+- ✅ `nav.css` for `.nav`, `.nav-mark`, `.nav-links`, `.nav-link`
+- ✅ `states.css` for `.tag`, `.alert`, `.alert-label`, `.alert-message`, `.loading`, `.empty-state`
 
 ### 2.2 Ladle Stories
 - ⏳ Co-located `.stories.tsx` for each primitive
 
 ---
 
-## Phase 3 — Pages
+## Phase 3: Pages
 
 ### 3.1 Profile / Home
 - ⏳ Replace old BentoGrid with ledger-row list of disciplines/projects
@@ -66,11 +66,11 @@ All primitives live in `src/tokens/`, one file per primitive, imported from `ind
 
 ---
 
-## Phase 4 — Sanity Integration
+## Phase 4: Sanity Integration
 
 ### 4.1 Client Setup
 - ⏳ Install `@sanity/client`
-- ⏳ Create `src/lib/sanity.ts` — configured client instance
+- ⏳ Create `src/lib/sanity.ts` with a configured client instance
 
 ### 4.2 Content Fetching
 - ⏳ Write GROQ queries for each document type
@@ -84,7 +84,7 @@ All primitives live in `src/tokens/`, one file per primitive, imported from `ind
 
 ---
 
-## Phase 5 — Cleanup
+## Phase 5: Cleanup
 
 ### 5.1 Remove old component library
 - ⏳ Remove `src/components/ui/Card.tsx`, `Badge.tsx`, `Icon.tsx`, `Divider.tsx`, old `Button.tsx`, `Input.tsx`, `Textarea.tsx`, `Select.tsx`, `Link.tsx`, `List.tsx`, `Stack.tsx`, `Heading.tsx`, `Text.tsx`
