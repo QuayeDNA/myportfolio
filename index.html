@@ -5,8 +5,11 @@
 
     <!-- Favicon and App Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
+    <meta name="application-name" content="DNA-Studios" />
 
     <!-- Basic Meta Tags -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -20,6 +23,7 @@
       content="David Quaye, Full-Stack Developer, Frontend Developer, UI/UX Designer, React, Angular, Node.js, Graphic Design, Game Development, Ghana Developer, Freelancer"
     />
     <meta name="author" content="David Quaye" />
+    <link rel="canonical" href="https://dna-studios.space/" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -32,8 +36,15 @@
       property="og:description"
       content="Full-stack developer and creative designer specializing in React, Angular, and innovative digital solutions. Based in Ghana, available worldwide."
     />
-    <meta property="og:image" content="https://dna-studios.space/og-image.svg" />
-    <meta property="og:site_name" content="David Quaye Portfolio" />
+    <meta property="og:image" content="https://dna-studios.space/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="The DNA-Studios monogram above the name David Quaye."
+    />
+    <meta property="og:site_name" content="DNA-Studios" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
@@ -49,7 +60,11 @@
       property="twitter:description"
       content="Full-stack developer and creative designer specializing in React, Angular, and innovative digital solutions."
     />
-    <meta property="twitter:image" content="https://dna-studios.space/og-image.svg" />
+    <meta property="twitter:image" content="https://dna-studios.space/og-image.png" />
+    <meta
+      property="twitter:image:alt"
+      content="The DNA-Studios monogram above the name David Quaye."
+    />
     <meta property="twitter:creator" content="@QuayeDNA" />
 
     <!-- Additional Meta Tags -->
@@ -67,6 +82,46 @@
       href="https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&family=IBM+Plex+Mono&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "@id": "https://dna-studios.space/#organization",
+          "name": "DNA-Studios",
+          "url": "https://dna-studios.space/",
+          "logo": "https://dna-studios.space/apple-touch-icon.png",
+          "image": "https://dna-studios.space/og-image.png",
+          "description": "Software, interfaces and game worlds from Accra, made for anywhere.",
+          "founder": {
+            "@type": "Person",
+            "name": "David Quaye",
+            "jobTitle": "Full-stack developer, designer, and game creator"
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Accra",
+            "addressRegion": "Greater Accra",
+            "addressCountry": "GH"
+          },
+          "sameAs": [
+            "https://github.com/QuayeDNA",
+            "https://linkedin.com/in/quaye-dna",
+            "https://instagram.com/dna_nheat"
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "@id": "https://dna-studios.space/#website",
+          "name": "David Quaye",
+          "url": "https://dna-studios.space/",
+          "publisher": { "@id": "https://dna-studios.space/#organization" }
+        }
+      ]
+    </script>
   </head>
   <body>
     <div id="root"></div>

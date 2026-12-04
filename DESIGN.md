@@ -1,10 +1,11 @@
 # Typographic Ledger: Design System
 
 A brutalist system where type and negative space are the entire structure. There
-are no cards, no icons, no gradients, no synthesized shades, and exactly two
-interactions used everywhere: a color shift and a font-weight shift. Every
-addition to this system should be judged against that restraint, not added
-around it.
+are no cards, no UI icons, no gradients, no synthesized shades, and exactly two
+interactions used everywhere: a color shift and a font-weight shift. The
+DNA-Studios monogram is the one brand asset: it is the logo, not an interface
+icon. Every addition to this system should be judged against that restraint,
+not added around it.
 
 ---
 
@@ -33,13 +34,16 @@ around it.
 
 ### 2.1 Color
 
-Three tokens per combination of theme × mode: `--ground`, `--text`, `--accent`.
-Nothing else. No `--surface`, no `--border-strong`, no glow.
+Three UI tokens per combination of theme × mode: `--ground`, `--text`,
+`--accent`. Nothing else. No `--surface`, no `--border-strong`, no glow. One
+fixed brand token sits outside that set: `--brand`, used only by the monogram
+and the app icons.
 
 | Token | Dark theme | Light theme |
 |---|---|---|
 | `--ground` | `#0b0b0a` | `#f0efe9` |
 | `--text` | `#f0efe9` | `#0b0b0a` |
+| `--brand` (logo only) | `#0865f5` | `#0865f5` |
 
 | Mode | `--accent` |
 |---|---|
@@ -170,10 +174,12 @@ rather than a separate gray token.
 ```
 
 ### 3.4 Navigation (`nav.css`)
-Plain text links separated by a literal `/` in mono type, with no pills, no
-underline-draw animation, no icons. Current page is shown by weight
-(`font-weight: 700` via `aria-current="page"`), the same device as the ledger
-row hover, not a new one.
+The DNA-Studios monogram sits at the start as the home link. It is the only
+graphic in the nav; the links themselves stay text-only. Plain text links are
+separated by a literal `/` in mono type, with no pills, no underline-draw
+animation, no UI icons. Current page is shown by weight (`font-weight: 700`
+via `aria-current="page"`), the same device as the ledger row hover, not a new
+one.
 
 ### 3.5 Tags (`states.css`)
 Bracket-style, like `[ Godot 4 ]`, with no border or background of their own; the
@@ -234,7 +240,8 @@ rejected to get here:
 
 - ❌ Box-shadow, border-radius above 0, or any softened corner
 - ❌ Gradients, background images, or noise/grain/scanline textures
-- ❌ Icons. Reach for a mono word or bracket label instead
+- ❌ UI icons. Reach for a mono word or bracket label instead. The DNA-Studios
+  monogram is the sole brand exception
 - ❌ `color-mix`-synthesized shades, tints, or glows
 - ❌ Cards, elevated surfaces, or drop shadows to indicate hierarchy
 - ❌ A new hover/interaction effect that isn't a color shift or weight shift

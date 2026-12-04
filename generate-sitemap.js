@@ -8,13 +8,12 @@ const __dirname = path.dirname(__filename);
 const baseUrl = "https://dna-studios.space";
 const pages = [
   { url: "/", priority: "1.0", changefreq: "weekly" },
-  { url: "/profile", priority: "0.9", changefreq: "monthly" },
-  { url: "/projects", priority: "0.9", changefreq: "weekly" },
-  { url: "/blog", priority: "0.8", changefreq: "weekly" },
+  { url: "/work", priority: "0.9", changefreq: "weekly" },
+  { url: "/work/software-dev", priority: "0.8", changefreq: "monthly" },
+  { url: "/work/game-dev", priority: "0.8", changefreq: "monthly" },
+  { url: "/work/graphic-design", priority: "0.8", changefreq: "monthly" },
+  { url: "/about", priority: "0.7", changefreq: "monthly" },
   { url: "/contact", priority: "0.7", changefreq: "monthly" },
-  { url: "/education", priority: "0.6", changefreq: "monthly" },
-  { url: "/experience", priority: "0.6", changefreq: "monthly" },
-  { url: "/resume", priority: "0.7", changefreq: "monthly" },
 ];
 
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>

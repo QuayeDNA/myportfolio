@@ -11,6 +11,7 @@
   --font-mono: "IBM Plex Mono", monospace;
   --rule-width: 1px;
   --rule-width-hairline: 1px;
+  --brand: #0865f5;
 
   --muted-opacity: 0.6;
   --disabled-opacity: 0.35;

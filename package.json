@@ -8,6 +8,7 @@
     "build": "tsc && vite build",
     "lint": "eslint . --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
+    "sitemap": "node generate-sitemap.js",
     "sanity:dev": "sanity dev --port 3333",
     "sanity:build": "sanity build",
     "sanity:deploy": "sanity deploy"

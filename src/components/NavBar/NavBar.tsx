@@ -3,6 +3,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { useTheme } from "../../contexts/ThemeContext";
+import { Monogram } from "../brand/Monogram";
 import "./NavBar.css";
 
 const navItems = [
@@ -125,8 +126,13 @@ export function NavBar() {
   return (
     <nav className="nav" ref={navRef} data-scrolled={scrolled || undefined}>
       <div className="nav-header">
-        <NavLink to="/" className="nav-mark" onClick={closeMobileMenu}>
-          DNA-Studios
+        <NavLink
+          to="/"
+          className="nav-mark"
+          aria-label="DNA-Studios home"
+          onClick={closeMobileMenu}
+        >
+          <Monogram className="nav-monogram" />
         </NavLink>
 
         {/* Desktop links */}
@@ -234,7 +240,14 @@ export function NavBar() {
             aria-label="Site navigation"
           >
             <div className="nav-mobile-header">
-              <span className="nav-mark">DNA-Studios</span>
+              <NavLink
+                to="/"
+                className="nav-mark"
+                aria-label="DNA-Studios home"
+                onClick={closeMobileMenu}
+              >
+                <Monogram className="nav-monogram" />
+              </NavLink>
               <button
                 className="nav-mobile-toggle nav-link"
                 style={{ display: "block" }}
