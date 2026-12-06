@@ -1,0 +1,32 @@
+.wordmark {
+  --wordmark-mark-height: 2.5rem;
+  --brand: #0865f5;
+
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--wordmark-mark-height) * 0.18);
+  color: var(--ink, currentColor);
+}
+
+.wordmark__mark {
+  height: var(--wordmark-mark-height);
+  width: auto;
+  flex: none;
+}
+
+.wordmark__divider {
+  height: calc(var(--wordmark-mark-height) * 0.6);
+  width: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+.wordmark__label {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: calc(var(--wordmark-mark-height) * 0.55);
+  letter-spacing: var(--tracking-display);
+  line-height: 1;
+  white-space: nowrap;
+}

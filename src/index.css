@@ -1,35 +1,48 @@
 @import "tailwindcss";
 
-@layer theme, mode;
+@import "./tokens/fonts.css";
+@import "./tokens/typography.css";
+@import "./tokens/wordmark.css";
 
-@import "./tokens/base.css";
-@import "./tokens/themes.css";
-@import "./tokens/modes.css";
-@import "./tokens/ledger.css";
-@import "./tokens/buttons.css";
-@import "./tokens/forms.css";
-@import "./tokens/nav.css";
-@import "./tokens/filter.css";
-@import "./tokens/states.css";
-@import "./tokens/profile.css";
-@import "./tokens/snake.css";
-@import "./tokens/works.css";
-@import "./tokens/preview-frame.css";
-@import "./tokens/riders/game-dev.css";
-@import "./tokens/riders/graphic-design.css";
-
-@source "./components";
-@source "./contexts";
+:root {
+  --brand: #0865f5;
+  --ink: #090a0c;
+  --paper: #f5f4f0;
+}
 
 @theme {
-  --font-display: "Archivo", sans-serif;
-  --font-mono: "IBM Plex Mono", monospace;
+  --font-display: "Rubik", system-ui, sans-serif;
+  --font-text: "Rubik", system-ui, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, monospace;
 
-  --color-ground: var(--ground);
-  --color-text: var(--text);
-  --color-accent: var(--accent);
+  --color-ink: #090a0c;
+  --color-paper: #f5f4f0;
+  --color-brand: #0865f5;
 }
 
 body {
-  background: var(--ground);
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.placeholder {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.placeholder__note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  opacity: 0.55;
 }

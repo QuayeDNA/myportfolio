@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "lint": "eslint . --report-unused-disable-directives --max-warnings 0",
+    "lint": "oxlint . --deny-warnings",
     "preview": "vite preview",
     "sitemap": "node generate-sitemap.js",
     "sanity:dev": "sanity dev --port 3333",
@@ -14,6 +14,7 @@
     "sanity:deploy": "sanity deploy"
   },
   "dependencies": {
+    "@hookform/resolvers": "^3.9.0",
     "@sanity/client": "^7.23.0",
     "@sanity/image-url": "^2.1.1",
     "@sanity/vision": "^6.3.0",
@@ -24,29 +25,24 @@
     "motion": "^12.42.1",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
+    "react-hook-form": "^7.52.0",
     "react-router-dom": "^7.8.2",
     "resend": "^4.0.0",
-    "react-hook-form": "^7.52.0",
-    "@hookform/resolvers": "^3.9.0",
-    "zod": "^3.23.8",
     "sanity": "^6.3.0",
     "styled-components": "^6.4.3",
     "tailwind-merge": "^3.6.0",
-    "tailwindcss": "^4.1.13"
+    "tailwindcss": "^4.1.13",
+    "zod": "^3.23.8"
   },
   "devDependencies": {
     "@types/file-saver": "^2.0.7",
     "@types/react": "^19.1.12",
     "@types/react-dom": "^19.1.9",
-    "@typescript-eslint/eslint-plugin": "^7.2.0",
-    "@typescript-eslint/parser": "^7.2.0",
+    "@vercel/node": "^5.0.0",
     "@vitejs/plugin-react": "^4.2.1",
     "@vitejs/plugin-react-swc": "^3.5.0",
-    "eslint": "^8.57.0",
-    "eslint-plugin-react-hooks": "^4.6.0",
-    "eslint-plugin-react-refresh": "^0.4.6",
+    "oxlint": "^1.96.0",
     "terser": "^5.44.0",
-    "@vercel/node": "^5.0.0",
     "tsx": "^4.22.4",
     "typescript": "^5.9.2",
     "vite": "^7.1.3"
