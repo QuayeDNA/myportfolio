@@ -41,6 +41,7 @@ export function MotionLabPage() {
   const [revealMode, setRevealMode] = useState<RevealMode>(initial.revealMode);
   const [reduced, setReduced] = useState(initial.reduce);
   const [showWordmark, setShowWordmark] = useState(false);
+  const [revealWordmark, setRevealWordmark] = useState(true);
   const [detProgress, setDetProgress] = useState(initial.progress);
   const [detKey, setDetKey] = useState(0);
   const [detDone, setDetDone] = useState(false);
@@ -156,6 +157,17 @@ export function MotionLabPage() {
             </div>
           ) : null}
 
+          {variant === "reveal" ? (
+            <label className="lab__check">
+              <input
+                type="checkbox"
+                checked={revealWordmark}
+                onChange={(event) => setRevealWordmark(event.target.checked)}
+              />
+              Show wordmark
+            </label>
+          ) : null}
+
           <label className="lab__check">
             <input
               type="checkbox"
@@ -207,6 +219,12 @@ export function MotionLabPage() {
                 <dd>{revealMode}</dd>
               </div>
             ) : null}
+            {variant === "reveal" ? (
+              <div>
+                <dt>Wordmark</dt>
+                <dd>{revealWordmark ? "on" : "off"}</dd>
+              </div>
+            ) : null}
             <div>
               <dt>Reduced</dt>
               <dd>{reduced ? "on" : "off"}</dd>
@@ -248,10 +266,11 @@ export function MotionLabPage() {
 
       {variant === "reveal" && !revealDone ? (
         <LogoReveal
-          key={`${replayKey}-${revealMode}`}
+          key={`${replayKey}-${revealMode}-${revealWordmark ? "words" : "mark"}`}
           freezeAt={initial.freezeAt}
           forceReduced={reduced}
           mode={revealMode}
+          showWordmark={revealWordmark}
           windowTarget={labRef}
           onComplete={() => setRevealDone(true)}
         />

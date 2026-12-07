@@ -21,6 +21,7 @@ interface LogoRevealProps {
   freezeAt?: number;
   forceReduced?: boolean;
   mode?: "window" | "flood";
+  showWordmark?: boolean;
   windowTarget?: RefObject<HTMLElement | null>;
 }
 
@@ -29,6 +30,7 @@ export function LogoReveal({
   freezeAt,
   forceReduced = false,
   mode = "window",
+  showWordmark = true,
   windowTarget,
 }: LogoRevealProps) {
   const root = useRef<HTMLDivElement>(null);
@@ -106,13 +108,23 @@ export function LogoReveal({
       const skipButton = q("[data-skip]")[0] as unknown as
         | HTMLButtonElement
         | undefined;
+      const hasWordmark = showWordmark;
+      const markOnlyOffset = hasWordmark
+        ? 0
+        : MOTION.reveal.squareAt -
+          (MOTION.reveal.scaleAt + MOTION.reveal.scale);
+      const squareAt = MOTION.reveal.squareAt - markOnlyOffset;
+      const pingAt = MOTION.reveal.pingAt - markOnlyOffset;
+      const floodAt = MOTION.reveal.floodAt - markOnlyOffset;
+      const windowAt = MOTION.reveal.windowAt - markOnlyOffset;
+      const leaveAt = MOTION.reveal.leaveAt - markOnlyOffset;
+      const total = MOTION.reveal.total - markOnlyOffset;
 
       if (
         !rootEl ||
         strokes.length === 0 ||
         !square ||
         !ping ||
-        !divider ||
         !flood ||
         !markSvg
       ) {
@@ -122,7 +134,7 @@ export function LogoReveal({
       const lengths = strokes.map((stroke) => stroke.getTotalLength());
 
       if (reduced) {
-        finalMark(strokes, square, ping, divider, chars, true);
+        finalMark(strokes, square, ping, divider, chars, hasWordmark);
         gsap.set(flood, { opacity: 0 });
         if (skipButton) gsap.set(skipButton, { opacity: 0.45 });
         rootEl.dataset.ready = "true";
@@ -187,8 +199,12 @@ if (windowMode && target) {
       initStrokes(strokes, lengths, false);
       gsap.set(square, { attr: SQUARE_SEED, opacity: 0 });
       gsap.set(ping, { opacity: 0 });
-      gsap.set(chars, { opacity: 0, fontWeight: 300 });
-      gsap.set(divider, { scaleY: 0, transformOrigin: "center" });
+      if (hasWordmark) {
+        gsap.set(chars, { opacity: 0, fontWeight: 300 });
+        if (divider) {
+          gsap.set(divider, { scaleY: 0, transformOrigin: "center" });
+        }
+      }
 
       const tl = gsap.timeline({ paused: frozen, onComplete: finish });
 
@@ -227,9 +243,11 @@ if (windowMode && target) {
         MOTION.reveal.scaleAt
       );
 
-      swell(tl, divider, chars, MOTION.reveal.swellAt);
+      if (hasWordmark) {
+        swell(tl, divider, chars, MOTION.reveal.swellAt);
+      }
 
-      tl.set(square, { attr: SQUARE_SEED, opacity: 1 }, MOTION.reveal.squareAt);
+      tl.set(square, { attr: SQUARE_SEED, opacity: 1 }, squareAt);
       tl.to(
         square,
         {
@@ -237,7 +255,7 @@ if (windowMode && target) {
           duration: MOTION.reveal.squareGrow,
           ease: "back.out(2.6)",
         },
-        MOTION.reveal.squareAt
+        squareAt
       );
       tl.fromTo(
         ping,
@@ -249,11 +267,11 @@ if (windowMode && target) {
           ease: "power2.out",
           immediateRender: false,
         },
-        MOTION.reveal.pingAt
+        pingAt
       );
 
-      tl.set(flood, { opacity: 1 }, MOTION.reveal.floodAt);
-      tl.set(square, { opacity: 0 }, MOTION.reveal.floodAt);
+      tl.set(flood, { opacity: 1 }, floodAt);
+      tl.set(square, { opacity: 0 }, floodAt);
       tl.to(
         flood,
         {
@@ -261,12 +279,12 @@ if (windowMode && target) {
           duration: MOTION.reveal.flood,
           ease: "power3.inOut",
         },
-        MOTION.reveal.floodAt
+        floodAt
       );
 
       if (windowMode && target && windowClip) {
         const fromClip = `inset(${windowClip.top}px ${windowClip.right}px ${windowClip.bottom}px ${windowClip.left}px round ${windowClip.radius}px)`;
-        tl.set(target, { visibility: "visible" }, MOTION.reveal.windowAt);
+        tl.set(target, { visibility: "visible" }, windowAt);
         tl.fromTo(
           target,
           { clipPath: fromClip },
@@ -275,15 +293,14 @@ if (windowMode && target) {
             duration: MOTION.reveal.window,
             ease: "power3.inOut",
           },
-          MOTION.reveal.windowAt
+          windowAt
         );
         tl.to(
           {},
           {
             duration: Math.max(
               0,
-              MOTION.reveal.total -
-                (MOTION.reveal.windowAt + MOTION.reveal.window)
+              total - (windowAt + MOTION.reveal.window)
             ),
           }
         );
@@ -295,7 +312,7 @@ if (windowMode && target) {
             duration: MOTION.reveal.leave,
             ease: "power1.out",
           },
-          MOTION.reveal.leaveAt
+          leaveAt
         );
         tl.to({}, { duration: MOTION.reveal.tail });
       }
@@ -311,7 +328,14 @@ if (windowMode && target) {
     },
     {
       scope: root,
-      dependencies: [reduced, frozen, freezeAt, mode, windowTarget],
+      dependencies: [
+        reduced,
+        frozen,
+        freezeAt,
+        mode,
+        showWordmark,
+        windowTarget,
+      ],
       revertOnUpdate: true,
     }
   );
@@ -327,6 +351,7 @@ if (windowMode && target) {
         <AnimatedWordmark
           className="logo-reveal__lockup"
           markHeight="clamp(3rem, 12vw, 8rem)"
+          markOnly={!showWordmark}
         />
       </div>
       <div className="logo-reveal__flood" data-flood aria-hidden="true" />

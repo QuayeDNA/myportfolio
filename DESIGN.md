@@ -1,803 +1,280 @@
-# DNA-Studios — Design System
+# DNA-Studios Design System
 
-**Project:** DNA-Studios  
-**Brand line:** Rooted, not bounded.  
-**Status:** Active design direction — iterative  
-**Primary experience:** Asymmetrical visual launcher  
-**Scope:** Homepage, shared visual foundations and launcher components. Individual discipline portals will receive separate specifications.
+This document holds the decisions that are settled and the starting points that are not. It does not describe any page to build. Pages and components are built one request at a time, and each request can override anything marked Default or Open.
 
----
+## How to read this document
 
-# 1. Design philosophy
-
-DNA-Studios is an independent creative technology studio working across Game Development, Design, and Software.
-
-The website should feel like a carefully crafted creative environment rather than a conventional agency website, portfolio template, or generic SaaS landing page.
-
-The homepage is an invitation to explore.
-
-It should communicate the studio's personality through composition, color, typography, artwork, and interaction. It should not attempt to explain everything on the first screen.
-
-## Core principles
-
-1. **Visual discovery over explanation.** Let visitors understand the studio by exploring its work and creative worlds.
-2. **Size is importance.** Tile proportions establish hierarchy before visitors read the content.
-3. **Asymmetry over uniformity.** The composition should feel deliberate, varied, and visually engaging.
-4. **Distinct worlds, shared identity.** Each discipline has its own visual language while remaining recognisably DNA-Studios.
-5. **Restraint over information density.** Every piece of text must earn its place.
-6. **Real work over decoration.** Prefer actual projects, artwork, interfaces, and experiments over generic visual filler.
-7. **Personality over convention.** Avoid predictable portfolio patterns and overused interface treatments.
-
-The website should feel handcrafted and considered. Avoid generic AI-generated aesthetics, arbitrary gradients, excessive glass effects, decorative blobs, and repetitive card layouts.
-
----
-
-# 2. Brand identity
-
-## 2.1 Brand
-
-**Name:** DNA-Studios  
-**Tagline:** Rooted, not bounded.  
-**Founder:** David Quaye  
-**Location:** Accra, Ghana
-
-DNA-Studios brings together software engineering, visual design, and game development under one independent creative studio.
-
-## 2.2 Logo characteristics
-
-The supplied logo is the primary visual reference for the identity.
-
-Its defining characteristics:
-
-- Heavy, even-thickness stroke.
-- Softly rounded corners.
-- Squarish bowls and geometric construction.
-- 45-degree diagonals.
-- One electric-blue rounded square as the signature accent.
-
-Typography and interface details should complement these characteristics.
-
-### Logo rules
-
-- Preserve the original geometry and proportions.
-- Do not redraw, distort, or approximate the monogram.
-- Maintain the electric-blue accent.
-- Use the approved light treatment on dark backgrounds where necessary.
-- Maintain adequate clear space.
-- Do not introduce competing decorative symbols.
-
-**Primary blue:** `#0865f5`
-
-The blue square is the signature accent, not a general-purpose color to distribute throughout every component.
-
----
-
-# 3. Typography system
-
-## 3.1 Typographic philosophy
-
-The typography is derived from the geometry of the DNA-Studios logo.
-
-The logo is heavy, consistent in stroke thickness, softly rounded, and squarish. Typefaces should reinforce this construction.
-
-The system uses:
-
-- Rounded, geometric typography for the shared studio identity.
-- Distinctive display faces for the three disciplines.
-- A shared monospace family for labels, metadata, and technical information.
-
-The three discipline typefaces should create distinct personalities without making the website feel like three unrelated products.
-
-**Rubik is the shared foundation. The discipline display faces provide the individual voices.**
-
-## 3.2 Wordmark
-
-**Lockup:** `[Logo] | DNA-Studios`
-
-| Property | Specification |
+| Tier | Meaning |
 |---|---|
-| Typeface | Rubik |
-| Weight | ExtraBold 800 or Black 900 |
-| Case | Title case: `DNA-Studios` |
-| Letter spacing | Approximately `-0.01em` |
-| Relative size | Approximately 55% of the logo's height |
-| Color | Appropriate foreground color for the surface |
-
-Use one weight across the complete wordmark. Do not make `DNA` bold and `Studios` light.
-
-The text should visually balance with the monogram rather than overpower it.
-
-### Divider
-
-Use a short vertical shape rather than a plain pipe character.
-
-- Height: approximately 60% of the logo height.
-- Rounded corners matching the logo's geometry.
-- Consistent visual weight with the wordmark.
-
-### Optional blue detail
-
-At large wordmark sizes, the dot of the `i` may be replaced with the blue rounded square.
-
-This is an optional lockup variation, not a universal rule. Preserve the blue accent in the logo itself as the primary treatment.
-
-## 3.3 Site type set
-
-All typefaces are available through Google Fonts.
-
-| Role | Core / shared | Game Development | Design | Software |
-|---|---|---|---|---|
-| Display | Rubik 800 | Doto | Dela Gothic One | Martian Mono |
-| Text | Rubik 400–500 | Rubik | Rubik | Rubik |
-| Labels and data | Martian Mono | Martian Mono | Martian Mono | Martian Mono |
-
-### Core — Rubik
-
-**Primary use:**
-- Wordmark.
-- Shared headings.
-- Navigation.
-- Body copy.
-- Buttons and interface elements.
-- Shared components across all portals.
-
-Recommended weights:
-
-- 400: body copy.
-- 500: navigation and interface labels.
-- 700–800: headings.
-- 900: selected large display treatments and wordmark, where appropriate.
-
-Rubik should provide continuity across the whole website.
-
-### Game Development — Doto
-
-**Primary use:**
-- Large game titles.
-- Display typography.
-- Selected HUD elements.
-- Large visual statements.
-
-Use Doto's roundness axis around 40 as a starting point, subject to visual testing.
-
-The rounded-square character should echo the blue square in the logo.
-
-Doto is a display face, not a body font. Do not use it for dialogue, descriptions, small interface labels, or long-form reading.
-
-### Design — Dela Gothic One
-
-**Primary use:**
-- Poster-scale headlines.
-- Large editorial statements.
-- Graphic compositions.
-- Selected project titles.
-
-Dela Gothic One provides a strong, expressive visual voice.
-
-Its heavier construction and sharper corners distinguish it from Rubik. Keep it at large sizes where its character can be appreciated.
-
-Do not use it for small labels, paragraphs, or dense interface content.
-
-### Software — Martian Mono
-
-**Primary use:**
-- Large technical display headings.
-- Software portal identity.
-- Code-related visual treatments.
-- Technical information.
-
-Martian Mono provides a structured, squarish monospace voice.
-
-Use the wide setting for display treatments where appropriate. Use the narrower setting for labels and metadata.
-
-Avoid using wide monospace text for long paragraphs or content that needs to fit narrow mobile layouts.
-
-## 3.4 Typography rules
-
-- Rubik remains the shared interface and reading font.
-- Martian Mono is the shared technical and metadata font.
-- Each discipline display font stays primarily within its own visual environment.
-- Do not use Doto or Dela Gothic One for ordinary body text.
-- Do not use the discipline fonts indiscriminately in shared navigation.
-- Avoid excessive font-weight changes.
-- Use tracking and line-height to improve readability rather than forcing every heading into a fixed width.
-
-## 3.5 Fonts to avoid
-
-Avoid introducing the following as replacements or secondary system fonts without a deliberate design reason:
-
-- Inter
-- Space Grotesk
-- DM Sans
-- Plus Jakarta Sans
-- Sora
-- Outfit
-- Syne
-- Fraunces
-- Playfair Display
-- JetBrains Mono
-- Space Mono
-- IBM Plex Mono
-- DM Mono
-- Press Start 2P
-- Pixelify Sans
-
-The purpose is to preserve a distinctive, coherent identity rather than accumulate familiar font combinations.
+| **Locked** | Brand foundation. Do not change without being asked. |
+| **Default** | Current starting point. Use it unless the request says otherwise. The owner can change it at any time, and a new request overrides it. |
+| **Open** | Not decided. Do not decide it. Propose options or ask. |
 
 ---
 
-# 4. Color system
+## 1. Identity
 
-The homepage uses a dark neutral foundation with three distinct discipline identities.
+**Locked facts.** Name: DNA-Studios. Disciplines: Game Development, Design, Software. Founder: David Quaye. Location: Accra, Ghana. Facts come from the data files in `src/data`.
 
-## 4.1 Global colors
+**Open.** The brand line. An earlier draft proposed "Rooted, not bounded." The owner has not confirmed it.
 
-| Token | Value | Purpose |
-|---|---|---|
-| `--ground` | `#0c0d12` | Main page background |
-| `--tile` | `#171922` | Default tile surface |
-| `--text` | `#f1f0ea` | Primary text |
-| `--text-nav` | `#c9c8c0` | Navigation text |
-| `--muted` | `#a8abbd` | Secondary text and metadata |
-| `--hover-bar` | `#1d1f2b` | Navigation hover surface |
-| `--brand-blue` | `#0865f5` | DNA-Studios signature accent |
+**Copy.** The agent does not write site copy. Use content from the data files, or a visible placeholder that is clearly marked as a placeholder.
 
-## 4.2 Discipline colors
+---
 
-### Game Development
+## 2. Concept: a bento launcher with three portals
+
+### 2.1 The idea (Locked)
+
+- The home page is a launcher: a bento grid of tiles, in the spirit of a console dashboard. Tile size signals importance.
+- Game Development, Design and Software are **portals**. Each is a tile that opens its own world, with its own color, type and motion. A portal is not a recolored copy of the site.
+- Other tiles carry information about the studio. Which tiles exist, how big they are, their order and their content are decided one at a time by the owner.
+
+### 2.2 Grid (Default)
 
 | Token | Value |
 |---|---|
-| Background | `#8cf04a` |
-| Text | `#0b1507` |
-| Ambient glow | `#2f6a14` |
+| Columns | 4 |
+| Gap | `14px` |
+| Max width | `1200px` |
+| Row heights | `200px`, `200px`, `190px`, `84px` |
+| Tile radius | `22px` (`18px` on mobile) |
+| Tile padding | `clamp(1rem, 2vw, 1.5rem)` |
 
-The game development identity should feel imaginative, expressive, and world-oriented.
+Tile sizes: hero `2×2`, tall `1×2`, wide `2×1`, square `1×1`, strip `4×1`. Add a new size only after trying the existing ones.
 
-### Design
+### 2.3 Tile anatomy (Default)
 
-| Token | Value |
-|---|---|
-| Background | `#ff5fa2` |
-| Text | `#1a0a12` |
-| Ambient glow | `#8a2a5c` |
+An optional label, a title, an optional one-line description, and optional artwork. A tile that goes somewhere is a link or a button.
 
-The design identity should feel graphic, experimental, and expressive.
+### 2.4 Interaction (Default)
 
-### Software
+- Hover and keyboard focus lift the tile: `translateY(-6px) scale(1.02)`, `220ms`, a slight spring.
+- Keyboard focus also shows a visible `3px` outline.
+- When a portal tile is hovered or focused, the ambient glow behind the grid shifts to that portal's glow color over `500ms`.
+- Reduced motion removes the lift and the glow transition.
 
-| Token | Value |
-|---|---|
-| Background | `#0f1c24` |
-| Text | `#d7e6ee` |
-| Accent | `#4cc9ff` |
-| Border | `#1f5d73` |
-| Ambient glow | `#12607f` |
+### 2.5 Responsive (Default, not yet built)
 
-The software identity should feel technical, precise, and contemporary.
+Four columns on desktop, two on tablet, one on mobile. Suggested breakpoints: `1024px` and `720px`. No horizontal scroll at `320px`.
 
-### Contact / contrast surface
+### 2.6 Not defined here
 
-| Token | Value |
-|---|---|
-| Background | `#f1efe6` |
-| Text | `#14151c` |
-| Muted | `#46485a` |
-
-Use sparingly as a contrast surface.
-
-## 4.3 Color rules
-
-- Discipline colors belong primarily to their respective discipline tiles and ambient lighting.
-- The blue brand accent belongs to the DNA-Studios identity.
-- Do not distribute all discipline colors across unrelated interface elements.
-- Avoid gradients except for the ambient background glow.
-- Verify every foreground/background pairing before shipping.
-- Re-check contrast whenever a color value changes.
-
-## 4.4 Ambient lighting
-
-A subtle radial glow sits behind the launcher grid.
-
-Suggested starting values:
-
-- Position: 35% horizontal, 25% vertical.
-- Size: approximately 1000 × 560px.
-- Fade: transparent by approximately 70%.
-- Default color: `#262a4a`.
-
-When a discipline tile receives hover or keyboard focus, the glow may shift to its corresponding ambient color.
-
-The effect should enhance depth without becoming the primary visual feature.
+The navigation pattern, the list of info tiles, the internal layout of each portal, the footer, and any list of work. These are Open and are decided when the owner asks for them.
 
 ---
 
-# 5. Homepage composition
+## 3. Logo (Locked)
 
-## 5.1 Selected direction: Asymmetrical launcher
-
-The homepage uses an asymmetrical bento-style layout.
-
-The launcher should behave like a visual entry point into the studio.
-
-It is not a traditional hero section followed by a row of three service cards.
-
-The three discipline tiles are the primary destinations. Their size, color, artwork, and position establish the hierarchy.
-
-Supporting tiles should add personality and useful navigation without competing for attention.
-
-### Composition principles
-
-- Use varied tile proportions.
-- Give the three discipline destinations the strongest visual presence.
-- Use negative space deliberately.
-- Keep supporting information minimal.
-- Avoid uniform three-column card arrangements.
-- Do not fill empty space simply because it exists.
-- Maintain visual rhythm across the composition.
-
-## 5.2 Navigation
-
-The top navigation is secondary to the launcher.
-
-Expected items:
-
-- Home
-- About
-- Contact
-- Skip to resume
-
-Keep it restrained and unobtrusive.
-
-The launcher itself is the primary navigation system.
-
-## 5.3 Grid and spacing
-
-Initial desktop specifications:
+The logo is a fixed asset. Do not redraw, trace, or approximate it.
 
 | Property | Value |
 |---|---|
-| Columns | 4 equal columns |
-| Gap | `14px` |
-| Maximum width | `1200px` |
-| Row heights | `200px / 200px / 190px / 84px` |
-| Vertical page padding | `28px` |
-| Horizontal page padding | `clamp(16px, 4vw, 56px)` |
-| Tile padding | `20px` |
-| Tile radius | `22px` |
+| ViewBox | `11.25 13 3000 1496.6539` |
+| Group transform | `matrix(11.052984,0,0,11.052984,-665.74527,-3497.3478)` |
+| Path transform | `translate(-0.814453,2.0224635)` |
+| Mark | Filled compound path, three subpaths |
+| Blue square | `x=196.25`, `y=413`, `width=40`, `height=40`, `rx=8.956686` |
+| Skeleton stroke 0 | `M179.16 403.65L146 435.57L77.06 435.57L77.06 368` |
+| Skeleton stroke 1 | `M251.4 403.2L176 330.57L66 330.57` |
+| Skeleton stroke 2 | `M318.48 447L318.48 405.2L243.5 333` |
 
-The top bar sits above the grid with approximately 24px of separation.
+`src/components/brand/monogramPaths.ts` is the single source of truth. Do not copy the path into another file by hand.
 
-These values are starting specifications. Adjust them when actual artwork and content are introduced.
+The three skeleton strokes are the centerlines of the mark. They drive the weight animation and the loaders, and must stay aligned with the filled mark.
 
-## 5.4 Tile sizes
+**Lockup.** Mark, a vertical divider shape, then `DNA-Studios` in Rubik 800, one weight, tracking `-0.01em`, exactly that case. Geometry: label size `0.55 × mark height`, divider height `0.6 × mark height`, divider width `2px` at small sizes and `0.07 × mark height` at display sizes. The static and animated lockups must use the same geometry (the animated one currently uses `0.58` and `0.62`; align it to `0.55` and `0.6`).
 
-| Type | Grid span | Purpose |
+**Rules.**
+- The blue square stays blue on every surface. Do not recolor it, outline it, or add effects to the logo.
+- On paper the mark and wordmark are ink. On ink they are paper.
+- Do not put the studio logo inside a portal tile.
+- Use a solid field behind the logo, never a busy image.
+- Clearspace: at least one rendered square edge on every side. Minimum mark size `24px`; minimum wordmark width `120px`. Below `3rem` mark height, use the static mark, not the animated one.
+
+---
+
+## 4. Typography
+
+### 4.1 Faces
+
+| Face | Role | Tier |
 |---|---|---|
-| Hero | 2 × 2 | Primary discipline destination |
-| Tall | 1 × 2 | Secondary discipline destination |
-| Wide | 2 × 1 | Identity or featured content |
-| Square | 1 × 1 | Supporting content or philosophy |
-| Strip | 4 × 1 | Compact metadata or navigation |
+| Rubik (variable) | Studio voice: wordmark, headings, body, UI | Locked |
+| Martian Mono (variable) | Labels, data, code, and the Software portal's display voice | Locked |
+| Doto | Game Development portal display, large sizes only | Locked assignment |
+| Dela Gothic One | Design portal display, large sizes only | Locked assignment |
 
-Prefer existing tile proportions before inventing new sizes.
+Rules:
+- A portal face is used only inside its own portal's surfaces, and never for body copy, navigation or small labels.
+- **Doto settings (Default):** weight 900, roundness 30. Roundness 40 at weight 800 renders as small, light dots; weight 900 with roundness 30 keeps the mass and still gives rounded-square dots.
+- Software display uses Martian Mono in its wide setting. Keep labels narrower than display.
 
----
+### 4.2 Type scale (Default)
 
-# 6. Tile system
+| Token | Size | Weight | Line height |
+|---|---|---|---|
+| `--text-display` | `clamp(3.5rem, 9vw, 8rem)` | 800 | 0.92 |
+| `--text-h1` | `clamp(2.5rem, 5.5vw, 5rem)` | 800 | 0.95 |
+| `--text-h2` | `clamp(1.75rem, 3.5vw, 3rem)` | 700 | 1.0 |
+| `--text-h3` | `clamp(1.25rem, 2vw, 1.75rem)` | 600 | 1.1 |
+| `--text-body` | `clamp(1rem, 1.1vw, 1.125rem)` | 400 | 1.55 |
+| `--text-small` | `0.875rem` | 400 | 1.45 |
+| `--text-label` | `0.6875rem` | Martian Mono 500 | 1.2 |
+| `--text-mono` | `0.8125rem` | Martian Mono 400 | 1.5 |
 
-## 6.1 General rules
+Reading text stays within 58 to 72 characters per line. Do not justify.
 
-Tiles are containers, not decorative cards.
+### 4.3 Label case (Open)
 
-Their proportions and visual treatments communicate hierarchy.
+Early launcher explorations used uppercase Martian Mono labels. An earlier draft of this document banned uppercase labels. Decide when the first label is built.
 
-- Keep the number of tile sizes limited.
-- Avoid unnecessary labels and explanatory copy.
-- Avoid excessive rounded chips and pill-shaped controls.
-- Avoid repeated calls to action.
-- Use typography and artwork to establish personality.
-- Keep decorative elements purposeful.
+### 4.4 Loading fonts (Locked)
 
-## 6.2 Discipline tiles
-
-The three discipline tiles are interactive destinations.
-
-Each tile should preview the world visitors are about to enter.
-
-### Game Development
-
-- Lime-green identity.
-- Doto for large display typography.
-- Artwork may include game environments, characters, pixel-art silhouettes, or other genuine project imagery.
-- Avoid generic game-controller icons and stock gaming visuals.
-
-### Design
-
-- Pink identity.
-- Dela Gothic One for large display typography.
-- Strong graphic composition and actual design work.
-- Avoid treating the tile as a conventional design-service card.
-
-### Software
-
-- Dark blue identity.
-- Martian Mono for technical display treatments.
-- Actual interface details, product screenshots, or meaningful technical visuals.
-- Avoid meaningless terminal decoration.
-
-### Interaction
-
-The entire tile should be a navigation target.
-
-A small, understated text action such as `EXPLORE ↗` is acceptable.
-
-Do not use large pill-shaped launch buttons or repeated rounded chips.
-
-## 6.3 Philosophy tile
-
-The philosophy tile occupies the available square space in the launcher.
-
-Its purpose is to introduce the studio through a short rotating statement.
-
-It is not an information panel.
-
-### Approved rotating messages
-
-1. Worlds worth getting lost in.
-2. Design that gives ideas a feeling.
-3. Software that makes things possible.
-
-### Content restrictions
-
-The tile should contain **only the rotating sentence**.
-
-Do not add:
-
-- An explanatory heading.
-- A category label.
-- A discipline number.
-- A supporting paragraph.
-- A footer.
-- A call to action.
-- Statements such as "Three disciplines / one studio".
-
-The sentence alone is enough.
-
-The homepage should create curiosity rather than explain the entire studio immediately.
-
-### Animation
-
-- Rotate between the three messages.
-- Suggested interval: approximately 3.6 seconds.
-- Use a subtle crossfade and slight positional transition.
-- Avoid typewriter effects, bouncing, or distracting movement.
-- Respect `prefers-reduced-motion`.
-
-The animation should add life to the layout without demanding attention.
-
-## 6.4 Supporting tiles
-
-Supporting tiles may communicate:
-
-- Studio identity.
-- Founder information.
-- Contact details.
-- Resume access.
-- Selected facts or metadata.
-
-Only include information that genuinely contributes to the composition.
-
-Do not introduce content merely to fill a tile.
-
-## 6.5 Selected Work
-
-The Selected Work section remains in its current composition for now.
-
-Its current direction is acceptable as an interim design.
-
-Future refinement should prioritize:
-
-- Actual project artwork.
-- Clear visual hierarchy.
-- Short project descriptions.
-- Strong project imagery.
-- Individual project pages for deeper exploration.
-
-Avoid turning the section into a text-heavy case-study index.
+Preload Rubik and Martian Mono. Load Doto and Dela Gothic One only on surfaces that use them. Use `font-display: swap`. Measure the animated wordmark after `document.fonts.ready`. Do not hide text while fonts load.
 
 ---
 
-# 7. Shape and depth
+## 5. Color
 
-## 7.1 Geometry
+### 5.1 Brand base (Locked)
 
-The interface should reflect the logo's geometric construction.
+| Token | Hex |
+|---|---|
+| `--brand` | `#0865f5` |
+| `--ink` | `#090a0c` |
+| `--paper` | `#f5f4f0` |
 
-- Rounded corners.
-- Squarish proportions.
-- Consistent stroke weights.
-- Restrained use of borders.
-- Deliberate spacing.
+Brand blue is the logo square, the intro flood, the focus ring, and the loader bar. Do not use it as a general decorative color.
 
-### Initial tokens
+### 5.2 Ground (Open)
+
+The foundation implemented in code is light (paper and ink). The launcher explorations used a dark ground with colored tiles on top. Decide when the launcher is built. Candidates:
+
+| | Ground | Tile | Text | Muted |
+|---|---|---|---|---|
+| Light | `#f5f4f0` | `#e9e7e1` | `#090a0c` | `#3f424a` |
+| Dark | `#0c0d12` | `#171922` | `#f1f0ea` | `#a8abbd` |
+
+### 5.3 Portals (Default)
+
+| Portal | Field | Ink | Accent | Glow |
+|---|---|---|---|---|
+| Game Development | `#8cf04a` | `#0b1507` | none | `#2f6a14` |
+| Design | `#ff5fa2` | `#1a0a12` | none | `#8a2a5c` |
+| Software | `#0f1c24` | `#d7e6ee` | `#4cc9ff`, rule `#1f5d73` | `#12607f` |
+
+Use a portal's colors for its own tile and its portal, not for other portals' tiles.
+
+### 5.4 Contrast (Locked requirement)
+
+- Normal text 4.5:1. Large text 3:1. Focus and UI boundaries 3:1.
+- Test text on the actual field it sits on.
+- Do not set text below 0.6 opacity.
+
+---
+
+## 6. Motion
+
+### 6.1 Logo motion (Locked)
+
+The logo's motion is about weight. A hairline becomes a body, and a body becomes mass.
+
+| State | Stroke width |
+|---|---|
+| Hairline | `3` |
+| Body | `30` |
+| Mass (final mark) | `44` |
+| Bead (indeterminate loader) | `40` |
+| Ping (square outline pulse) | `110` |
+
+**Full lockup intro (4.2 s).** No blue square at the start. The strokes draw out from where the square will sit, thicken, and the wordmark swells in. Only at the end does the blue square appear, as the completion beat. It then grows to cover the screen as the page is revealed.
+
+| Time (s) | Beat |
+|---|---|
+| 0.12, 0.20, 0.28 | Strokes draw, `0.55s`, `power2.out` |
+| 0.55, 0.62, 0.69 | Strokes thicken to `44`, `0.6s`, `power3.inOut` |
+| 0.40 | Mark scales `0.94` to `1`, `1.1s`, `back.out(1.7)` |
+| 1.15 | Divider grows |
+| 1.22 | Letters swell from light to Rubik 800, `0.5s`, stagger `0.035s` |
+| 2.15 | Blue square appears, `0.28s`, `back.out(2.6)` |
+| 2.20 | Square outline pings, `0.6s` |
+| 2.75 | Hand-off to the expanding square |
+| 2.75 to 3.6 | Square expands over the screen, `0.85s`, `power3.inOut` |
+| 2.95 to 3.8 | Page opens inside the square (window style) |
+
+**Mark-only intro (3.55 s).** With `showWordmark` off, the lockup is the mark alone. The square no longer waits for the wordmark swell. It arrives as the mark finishes its scale at `1.5s`, and the remaining beats shift earlier by `0.65s`.
+
+| Time (s) | Beat |
+|---|---|
+| 1.50 | Blue square appears, `0.28s`, `back.out(2.6)` |
+| 1.55 | Square outline pings, `0.6s` |
+| 2.15 | Hand-off to the expanding square |
+| 2.15 to 3.00 | Square expands over the screen, `0.85s`, `power3.inOut` |
+| 2.30 to 3.15 | Page opens inside the square (window style) |
+| 3.00 | Overlay exit begins (flood) |
+| 3.55 | Intro completes |
+
+**Reveal styles.** Window (default): the incoming page is clipped to the square and expands to fill the screen. Flood (alternate): the blue square covers the screen, then dissolves into the page. Both measure the rendered square rather than using fixed coordinates.
+
+**Determinate loader.** The skeleton starts at hairline. Mass grows with progress, from `3` to `30`, so 50% looks half-grown. At 100% the strokes finish to `44` and the blue square stamps in with a short ping. The square is the completion signal, so no "complete" text is needed. The loader exposes `role="progressbar"` and values.
+
+**Indeterminate loader.** The hairline skeleton stays still while beads of full weight travel the three strokes into the square, which pulses on each arrival. Loop: `1.8s`. Show a static fallback or a pause after five seconds.
+
+### 6.2 Motion tokens (Default)
 
 | Token | Value |
 |---|---|
-| `--radius-tile` | `22px` |
-| Resting shadow | None |
-| Lifted shadow | `0 26px 60px -24px #000` |
+| `--dur-micro` | `160ms` |
+| `--dur-base` | `400ms` |
+| `--dur-slow` | `720ms` |
+| `--dur-window` | `850ms` |
+| `--ease-out` | `cubic-bezier(0.22, 1, 0.36, 1)` |
+| `--ease-in` | `cubic-bezier(0.4, 0, 1, 1)` |
+| `--ease-mass` | `cubic-bezier(0.65, 0, 0.35, 1)` |
 
-Avoid introducing excessive pill shapes.
+### 6.3 Reduced motion, skip, session (Locked)
 
-The logo's rounded-square geometry should inform the interface, but not every element needs to be rounded into a capsule.
+- Reduced motion: show the final mark and wordmark with no draw, thicken, square grow, flood or window. Fade out the intro overlay over `250ms`. Loaders show the static final mark and the progress text still updates.
+- Skip the intro by pointer down, `Escape`, `Enter`, `Space`, or a visible skip button. Keep the skip control at full contrast.
+- Play the intro once per session (`sessionStorage["dna.introSeen"]`). On completion or skip, unmount the overlay and move focus to `main`.
 
-## 7.2 Depth
+### 6.4 Everything else (Open)
 
-Depth comes primarily from interaction and ambient lighting.
-
-Tiles should remain visually grounded at rest.
-
-Do not apply heavy shadows to every tile.
-
----
-
-# 8. Interaction and motion
-
-## 8.1 Interaction language
-
-The launcher should use one consistent interaction language.
-
-- Hover and focus both lift interactive tiles.
-- Focus must remain visibly distinct from hover.
-- The ambient glow responds to focused or hovered discipline tiles.
-- Entire discipline tiles are interactive.
-- Supporting tiles are interactive only when they have a meaningful destination.
-
-## 8.2 Tile motion
-
-Suggested starting values:
-
-| Motion | Specification |
-|---|---|
-| Entrance | Fade and rise into position |
-| Entrance duration | `700ms` |
-| Entrance easing | `cubic-bezier(.2, .9, .3, 1)` |
-| Hover/focus lift | `translateY(-6px) scale(1.02)` |
-| Lift duration | `220ms` |
-| Ambient glow | `500ms ease` |
-
-Avoid excessive overshoot or motion that makes the interface feel like a game dashboard.
-
-## 8.3 Reduced motion
-
-When `prefers-reduced-motion: reduce` is enabled:
-
-- Remove entrance movement.
-- Remove hover/focus lift transitions.
-- Remove ambient glow transitions.
-- Keep all content and navigation available.
-- Avoid requiring animation to understand the page.
+Scroll motion, page transitions, hover details beyond section 2.4, ambient effects and parallax are neither decided nor banned. Specify them per element when requested. Any motion added must respect `prefers-reduced-motion`.
 
 ---
 
-# 9. Accessibility
+## 7. Accessibility (Locked)
 
-Accessibility is part of the design system, not a final polish step.
-
-## 9.1 Semantic structure
-
-- Use semantic HTML.
-- Use real `<a href>` elements for navigation tiles.
-- Avoid clickable `div` elements.
-- Use one primary `h1`.
-- Use appropriate heading hierarchy.
-- Label navigation landmarks.
-
-## 9.2 Contrast
-
-Minimum WCAG contrast targets:
-
-- Normal text: 4.5:1.
-- Large text: 3:1.
-
-Check all discipline foreground/background pairs.
-
-Pay particular attention to:
-
-- Small monospace labels.
-- Muted text on dark tiles.
-- Pink and lime tile text.
-- Software accent text.
-- Focus indicators.
-
-Do not assume a color combination passes simply because it looks visually clear.
-
-## 9.3 Keyboard access
-
-- Every interactive tile must be keyboard accessible.
-- Provide visible focus states.
-- Focus indicators should be distinct from hover effects.
-- Ensure focus order follows the visual and semantic hierarchy.
-- Do not show keyboard-navigation instructions unless the corresponding behavior has actually been implemented.
-
-## 9.4 Responsive text
-
-- Use fluid typography where appropriate.
-- Allow headings to wrap naturally.
-- Avoid fixed desktop line breaks on mobile.
-- Keep body text comfortable to read.
-- Prevent long technical strings from overflowing containers.
+- One `h1` per page. Use real landmarks and real links and buttons. Tiles are links or buttons, never clickable divs.
+- A skip-to-content link is first in the tab order.
+- Focus is always visible. Never remove an outline without a replacement.
+- Respect `prefers-reduced-motion`. No infinite motion without a pause or a static fallback.
+- Colors meet the contrast thresholds in 5.4. Do not use color alone to convey state.
+- The intro overlay is a labelled region, `main` is inert while it plays, and the decorative lockup is hidden from assistive technology with a visually hidden label.
+- Forms: visible labels, errors tied with `aria-describedby`, and keyboard operability.
 
 ---
 
-# 10. Responsive behavior
+## 8. Components
 
-The current launcher is primarily a desktop composition.
+**Settled brand components.** `Monogram`, `Wordmark`, `AnimatedMark`, `AnimatedWordmark`, `LogoReveal`, `LogoLoader`, with geometry from `monogramPaths.ts`.
 
-Responsive behavior must be deliberately designed rather than treated as a simple reduction in tile size.
+**Reveal options.** `LogoReveal` accepts `showWordmark`, default `true`. Pass `false` for the mark-only intro; the divider and label are omitted and the sequence uses the 3.55s timing.
 
-## Desktop
-
-- Four-column asymmetrical grid.
-- Preserve the primary discipline hierarchy.
-- Maintain negative space and visual rhythm.
-
-## Tablet
-
-- Rebalance tile proportions.
-- Reduce the number of columns where necessary.
-- Preserve the three primary destinations.
-- Avoid squeezing desktop proportions into an unsuitable width.
-
-## Mobile
-
-- Use a deliberate stacked composition.
-- Keep discipline destinations visually prominent.
-- Avoid excessively tall tiles.
-- Keep the philosophy tile concise.
-- Ensure all navigation targets remain comfortably usable.
-
-Use fluid typography:
-
-```css
-:root {
-  --text-body: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
-  --heading-page: clamp(2.5rem, 5vw, 5.5rem);
-  --heading-tile: clamp(1.75rem, 3vw, 3.5rem);
-  --heading-display: clamp(3rem, 8vw, 8rem);
-}
-```
-
-These are initial values, not fixed requirements.
+**Everything else is built on request.** The navbar, tiles, buttons, footer, forms and each portal's internal pages have no specification yet. The owner describes what to build, one piece at a time.
 
 ---
 
-# 11. Implementation guidance
+## 9. Open decisions
 
-Preferred frontend stack:
-
-- React
-- TypeScript
-- Tailwind CSS
-
-## Suggested organization
-
-```text
-src/
-├── components/
-│   ├── navigation/
-│   │   └── Header.tsx
-│   ├── launcher/
-│   │   ├── LauncherGrid.tsx
-│   │   ├── DisciplineTile.tsx
-│   │   ├── PhilosophyTile.tsx
-│   │   └── SupportingTile.tsx
-│   └── work/
-│       └── SelectedWork.tsx
-├── pages/
-│   └── Home.tsx
-├── styles/
-│   ├── tokens.css
-│   ├── typography.css
-│   ├── launcher.css
-│   └── motion.css
-└── assets/
-    ├── brand/
-    ├── game-development/
-    ├── design/
-    └── software/
-```
-
-This is a suggested organization, not a mandatory architecture.
-
-## Font loading
-
-Use Google Fonts.
-
-Load only the weights and families needed by the current page.
-
-Suggested loading strategy:
-
-- Rubik: shared interface and body weights.
-- Martian Mono: labels and metadata.
-- Doto: defer until needed by the Game Development experience.
-- Dela Gothic One: defer until needed by the Design experience.
-
-Preload only fonts that are immediately visible and important to the initial rendering. Avoid loading every discipline font on every page.
-
----
-
-# 12. Things to avoid
-
-The following treatments conflict with the intended design direction:
-
-- Generic AI-generated website aesthetics.
-- Predictable three-card layouts.
-- Excessive rounded pills and chips.
-- Unnecessary status badges.
-- Large introductory hero paragraphs.
-- Walls of text.
-- Repeated calls to action.
-- Generic stock imagery.
-- Arbitrary gradients.
-- Excessive glassmorphism.
-- Overuse of icons.
-- Every tile having the same visual weight.
-- Overuse of the discipline display fonts.
-- Using decorative typography for body copy.
-- Explaining the entire studio on the first screen.
-
-The homepage should leave room for discovery.
-
----
-
-# 13. Current decisions and unresolved work
-
-## Confirmed
-
-- [x] DNA-Studios brand identity.
-- [x] "Rooted, not bounded." tagline.
-- [x] Supplied geometric logo as the identity reference.
-- [x] Electric blue as the signature accent.
-- [x] Asymmetrical launcher as the preferred homepage direction.
-- [x] Dark neutral foundation.
-- [x] Distinct discipline colors.
-- [x] Rubik as the shared typeface.
-- [x] Doto for Game Development display typography.
-- [x] Dela Gothic One for Design display typography.
-- [x] Martian Mono for Software display typography and shared metadata.
-- [x] Removal of the previous Syne, Fraunces, JetBrains Mono, and Pixelify Sans assignments.
-- [x] Visual-first homepage.
-- [x] Removal of the large introductory hero.
-- [x] Removal of the availability chip.
-- [x] Avoidance of pill-shaped launch buttons.
-- [x] Philosophy tile contains only its rotating sentence.
-- [x] Selected Work retained in its current form for now.
-
-## Still open
-
-- [ ] Final artwork for the three discipline tiles.
-- [ ] Final supporting tile content.
-- [ ] Final Selected Work composition.
-- [ ] Detailed About and Contact page treatments.
-- [ ] Individual discipline portal designs.
-- [ ] Final responsive grid adjustments.
-- [ ] Final motion timings.
-- [ ] Keyboard arrow-navigation behavior.
-- [ ] Whether a light theme is required.
-- [ ] Final wordmark optical proportions and lockup.
-
----
-
-# 14. Final design principle
-
-**Make visitors want to look closer.**
-
-DNA-Studios should be introduced through visual character, composition, and carefully chosen words.
-
-The homepage should invite visitors into the studio rather than explain the studio from a distance.
-
-Not every detail needs to be visible. Not every question needs to be answered immediately.
-
-The design should leave enough room for curiosity, exploration, and discovery.
+- Light or dark ground for the launcher.
+- Navigation pattern.
+- Which info tiles exist, their sizes, order and content.
+- How each portal is structured inside.
+- Label case.
+- Brand line and descriptive copy.
+- Scroll motion, page transitions, ambient effects.
+- Button shape and style.
+- Route transitions beyond the intro.
