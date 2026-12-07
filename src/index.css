@@ -3,6 +3,7 @@
 @import "./tokens/fonts.css";
 @import "./tokens/typography.css";
 @import "./tokens/wordmark.css";
+@import "./tokens/motion.css";
 
 :root {
   --brand: #0865f5;
@@ -45,4 +46,24 @@ body {
   letter-spacing: var(--tracking-mono);
   text-transform: uppercase;
   opacity: 0.55;
+}
+
+.placeholder:focus {
+  outline: none;
+}
+
+.placeholder__lab {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  opacity: 0.45;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  padding-bottom: 0.125rem;
+}
+
+.placeholder__lab:hover {
+  opacity: 0.8;
 }

@@ -14,3 +14,9 @@ export const MARK_SQUARE = {
   height: 40,
   rx: 8.956686,
 } as const;
+
+export const MARK_STROKES = [
+  "M179.16 403.65L146 435.57L77.06 435.57L77.06 368",
+  "M251.4 403.2L176 330.57L66 330.57",
+  "M318.48 447L318.48 405.2L243.5 333",
+] as const;

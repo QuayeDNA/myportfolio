@@ -1,0 +1,20 @@
+:root {
+  --dur-micro: 160ms;
+  --dur-base: 400ms;
+  --dur-slow: 720ms;
+  --dur-reveal: 4200ms;
+  --stagger-letter: 35ms;
+  --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-in: cubic-bezier(0.4, 0, 1, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

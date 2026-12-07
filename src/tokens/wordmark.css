@@ -12,6 +12,7 @@
   height: var(--wordmark-mark-height);
   width: auto;
   flex: none;
+  overflow: visible;
 }
 
 .wordmark__divider {
