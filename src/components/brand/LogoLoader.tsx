@@ -18,6 +18,16 @@ import "./logo-motion.css";
 
 gsap.registerPlugin(useGSAP);
 
+function getLockupShift(lockup: HTMLElement | undefined): number {
+  if (!lockup) return 0;
+  const mark = lockup.querySelector<HTMLElement>(".wordmark__mark");
+  if (!mark) return 0;
+
+  const lockupWidth = lockup.getBoundingClientRect().width;
+  const markWidth = mark.getBoundingClientRect().width;
+  return Math.max(0, (lockupWidth - markWidth) / 2);
+}
+
 interface LogoLoaderProps {
   mode?: "determinate" | "indeterminate";
   progress?: number;
@@ -46,6 +56,7 @@ export function LogoLoader({
   const doneRef = useRef(false);
   const progressTween = useRef<gsap.core.Tween | null>(null);
   const finishTween = useRef<gsap.core.Timeline | null>(null);
+  const layoutGen = useRef(0);
   const setProgressRef = useRef<(value: number) => void>(() => {});
   const clamped = Math.min(
     1,
@@ -68,6 +79,11 @@ export function LogoLoader({
       | HTMLElement
       | undefined;
     const chars = q("[data-char-inner]") as HTMLElement[];
+    const lockup = q(".logo-loader__lockup")[0] as unknown as
+      | HTMLElement
+      | undefined;
+    const lockupShift =
+      mode === "determinate" && showWordmark ? getLockupShift(lockup) : 0;
     const complete = () => completeRef.current?.();
 
     if (reduced) {
@@ -85,9 +101,19 @@ export function LogoLoader({
     }
 
     const tl = gsap.timeline({ onComplete: complete });
-    finishLoader(tl, strokes, square, ping, divider, chars, showWordmark);
+    finishLoader(
+      tl,
+      strokes,
+      square,
+      ping,
+      divider,
+      chars,
+      showWordmark,
+      lockup,
+      lockupShift
+    );
     finishTween.current = tl;
-  }, [reduced, showWordmark]);
+  }, [mode, reduced, showWordmark]);
 
   useGSAP(
     () => {
@@ -112,8 +138,14 @@ export function LogoLoader({
         | HTMLElement
         | undefined;
       const meter = q("[data-meter]")[0] as unknown as HTMLElement | undefined;
+      const lockup = q(".logo-loader__lockup")[0] as unknown as
+        | HTMLElement
+        | undefined;
 
       if (!strokes.length || !square) return;
+
+      const generation = ++layoutGen.current;
+      if (lockup) gsap.set(lockup, { x: 0 });
 
       const lengths = strokes.map((stroke) => stroke.getTotalLength());
 
@@ -144,6 +176,20 @@ export function LogoLoader({
         }
         if (chars.length) {
           gsap.set(chars, { opacity: 0, fontWeight: 300 });
+        }
+        if (lockup && showWordmark) {
+          const applyShift = () => {
+            if (
+              generation !== layoutGen.current ||
+              doneRef.current ||
+              !lockup.isConnected
+            ) {
+              return;
+            }
+            gsap.set(lockup, { x: getLockupShift(lockup) });
+          };
+          applyShift();
+          document.fonts?.ready.then(applyShift);
         }
         gsap.set(square, { attr: SQUARE_SEED, opacity: 0 });
         if (ping) gsap.set(ping, { opacity: 0 });

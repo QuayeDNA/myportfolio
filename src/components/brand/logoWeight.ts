@@ -133,7 +133,9 @@ export function finishLoader(
   ping: SVGRectElement | undefined,
   divider: HTMLElement | undefined,
   chars: HTMLElement[],
-  showWordmark: boolean
+  showWordmark: boolean,
+  lockup?: HTMLElement,
+  lockupShift = 0
 ) {
   if (square) {
     tl.set(square, { attr: SQUARE_SEED, opacity: 1 }, 0);
@@ -171,6 +173,18 @@ export function finishLoader(
         ease: "power2.out",
       },
       0.05
+    );
+  }
+
+  if (showWordmark && lockup && lockupShift > 0) {
+    tl.to(
+      lockup,
+      {
+        x: 0,
+        duration: MOTION.swell.letters,
+        ease: "power2.inOut",
+      },
+      0.3
     );
   }
 
