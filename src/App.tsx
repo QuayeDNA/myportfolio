@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
-import { Wordmark } from "@/components/brand/Wordmark";
 import { LogoReveal } from "@/components/brand/LogoReveal";
+import { HomePage } from "@/pages/HomePage";
 import { MotionLabPage } from "@/pages/MotionLabPage";
 import { hasSeenIntro, markIntroSeen } from "@/lib/introGate";
 
@@ -22,13 +22,7 @@ function Home() {
 
   return (
     <>
-      <main className="placeholder" ref={mainRef} tabIndex={-1} inert={!introDone}>
-        <Wordmark />
-        <p className="placeholder__note">Site redesign in progress</p>
-        <a className="placeholder__lab" href="?motion=reveal">
-          Motion lab
-        </a>
-      </main>
+      <HomePage introDone={introDone} mainRef={mainRef} />
       {!introDone ? (
         <LogoReveal onComplete={finishIntro} windowTarget={mainRef} />
       ) : null}

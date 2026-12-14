@@ -2,14 +2,19 @@ import { useEffect, useRef, useState } from "react";
 import { LogoLoader } from "@/components/brand/LogoLoader";
 import { LogoReveal } from "@/components/brand/LogoReveal";
 import { Wordmark } from "@/components/brand/Wordmark";
+import { LiquidRailNav } from "@/components/nav/LiquidRailNav";
+import { WeightedSpineNav } from "@/components/nav/WeightedSpineNav";
+import { WeightFlowNav } from "@/components/nav/WeightFlowNav";
+import { NAV_SPRINGS, type NavSpring } from "@/components/nav/navMotion";
 import "./motion-lab.css";
 
-type Variant = "reveal" | "det" | "ind";
+type Variant = "nav" | "liquid" | "spine" | "reveal" | "det" | "ind";
 type RevealMode = "window" | "flood";
 
 interface InitialState {
   variant: Variant;
   revealMode: RevealMode;
+  navSpring: NavSpring;
   freezeAt?: number;
   reduce: boolean;
   progress: number;
@@ -19,9 +24,18 @@ function readInitial(): InitialState {
   const params = new URLSearchParams(window.location.search);
   const rawVariant = params.get("motion");
   const variant: Variant =
-    rawVariant === "det" || rawVariant === "ind" ? rawVariant : "reveal";
+    rawVariant === "nav" ||
+    rawVariant === "liquid" ||
+    rawVariant === "spine" ||
+    rawVariant === "det" ||
+    rawVariant === "ind"
+      ? rawVariant
+      : "reveal";
   const revealMode: RevealMode =
     params.get("reveal") === "flood" ? "flood" : "window";
+  const rawSpring = params.get("spring");
+  const navSpring: NavSpring =
+    rawSpring === "tight" || rawSpring === "loose" ? rawSpring : "balanced";
   const rawT = params.get("t");
   const t = rawT != null && rawT !== "" ? Number(rawT) : undefined;
   const rawP = params.get("p");
@@ -29,6 +43,7 @@ function readInitial(): InitialState {
   return {
     variant,
     revealMode,
+    navSpring,
     freezeAt: t != null && Number.isFinite(t) ? t : undefined,
     reduce: params.get("reduce") === "1",
     progress: Number.isFinite(p) ? Math.min(1, Math.max(0, p)) : 0,
@@ -39,6 +54,7 @@ export function MotionLabPage() {
   const [initial] = useState(readInitial);
   const [variant, setVariant] = useState<Variant>(initial.variant);
   const [revealMode, setRevealMode] = useState<RevealMode>(initial.revealMode);
+  const [navSpring, setNavSpring] = useState<NavSpring>(initial.navSpring);
   const [reduced, setReduced] = useState(initial.reduce);
   const [showWordmark, setShowWordmark] = useState(false);
   const [revealWordmark, setRevealWordmark] = useState(true);
@@ -88,6 +104,15 @@ export function MotionLabPage() {
     setReplayKey((key) => key + 1);
   };
 
+  const isNavVariant =
+    variant === "nav" || variant === "liquid" || variant === "spine";
+  const stageClass =
+    variant === "spine"
+      ? "lab__stage lab__stage--spine"
+      : isNavVariant
+        ? "lab__stage lab__stage--nav"
+        : "lab__stage";
+
   return (
     <>
       <div className="lab" ref={labRef}>
@@ -106,6 +131,30 @@ export function MotionLabPage() {
           <div className="lab__group">
             <span className="lab__label">Variant</span>
             <div className="lab__buttons">
+              <button
+                type="button"
+                className="lab__button"
+                data-active={variant === "nav"}
+                onClick={() => setVariant("nav")}
+              >
+                Navbar
+              </button>
+              <button
+                type="button"
+                className="lab__button"
+                data-active={variant === "liquid"}
+                onClick={() => setVariant("liquid")}
+              >
+                Liquid rail
+              </button>
+              <button
+                type="button"
+                className="lab__button"
+                data-active={variant === "spine"}
+                onClick={() => setVariant("spine")}
+              >
+                Weighted spine
+              </button>
               <button
                 type="button"
                 className="lab__button"
@@ -132,6 +181,25 @@ export function MotionLabPage() {
               </button>
             </div>
           </div>
+
+          {isNavVariant ? (
+            <div className="lab__group">
+              <span className="lab__label">Spring</span>
+              <div className="lab__buttons">
+                {NAV_SPRINGS.map((preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    className="lab__button"
+                    data-active={navSpring === preset}
+                    onClick={() => setNavSpring(preset)}
+                  >
+                    {preset}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : null}
 
           {variant === "reveal" ? (
             <div className="lab__group">
@@ -213,6 +281,12 @@ export function MotionLabPage() {
               <dt>Freeze</dt>
               <dd>{initial.freezeAt != null ? `${initial.freezeAt}s` : "live"}</dd>
             </div>
+            {isNavVariant ? (
+              <div>
+                <dt>Spring</dt>
+                <dd>{navSpring}</dd>
+              </div>
+            ) : null}
             {variant === "reveal" ? (
               <div>
                 <dt>Transition</dt>
@@ -232,7 +306,44 @@ export function MotionLabPage() {
           </dl>
         </aside>
 
-        <section className="lab__stage" aria-label="Motion preview">
+        <section
+          className={stageClass}
+          aria-label="Motion preview"
+        >
+          {variant === "nav" ? (
+            <div className="lab__nav-preview">
+              <WeightFlowNav
+                spring={navSpring}
+                forceReduced={reduced}
+              />
+              <p className="lab__note">
+                Hover or focus a link. Click to set the active item.
+              </p>
+            </div>
+          ) : null}
+          {variant === "liquid" ? (
+            <div className="lab__nav-preview">
+              <LiquidRailNav
+                spring={navSpring}
+                forceReduced={reduced}
+              />
+              <p className="lab__note">
+                Move across the rail. Hover or focus a link to guide the fluid.
+              </p>
+            </div>
+          ) : null}
+          {variant === "spine" ? (
+            <div className="lab__spine-preview">
+              <WeightedSpineNav
+                spring={navSpring}
+                forceReduced={reduced}
+              />
+              <div className="lab__spine-canvas" aria-hidden="true" />
+              <p className="lab__note">
+                Hover or focus a link. Click to set the active item.
+              </p>
+            </div>
+          ) : null}
           {variant === "det" ? (
             <LogoLoader
               key={detKey}

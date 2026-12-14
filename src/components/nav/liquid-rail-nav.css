@@ -1,0 +1,135 @@
+.liquid-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  color: var(--ink);
+}
+
+.liquid-nav .wordmark {
+  --wordmark-mark-height: 2.25rem;
+}
+
+.liquid-nav__brand {
+  display: inline-flex;
+  flex: none;
+  color: inherit;
+  text-decoration: none;
+}
+
+.liquid-nav__brand:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.liquid-nav__rail {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 0.35rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 96%, var(--ink) 4%);
+}
+
+.liquid-nav__list {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.liquid-nav__item {
+  display: flex;
+}
+
+.liquid-nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  color: inherit;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+.liquid-nav__link[data-engaged="true"] {
+  color: var(--paper);
+}
+
+.liquid-nav__link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.liquid-nav__blob,
+.liquid-nav__wake {
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  width: 0;
+  height: calc(100% - 0.7rem);
+  border-radius: 999px;
+  background: var(--brand);
+  pointer-events: none;
+  will-change: transform, width;
+}
+
+.liquid-nav__blob {
+  z-index: 1;
+}
+
+.liquid-nav__wake {
+  z-index: 0;
+  opacity: 0.28;
+  filter: blur(7px);
+}
+
+.liquid-nav[data-reduced="true"] .liquid-nav__link {
+  transition: none;
+}
+
+@media (max-width: 640px) {
+  .liquid-nav {
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .liquid-nav__rail {
+    width: 100%;
+  }
+
+  .liquid-nav__list {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.125rem;
+  }
+
+  .liquid-nav__link {
+    padding: 0.5rem 0.65rem;
+    font-size: 0.8125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-nav__link {
+    transition: none;
+  }
+}
