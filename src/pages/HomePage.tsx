@@ -1,6 +1,6 @@
 import type { RefObject } from "react";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { SiteHeader } from "@/components/layout/SiteHeader";
+import { MeshingGears } from "@/components/art/MeshingGears";
+import { Monogram } from "@/components/brand/Monogram";
 import "./home.css";
 
 interface HomePageProps {
@@ -10,27 +10,29 @@ interface HomePageProps {
 
 export function HomePage({ introDone, mainRef }: HomePageProps) {
   return (
-    <div className="page">
-      <SiteHeader />
+    <div className="page uc">
       <main
         id="main-content"
-        className="page__main"
+        className="uc__main"
         ref={mainRef}
         tabIndex={-1}
         inert={!introDone}
-        aria-label="Home page"
+        aria-label="Site under construction"
       >
-        <div className="home__body">
-          <h1 className="home__title">Home page placeholder</h1>
-          <p className="home__note">
-            Dummy content for the reveal. Hero design comes next.
-          </p>
-          <a className="home__lab" href="?motion=reveal">
-            Motion lab
+        <div className="uc__stage">
+          <MeshingGears className="uc__gears" />
+          <h1 className="uc__title">Site currently under construction</h1>
+          <a
+            className="uc__subtext"
+            href="https://dna-cv-portfolio.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            See my portfolio page here
           </a>
         </div>
+        <Monogram className="uc__monogram" />
       </main>
-      <SiteFooter />
     </div>
   );
 }

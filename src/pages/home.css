@@ -1,4 +1,4 @@
-/* Page layout shell: masthead / main / footer on the theme ground. */
+/* Under-construction page: gears and notice centered, monogram at the base. */
 .page {
   min-height: 100svh;
   display: flex;
@@ -7,62 +7,71 @@
   color: var(--text);
 }
 
-.page__main {
+.uc__main {
   flex: 1;
   display: flex;
   flex-direction: column;
-}
-
-.page__main:focus {
-  outline: none;
-}
-
-.home__body {
-  flex: 1;
   width: 100%;
   max-width: 1440px;
   margin-inline: auto;
-  padding: 3rem clamp(24px, 3vw, 48px) 4rem;
+  padding: clamp(20px, 3vh, 32px) clamp(20px, 3vw, 40px);
+}
+
+.uc__main:focus {
+  outline: none;
+}
+
+.uc__stage {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: clamp(1rem, 2.5vh, 1.75rem);
+  padding-block: clamp(0.75rem, 2.5vh, 2rem);
 }
 
-.home__title {
+.uc__gears {
+  width: clamp(140px, 16vw, 210px);
+}
+
+.uc__title {
   margin: 0;
+  max-width: 32ch;
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 8vw, 6rem);
-  font-weight: 800;
+  font-size: clamp(1rem, 2vw, 1.8rem);
+  font-weight: 400;
   letter-spacing: -0.03em;
-  line-height: 0.95;
+  line-height: 1;
+  text-align: center;
+  text-wrap: balance;
 }
 
-.home__note {
-  max-width: 32rem;
-  margin: 0;
+.uc__subtext {
+  border-radius: 2px;
   font-family: var(--font-text);
-  line-height: 1.5;
+  font-size: clamp(0.8125rem, 1.2vw, 0.9375rem);
+  line-height: 1.4;
+  text-align: center;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 0.3em;
   color: var(--text-muted);
 }
 
-.home__lab {
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  text-decoration: none;
-  border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent);
-  padding-bottom: 0.125rem;
-}
-
-.home__lab:hover {
+.uc__subtext:hover {
+  text-decoration-color: currentColor;
   color: var(--text);
 }
 
-.home__lab:focus-visible {
+.uc__subtext:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
+}
+
+.uc__monogram {
+  display: block;
+  width: clamp(80px, 8vw, 180px);
+  height: auto;
+  margin-inline: auto;
+  flex-shrink: 0;
 }
