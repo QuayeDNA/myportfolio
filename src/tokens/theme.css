@@ -1,0 +1,122 @@
+/*
+ * DNA-Studios theme tokens.
+ *
+ * Golden-ratio area proportions (phi = 1.618...):
+ *   dominant  61.8%  ground field
+ *   secondary 23.6%  surface / ink mass
+ *   accent    14.6%  rules, marks, selection
+ * Brand blue lives inside the accent slice only, as punctuation —
+ * never as a large-area colour (see DESIGN.md §7).
+ *
+ * Contrast (verified against WCAG 2.x relative luminance):
+ *   normal text >= 4.5:1, large text / focus / UI boundaries >= 3:1.
+ *   Light: text 18.0:1, muted 9.1:1 on ground, accent-text 5.7:1.
+ *   Dark:  text 17.0:1, muted 8.5:1 on ground, accent-text 7.5:1.
+ *   The logo square stays --brand (#0865f5) in both modes (locked);
+ *   small accent *text* uses --accent-text, which darkens in light
+ *   mode and lightens in dark mode to hold contrast on every field.
+ *
+ * Mode selection:
+ *   - Default follows prefers-color-scheme.
+ *   - [data-theme="dark"] / [data-theme="light"] on <html> override it.
+ */
+
+:root {
+  /* Locked brand (never theme-flipped) */
+  --brand: #0865f5;
+  --brand-on: #ffffff;
+
+  /* Golden-ratio area shares, for layout/composition reference */
+  --share-dominant: 61.8%;
+  --share-secondary: 23.6%;
+  --share-accent: 14.6%;
+
+  color-scheme: light;
+
+  /* Light theme */
+  --ground: #f5f4f0;
+  --surface: #e9e7e1;
+  --surface-raised: #fdfcf8;
+  --surface-sunken: #e3dfd3;
+
+  --text: #090a0c;
+  --text-muted: #3f424a;
+
+  --accent: #0865f5;
+  --accent-text: #0557d6;
+  --accent-on: #ffffff;
+  --focus: #0865f5;
+
+  --rule: color-mix(in srgb, var(--text) 16%, transparent);
+  --rule-strong: color-mix(in srgb, var(--text) 32%, transparent);
+  --scrim: color-mix(in srgb, var(--text) 55%, transparent);
+
+  --selection-bg: #0865f5;
+  --selection-text: #ffffff;
+
+  /* Legacy aliases consumed by existing components.
+     --paper/--ink flip per theme so the lockup and placeholders
+     follow the ground automatically. */
+  --paper: var(--ground);
+  --ink: var(--text);
+}
+
+/* Portal fields — fixed in both modes, scoped to their own portal */
+:root {
+  --portal-game-field: #8cf04a;
+  --portal-game-ink: #0b1507;
+  --portal-design-field: #ff5fa2;
+  --portal-design-ink: #1a0a12;
+  --portal-software-field: #0f1c24;
+  --portal-software-ink: #d7e6ee;
+  --portal-software-accent: #4cc9ff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --ground: #0c0d12;
+    --surface: #171922;
+    --surface-raised: #202635;
+    --surface-sunken: #0a0b0f;
+
+    --text: #f1f0ea;
+    --text-muted: #a8abbd;
+
+    --accent: #0865f5;
+    --accent-text: #5ea2ff;
+    --accent-on: #ffffff;
+    --focus: #5ea2ff;
+
+    --selection-bg: #0865f5;
+    --selection-text: #ffffff;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ground: #0c0d12;
+  --surface: #171922;
+  --surface-raised: #202635;
+  --surface-sunken: #0a0b0f;
+
+  --text: #f1f0ea;
+  --text-muted: #a8abbd;
+
+  --accent: #0865f5;
+  --accent-text: #5ea2ff;
+  --accent-on: #ffffff;
+  --focus: #5ea2ff;
+
+  --selection-bg: #0865f5;
+  --selection-text: #ffffff;
+}
+
+:root {
+  ::selection {
+    background: var(--selection-bg);
+    color: var(--selection-text);
+  }
+}

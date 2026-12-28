@@ -1,4 +1,6 @@
 import type { RefObject } from "react";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
 import "./home.css";
 
 interface HomePageProps {
@@ -8,26 +10,27 @@ interface HomePageProps {
 
 export function HomePage({ introDone, mainRef }: HomePageProps) {
   return (
-    <main
-      className="home"
-      ref={mainRef}
-      tabIndex={-1}
-      inert={!introDone}
-      aria-label="Home page"
-    >
-      <header className="home__header" data-nav-slot>
-        <span className="home__slot-label">Navigation placeholder</span>
-      </header>
-
-      <div className="home__body">
-        <h1 className="home__title">Home page placeholder</h1>
-        <p className="home__note">
-          Dummy content for the reveal. Navigation design comes next.
-        </p>
-        <a className="home__lab" href="?motion=reveal">
-          Motion lab
-        </a>
-      </div>
-    </main>
+    <div className="page">
+      <SiteHeader />
+      <main
+        id="main-content"
+        className="page__main"
+        ref={mainRef}
+        tabIndex={-1}
+        inert={!introDone}
+        aria-label="Home page"
+      >
+        <div className="home__body">
+          <h1 className="home__title">Home page placeholder</h1>
+          <p className="home__note">
+            Dummy content for the reveal. Hero design comes next.
+          </p>
+          <a className="home__lab" href="?motion=reveal">
+            Motion lab
+          </a>
+        </div>
+      </main>
+      <SiteFooter />
+    </div>
   );
 }

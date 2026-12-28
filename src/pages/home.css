@@ -1,38 +1,33 @@
-.home {
+/* Page layout shell: masthead / main / footer on the theme ground. */
+.page {
   min-height: 100svh;
-  display: grid;
-  grid-template-rows: auto 1fr;
-  gap: 1.25rem;
-  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  background: var(--ground);
+  color: var(--text);
 }
 
-.home:focus {
+.page__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.page__main:focus {
   outline: none;
 }
 
-.home__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 3.5rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
-}
-
-.home__slot-label {
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  opacity: 0.45;
-}
-
 .home__body {
+  flex: 1;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 3rem clamp(24px, 3vw, 48px) 4rem;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
   gap: 1rem;
-  padding-bottom: 8vh;
 }
 
 .home__title {
@@ -49,7 +44,7 @@
   margin: 0;
   font-family: var(--font-text);
   line-height: 1.5;
-  opacity: 0.65;
+  color: var(--text-muted);
 }
 
 .home__lab {
@@ -57,18 +52,17 @@
   font-size: 0.625rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--text-muted);
   text-decoration: none;
-  opacity: 0.45;
   border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent);
   padding-bottom: 0.125rem;
 }
 
 .home__lab:hover {
-  opacity: 0.8;
+  color: var(--text);
 }
 
 .home__lab:focus-visible {
-  outline: 2px solid var(--brand);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
