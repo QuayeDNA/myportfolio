@@ -1,0 +1,58 @@
+.meshing-gears {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 100 / 71.5;
+  color: var(--text);
+}
+
+.meshing-gears__gear {
+  position: absolute;
+  aspect-ratio: 1;
+  background-color: currentColor;
+  -webkit-mask: url("./gear.svg") center / contain no-repeat;
+  mask: url("./gear.svg") center / contain no-repeat;
+  transform-origin: 50% 50%;
+}
+
+.meshing-gears__gear--big {
+  top: 0;
+  left: 0;
+  width: 71.5%;
+  transform: rotate(15deg);
+  animation: meshing-gears-turn 20s linear infinite;
+}
+
+.meshing-gears__gear--small {
+  top: 42.38%;
+  left: 64.25%;
+  width: 35.75%;
+  transform: rotate(37.5deg);
+  animation: meshing-gears-turn-reverse 20s linear infinite;
+}
+
+@keyframes meshing-gears-turn {
+  from {
+    transform: rotate(15deg);
+  }
+
+  to {
+    transform: rotate(375deg);
+  }
+}
+
+@keyframes meshing-gears-turn-reverse {
+  from {
+    transform: rotate(37.5deg);
+  }
+
+  to {
+    transform: rotate(-322.5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meshing-gears__gear--big,
+  .meshing-gears__gear--small {
+    animation: none;
+  }
+}

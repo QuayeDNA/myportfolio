@@ -1,0 +1,56 @@
+:root {
+  /* Families */
+  --font-display: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-text: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* Per-mode display voices */
+  --font-display-core: var(--font-display);
+  --font-display-game: "Doto", var(--font-display);
+  --font-display-design: "Dela Gothic One", var(--font-display);
+  --font-display-software: "Martian Mono", var(--font-mono);
+
+  /* Weights: logo is monoline, so a single heavy weight carries the brand */
+  --weight-display: 800;
+  --weight-text: 400;
+  --weight-text-medium: 500;
+
+  /* Tracking */
+  --tracking-display: -0.01em;
+  --tracking-mono: 0.02em;
+
+  /* Game display roundness: rounded-square dots echo the blue accent square */
+  --doto-roundness: 40;
+}
+
+body {
+  font-family: var(--font-text);
+  font-weight: var(--weight-text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+[data-mode="game-dev"] {
+  --font-display-mode: var(--font-display-game);
+}
+
+[data-mode="graphic-design"] {
+  --font-display-mode: var(--font-display-design);
+}
+
+[data-mode="software-dev"] {
+  --font-display-mode: var(--font-display-software);
+}
+
+.font-display-mode {
+  font-family: var(--font-display-mode, var(--font-display));
+}
+
+.font-game-display {
+  font-family: var(--font-display-game);
+  font-variation-settings: "ROND" var(--doto-roundness);
+}
+
+.font-design-display {
+  font-family: var(--font-display-design);
+}
