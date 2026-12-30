@@ -1,32 +1,33 @@
-import { useRef, useState } from "react";
-import { LogoReveal } from "@/components/brand/LogoReveal";
-import { HomePage } from "@/pages/HomePage";
-import { MotionLabPage } from "@/pages/MotionLabPage";
-import { hasSeenIntro, markIntroSeen } from "@/lib/introGate";
+import { lazy, Suspense } from "react";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 
-function App() {
-  const params = new URLSearchParams(window.location.search);
+const HomeRoute = lazy(() =>
+  import("@/pages/HomeRoute").then((module) => ({ default: module.HomeRoute })),
+);
+const MotionLabPage = lazy(() =>
+  import("@/pages/MotionLabPage").then((module) => ({
+    default: module.MotionLabPage,
+  })),
+);
+
+function RootRoute() {
+  const { search } = useLocation();
+  const params = new URLSearchParams(search);
   if (params.has("motion")) return <MotionLabPage />;
-  return <Home />;
+  return <HomeRoute />;
 }
 
-function Home() {
-  const [introDone, setIntroDone] = useState<boolean>(() => hasSeenIntro());
-  const mainRef = useRef<HTMLElement>(null);
-
-  const finishIntro = () => {
-    markIntroSeen();
-    setIntroDone(true);
-    requestAnimationFrame(() => mainRef.current?.focus());
-  };
-
+function App() {
   return (
-    <>
-      <HomePage introDone={introDone} mainRef={mainRef} />
-      {!introDone ? (
-        <LogoReveal onComplete={finishIntro} windowTarget={mainRef} />
-      ) : null}
-    </>
+    <BrowserRouter>
+      <Suspense fallback={null}>
+        <Routes>
+          <Route path="/" element={<RootRoute />} />
+          <Route path="/motion" element={<MotionLabPage />} />
+          <Route path="*" element={<HomeRoute />} />
+        </Routes>
+      </Suspense>
+    </BrowserRouter>
   );
 }
 
