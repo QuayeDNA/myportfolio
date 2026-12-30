@@ -78,7 +78,7 @@ export function LogoLoader({
     const divider = q("[data-divider]")[0] as unknown as
       | HTMLElement
       | undefined;
-    const chars = q("[data-char-inner]") as HTMLElement[];
+    const chars = q("[data-char]") as HTMLElement[];
     const lockup = q(".logo-loader__lockup")[0] as unknown as
       | HTMLElement
       | undefined;
@@ -132,7 +132,10 @@ export function LogoLoader({
       const divider = q("[data-divider]")[0] as unknown as
         | HTMLElement
         | undefined;
-      const chars = q("[data-char-inner]") as HTMLElement[];
+      const chars = q("[data-char]") as HTMLElement[];
+      const charLayers = q(
+        "[data-char-light], [data-char-inner]"
+      ) as HTMLElement[];
       const bar = q("[data-bar]")[0] as unknown as HTMLElement | undefined;
       const percent = q("[data-percent]")[0] as unknown as
         | HTMLElement
@@ -174,8 +177,8 @@ export function LogoLoader({
         if (divider) {
           gsap.set(divider, { scaleY: 0, transformOrigin: "center" });
         }
-        if (chars.length) {
-          gsap.set(chars, { opacity: 0, fontWeight: 300 });
+        if (charLayers.length) {
+          gsap.set(charLayers, { opacity: 0 });
         }
         if (lockup && showWordmark) {
           const applyShift = () => {

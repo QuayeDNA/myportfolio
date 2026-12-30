@@ -1,11 +1,17 @@
-.logo-motion .wordmark__char,
-.logo-motion .wordmark__char-inner {
-  display: inline-block;
+.logo-motion .wordmark__char {
+  display: inline-grid;
 }
 
 .logo-motion .wordmark__char-inner {
+  display: block;
+  grid-area: 1 / 1;
+  justify-self: center;
   opacity: 0;
-  will-change: opacity, font-weight;
+  will-change: opacity;
+}
+
+.logo-motion .wordmark__char-inner--light {
+  font-weight: var(--weight-text);
 }
 
 .logo-motion .wordmark__label {

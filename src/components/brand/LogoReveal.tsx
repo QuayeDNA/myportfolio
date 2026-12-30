@@ -100,7 +100,10 @@ export function LogoReveal({
       const divider = q("[data-divider]")[0] as unknown as
         | HTMLElement
         | undefined;
-      const chars = q("[data-char-inner]") as HTMLElement[];
+      const chars = q("[data-char]") as HTMLElement[];
+      const charLayers = q(
+        "[data-char-light], [data-char-inner]"
+      ) as HTMLElement[];
       const flood = q("[data-flood]")[0] as unknown as HTMLElement | undefined;
       const markSvg = q("[data-mark-svg]")[0] as unknown as
         | SVGSVGElement
@@ -200,7 +203,7 @@ if (windowMode && target) {
       gsap.set(square, { attr: SQUARE_SEED, opacity: 0 });
       gsap.set(ping, { opacity: 0 });
       if (hasWordmark) {
-        gsap.set(chars, { opacity: 0, fontWeight: 300 });
+        gsap.set(charLayers, { opacity: 0 });
         if (divider) {
           gsap.set(divider, { scaleY: 0, transformOrigin: "center" });
         }

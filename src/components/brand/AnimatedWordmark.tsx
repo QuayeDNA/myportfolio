@@ -58,7 +58,16 @@ export function AnimatedWordmark({
                   data-char
                   key={`${ch}-${index}`}
                 >
-                  <span className="wordmark__char-inner" data-char-inner>
+                  <span
+                    className="wordmark__char-inner wordmark__char-inner--light"
+                    data-char-light
+                  >
+                    {ch === " " ? "\u00A0" : ch}
+                  </span>
+                  <span
+                    className="wordmark__char-inner wordmark__char-inner--bold"
+                    data-char-inner
+                  >
                     {ch === " " ? "\u00A0" : ch}
                   </span>
                 </span>

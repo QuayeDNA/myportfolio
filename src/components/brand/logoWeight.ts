@@ -69,6 +69,21 @@ export function initBeads(beads: SVGPathElement[], lengths: number[]) {
   });
 }
 
+function wordmarkLayers(chars: HTMLElement[]) {
+  const light: HTMLElement[] = [];
+  const bold: HTMLElement[] = [];
+
+  chars.forEach((char) => {
+    const lightLayer = char.querySelector<HTMLElement>("[data-char-light]");
+    const boldLayer = char.querySelector<HTMLElement>("[data-char-inner]");
+
+    if (lightLayer) light.push(lightLayer);
+    if (boldLayer) bold.push(boldLayer);
+  });
+
+  return { light, bold };
+}
+
 export function finalMark(
   strokes: SVGPathElement[],
   square: SVGRectElement | undefined,
@@ -88,7 +103,11 @@ export function finalMark(
 
   if (showWordmark) {
     if (divider) gsap.set(divider, { scaleY: 1, transformOrigin: "center" });
-    if (chars.length) gsap.set(chars, { opacity: 1, fontWeight: 800 });
+    if (chars.length) {
+      const { light, bold } = wordmarkLayers(chars);
+      gsap.set(light, { opacity: 1 });
+      gsap.set(bold, { opacity: 1 });
+    }
   }
 }
 
@@ -112,17 +131,16 @@ export function swell(
   }
 
   if (chars.length) {
-    tl.to(
-      chars,
-      {
-        opacity: 1,
-        fontWeight: 800,
-        duration: MOTION.swell.letters,
-        ease: easeOut,
-        stagger: MOTION.swell.stagger,
-      },
-      at
-    );
+    const { light, bold } = wordmarkLayers(chars);
+    const vars = {
+      opacity: 1,
+      duration: MOTION.swell.letters,
+      ease: easeOut,
+      stagger: MOTION.swell.stagger,
+    };
+
+    if (light.length) tl.to(light, vars, at);
+    if (bold.length) tl.to(bold, vars, at);
   }
 }
 
